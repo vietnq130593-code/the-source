@@ -131,3 +131,87 @@ References khối ch4 dồn + xóa dòng gov-scheme; Appendix khối ch4 dồn 1
 gov-scheme chuyển về khối ch3. Kiểm chứng c3-r5-verify.mjs: body ch4 87 trích không treo,
 [82] gov tái dùng đúng, mọi chú giải khớp mục. Chi tiết đầy đủ: c3-key-map.md mục ĐỢT 5.
 27 số tái dùng [1]-[80] của ch4 KHÔNG đổi.
+
+## ĐỢT 4 CH4 — RÀ BIÊN TẬP VIÊN TOÀN VĂN (11/12/2026, theo kế hoạch 7 đợt c4-rounds-plan.md)
+
+- Tỷ lệ giữ nguyên liệu (c4-plan-measure.mjs, 2 thước): ch1 54,2%/77,5% · ch2 46,7%/62,6%
+  · ch3 43,9%/56,5% · **ch4 13,2%/16,5%** (3.543/26.933) — mỏng nhất sách. Mục tiêu đợt 5+6:
+  ≈44-46% thước toàn bộ → cần +~8.400 từ, chia 2 đợt mở rộng A (bài 1+8+6) + B (bài 0+2+3+4+5+7).
+- Worklist khôi phục: **c4-r4-restore-candidates.md** — 42 mục theo 9 bài (cụm A 20 mục cho
+  đợt 5 · cụm B 22 mục cho đợt 6) + giãn chiều sâu toàn mục; trích dẫn dự kiến đều là số
+  sẵn có trong sách.
+- Rà 48 con số (c4-r4-numcheck.mjs): **0 lỗi số học** (khác ch3 — không có mâu thuẫn nội bộ
+  nguồn); mọi số liệu đặc thù khớp nguồn từng con. **3 điểm diễn đạt đã vá DB** (c4-r4-patch.mjs,
+  body 3.543 → 3.547 từ, 87 trích không đổi): §4.2 rơi chữ "up to" ở 22% lâm sàng / 30%
+  procedural / 30% TCM — nguồn ghi "up to" cả 3.
+- Soi chuỗi attribution mọi điểm nghi: 49-67%→[88] (bài 4 tự trích RAPTOR, số đo ở
+  Dataset/Metrics 20 truy vấn) · 40%/60% late chunking→[74] (bài 2 trích Document GraphRAG)
+  · 30-50%/selectivity→[38]/[92] (bài 0 trích ICECET/decision-support) — đều khớp nguồn gốc.
+- Ứng viên nguồn đợt 5/6: bandit-rag [81] (tái dùng khối ch3 — chọn đơn vị thích ứng);
+  truthfulrag [13] (tái dùng, có trong refs gốc bài 6 — grounding 6.3); memonce [23]
+  (tái dùng, có trong refs gốc bài 8 — bộ nhớ 8.7). 8 nguồn đệm ngoài trọng tâm: KHÔNG vào
+  trừ khi nội dung khôi phục chạm. Nếu thêm nguồn mới bất ngờ: đánh [97]+, map một lần.
+- Chuyển tiếp ch3→ch4 và ch4→ch5 khớp; kiểm chứng c4-final-verify.mjs đạt sau vá
+  (42 số trích đủ mục, chú giải khớp, render sạch).
+- Tư liệu đợt 4: c4-r4-restore-candidates.md (worklist chính) · c4-r4-body.md (dump trước vá)
+  · c4-r4-articles.md (dump đủ 9 bài) · c4-r4-number-raw.txt · c4-r4-dump.mjs /
+  c4-r4-numcheck.mjs / c4-r4-patch.mjs · c4-plan-measure.mjs/.txt (đo baseline).
+- KHÔNG commit đợt này — theo kế hoạch, tư liệu đợt 4-7 gộp commit "rà soát chương 4" ở đợt 7.
+
+## ĐỢT 5 CH4 — MỞ RỘNG A: PHỔ ĐƠ VỊ TRUY XUẤT & KINH TẾ ĐỌC (12/12/2026)
+
+- **Đã ghi DB** (c4-r5-finalize.mjs, guard idempotent + backup c4-r5-body-backup.md): body 3.547 → **7.289 từ** (+3.742), chỉ ghi body:cfbc638f — References/Appendix KHÔNG đụng (không nguồn mới → không đụng đánh số, đúng chỉ thị rủi ro thấp nhất của kế hoạch).
+- **Giãn §4.1–§4.3 theo worklist cụm A — 20/20 mục**: bài 1 Retrieval Units 8/8 (1.1 phân cấp/thứ bậc + ví dụ bệnh–triệu chứng–điều trị · 1.2 nhất quán theo domain · 1.3 chọn thước đo theo domain · 1.4 khối tranh cãi mở rộng: kết quả mâu thuẫn + khái quát hóa + scalability trái chiều + chiều thời gian + đạo đức digestion/echo · 1.5 MegaRAG/DocGraphRAG + 22% sản xuất · 1.6 định tuyến thích ứng real-time · 1.7 chi phí chuyên môn & bảo trì (versioning vs re-digest, hạ tầng, tích hợp) · 1.9 hướng lai: đa modal/temporal/provenance/scalable hybrid) · bài 8 Chunk vs Source-Level 8/8 (8.1 con số 15-30% · 8.2 phân loại digest extractive/abstractive · 8.3 sổ tính 2 danh mục 4 dòng · 8.4 sổ token 25-30K vs 30K→2K + 40-60% + biên/edge · 8.5 SparseRead thắng/thua + hybrid fallback · 8.6 nhận biết truy vấn digest-trước + tự học + phân loại truy vấn + 20-30% · 8.7 MemOnce · 8.8 ứng dụng y/luật) · bài 6 Proposition 4/4 (6.1 câu lồng/đè + ngữ cảnh quyết định đơn vị + annotator · 6.2 quá mịn + thiếu benchmark · 6.3 grounding/faithfulness · 6.4 tổ chức cấu trúc proposition + domain đặc thù).
+- **Trích dẫn**: 87 → 213 lần dẫn (154 nhóm gộp) · 42 → **44 nguồn duy nhất** — 2 nguồn tái dùng đã có sẵn mục References (không đụm đánh số): truthfulrag [13] (mục 6.3, đúng dự đoán đợt 4) + memonce [23] (mục 8.7, đúng dự đoán đợt 4). Bandit-rag [81] để đợt 6 như kế hoạch.
+- **Kiểm chứng c4-r5-verify.mjs — ĐẠT 10/10**: refs 96 mục liên tục · khối ch4 [83]-[96] đủ 14 · không trích treo · [13]/[23] hợp lệ · 96 chú giải khớp mục · render marked sạch · không ký tự Việt/CJK · 9 mục 4.1-4.9 · intro + §4.4-§4.9 byte-identical với trước ghi (đợt 5 chỉ giãn §4.1-§4.3 như kế hoạch).
+- **Đo sau đợt**: 7.289/26.933 = **27,1% thước toàn bộ** (34,0% thước core). Kế hoạch đích đợt 5 ≈ 7.900-8.300 (29-31%): **lệch -611 từ** so cột dưới — 20/20 mục worklist + giãn chiều sâu đã triển khai hết ở mật độ khuôn sách, chất liệu cụm A không còn để khai thác thêm mà không lặp/độn (nguyên tắc TB: nội dung quyết định độ dài, không nhồi). Phần thiếu chuyển budget sang đợt 6: đích hiệu chỉnh đợt 6 ≈ **12.100-12.500** (vẫn đích 44-46% toàn bộ sau 2 đợt).
+- **Chuyển tiếp giữ nguyên**: mở đầu §4.1 ("Chapter 3 closed with the merged stream…") và cuối §4.9 nhắc RAPTOR + "summary trees and knowledge graphs" khớp ch5 — đợt 5 không đụng 2 chỗ này (đã đối soát byte-identical).
+- **Tư liệu đợt 5**: c4-r5-dump.mjs (dump body + tách 3 bài) · c4-r5-a1-retrieval-units.md / c4-r5-a8-chunk-source.md / c4-r5-a6-proposition.md (bài gốc) · c4-r5-head1.md + c4-r5-head2.md (bản thảo §4.1-§4.3) · c4-r5-draft.md (body mới hoàn chỉnh) · c4-r5-finalize.mjs (ghi DB) · c4-r5-verify.mjs (kiểm chứng 10 bước) · c4-r5-body-backup.md (rollback) · c4-r5-body.md (dump trước ghi).
+- KHÔNG commit — tư liệu đợt 4-7 gộp commit "rà soát chương 4" ở đợt 7 như kế hoạch.
+
+## ĐỢT 6 CH4 — MỞ RỘNG B: NGỮ CẢNH HÓA, ĐƠN VỊ DÀI, SEGMENTATION, ĐA MODAL (12/12/2026)
+
+- **Đã ghi DB** (c4-r6-finalize.mjs, guard idempotent + backup c4-r6-body-backup.md + rollback c4-r6-restore.mjs): body 7.289 → **10.984 từ** (+3.695), chỉ ghi body:cfbc638f — References/Appendix KHÔNG đụng (không nguồn mới → không đụng đánh số; guard [81] bắt đúng format mục refs "Adapting to Non-Stationary Environments: Multi-Armed Bandit Enhanced RAG" lần chạy đầu, đã sửa).
+- **Giãn §4.4–§4.9 theo worklist cụm B — 22/22 mục**: bài 0 Context-Augmented 6/6 (0.1 cơ chế tuple (v,d,t,v) + 3 thành phần · 0.2 chi phí theo trục + bù query-time + điểm đo GPU/TPU · 0.3 ví dụ cloud 2005/2025 + domain kỹ thuật nhanh đổi + ứng dụng schema-matching [79] · 0.4 hệ quả lệch ontology/temporal + echo ch3 · 0.5 hướng triển khai y/tài chính/lịch sử + chọn trục trước · 0.6 adaptive augmentation + tự sinh ontology/metadata + "contextually intelligent") · bài 2 Late Chunking 3/3 (2.1 jina-v3 + thuật toán ranh giới ngữ nghĩa · 2.2 4 hướng lai: selective re-embed + DocGraphRAG + embed model chuyên + ranh giới lai · 2.3 nút thắt terabyte/near-real-time) · bài 3 ColPali 3/3 (3.1 late-interaction biểu diễn riêng + cross-modal attention + trọng số động · 3.2 lợi chi phí OCR khối lượng lớn · 3.3 layout-aware attention + KG) · bài 4 Contextual Retrieval 4/4 (4.1 ví dụ context sinh ra "tiếp nối mục 3.2" + đo 49-67% đúng nguồn 20 truy vấn/thất bại = không truy được chunk nào · 4.2 cầu thuật ngữ housing schemes ↔ affordable housing + lọc nhiễu đa tín hiệu · 4.3 cân bằng trọng số BM25/contextual theo loại truy vấn — chỗ cài [81] bandit như kế hoạch · 4.4 đa ngôn ngữ + KG [3] + tuân thủ y tế [61,44]) · bài 5 LongRAG/MemoRAG 3/3 (5.1 chunk→lecture chỉ mục + quan hệ lân cận + chấm điểm động theo goal/actions/context + ví dụ "cùng thông tin, lúc khác, lý do khác" · 5.2 consolidation losses + không gian truy xuất đa chiều (vector + temporal + contextual metadata) · 5.3 meta-learning lecture-length/retention-policy) · bài 7 Segmentation 3/3 (7.1 5 chiến lược cơ chế + profile lỗi theo loại truy vấn · 7.2 MemFolder/HiVe-Mem/ToG-2 [12]/FRAG [37]/key-phrase+KG [38,32] · 7.3 bộ đo 10-100K + 40/35/25 + accuracy/token/latency/consistency [21]).
+- **Rà đối chiếu từng đoạn 6 bài gốc** sau giãn: mọi khối đặc thù (cơ chế/chi phí/domain/giới hạn/hướng lai) đã triển khai hết — không còn chất liệu cụm B khai thác thêm mà không lặp/độn.
+- **Trích dẫn**: 213 → 331 lần dẫn (240 nhóm gộp) · 44 → **45 nguồn duy nhất** — 1 nguồn tái dùng có sẵn mục References (khối ch3): bandit-rag [81] (§4.5, đúng dự đoán đợt 4 — non-stationary weighting). KHÔNG thêm nguồn mới: 8 mục đệm ngoài trọng tâm không chạm nội dung khôi phục (nguyên tắc TB: không nhồi nguồn cho đủ số). [13]/[23] đợt 5 giữ nguyên.
+- **Kiểm chứng c4-r6-verify.mjs — ĐẠT 10/10**: refs 96 mục liên tục · khối ch4 [83]-[96] đủ 14 · 331 trích không treo · [81]/[13]/[23] hợp lệ · 96 chú giải khớp mục · render marked sạch · không ký tự Việt/CJK · 9 mục 4.1-4.9 · intro + §4.1-§4.3 byte-identical với trước ghi (đợt 6 chỉ giãn §4.4-§4.9 như kế hoạch) · 3 chuỗi vá đợt 4 còn nguyên.
+- **Đo sau đợt**: 10.984/26.933 = **40,8% thước toàn bộ** (51,2% thước core). Đích hiệu chỉnh đợt 6 ≈ 12.100-12.500 (44-46%): **lệch ~-1.100 từ** — 22/22 mục worklist + giãn chiều sâu đã triển khai hết ở mật độ khuôn sách; độ phủ cụm B 5.545/10.002 = 55,4% thước core ≈ mức ch3 (56,5%); tỷ lệ toàn chương thấp hơn band ch1-ch3 vì ch4 gánh 9 bài/26.933 từ toàn bộ (ch3: 7 bài/18.544) — cùng mật độ mỗi bài thì tỷ lệ chương thấp hơn (nguyên tắc TB: nội dung quyết định độ dài, mốc % là tham chiếu kỹ thuật).
+- **Chuyển tiếp giữ nguyên**: mở đầu §4.1 + cuối §4.9 nhắc RAPTOR + "summary trees and knowledge graphs" khớp ch5 — đợt 6 không đụng (đã đối soát byte-identical intro/§4.1-§4.3).
+- **Tư liệu đợt 6**: c4-r6-dump.mjs (dump body + tách 6 bài) · c4-r6-b0-context-augmented.md / c4-r6-b2-late-chunking.md / c4-r6-b3-colpali.md / c4-r6-b4-contextual-retrieval.md / c4-r6-b5-longrag-memorag.md / c4-r6-b7-segmentation.md (bài gốc) · c4-r6-tail-current.md (dump §4.4-§4.9 trước ghi) · c4-r6-tail-draft.md (bản thảo giãn) · c4-r6-draft.md (body mới hoàn chỉnh) · c4-r6-finalize.mjs (ghi DB) · c4-r6-verify.mjs (kiểm chứng 10 bước) · c4-r6-restore.mjs (rollback) · c4-r6-body-backup.md (backup) · c4-r6-body.md (dump trước ghi).
+- KHÔNG commit — tư liệu đợt 4-7 gộp commit "rà soát chương 4" ở đợt 7 như kế hoạch (sau đợt 7 sẽ commit + push 3 repo).
+
+## ĐỢT 7 CH4 — CHỐT CHƯƠNG: KIỂM CHỨNG TỔNG THỂ CUỐI + COMMIT + PUSH (12/12/2026)
+
+- **Kiểm chứng tổng thể cuối c4-r7-final-verify.mjs — ĐẠT HẾT 10/10** (khuôn 8 bước kế
+  hoạch, mở rộng theo khuôn ch3 đợt 6): 1) refs toàn sách 96 mục liên tục không trùng/thiếu
+  · 2) không trích treo MỌI CHƯƠNG (ch1 99 · ch2 109 · ch3 192 · ch4 331 trích) · 3) 96/96
+  chú giải appendix khớp mục · 4) render marked sạch 4 body + refs (96 paras) + appendix
+  (123 paras) · 5) toàn phần sạch ký tự Việt/CJK · 6) 9 mục 4.1-4.9 liền mạch, 9 heading
+  ## không trùng · 7) 0 placeholder {{}}/TODO/XXX/【, 88 nhóm gộp [n, n] đúng format,
+  3 chuỗi vá đợt 4 còn nguyên 3/3 · 8) chuyển tiếp ch3→ch4 (mở đầu §4.1 "Chapter 3
+  closed…") + ch4→ch5 ("summary trees and knowledge graphs" cuối §4.9) khớp.
+- **Đo tỷ lệ giữ nguyên liệu lần cuối**: body 10.984 từ = **40,8% thước toàn bộ
+  (26.933) / 51,2% thước core (21.434)**. Đích kế hoạch 44-46%: lệch — giải trình theo
+  nguyên tắc TB "nội dung quyết định độ dài": 42/42 mục worklist đợt 4 + giãn chiều sâu
+  đợt 5-6 triển khai hết ở mật độ khuôn sách, cả 2 cụm A (53% chất liệu) lẫn B hết
+  chất liệu khai thác thêm mà không lặp/độn; độ phủ theo bài ngang chương đã chốt
+  (cụm B 55,4% core ≈ ch3 56,5%); ch4 gánh 9 bài/26.933 từ toàn bộ nên tỷ lệ cả
+  chương thấp hơn band ch1-ch3 (5-7 bài/chương) là hệ quả cấu trúc chất liệu, không
+  phải thiếu nội dung. KHÔNG nhồi để lấy mốc % (nguyên tắc 3).
+- **Trích dẫn cuối**: 331 trích lượt · 45 nguồn duy nhất (27 tái dùng ch1-ch3 + 15 mới
+  khối ch4 + bandit-rag [81], truthfulrag [13], memonce [23] tái dùng) · KHÔNG nguồn
+  mới nào ngoài dự kiến đợt 4 → đánh số toàn sách [1]-[96] giữ nguyên như chốt đợt 2.
+- **App stats sau đợt 6** (API /api/books/:id/manuscript): 40.631 từ đã biên tập
+  ≈ 135 trang in · 7 section đã biên tập · 5 chương chờ · chất liệu gốc 120.990 từ.
+- **Xuất bản thử PDF/EPUB: BỎ** theo chỉ thị TB đợt 6 ch3 (kiểm cấu trúc qua DB đủ).
+- **Commit "rà soát chương 4"** gộp tư liệu đợt 4-7: c4-r4-* 9 tệp · c4-r5-* 15 tệp
+  (kể 9 tệp a*p_* dump phần đuôi bài cho giãn đợt 5) · c4-r6-* 15 tệp · c4-r7-check.mjs
+  + c4-r7-final-verify.mjs · c4-plan-measure.mjs/.txt · c4-rounds-plan.md (checklist
+  đợt 7 ✓) · c4-key-map.md (mục đợt 4-7) → push origin (public) + backup private
+  (force-push snapshot) → xác minh GitHub API.
+- **CHƯƠNG 4 HOÀN TẤT 7/7 ĐỢT** (đợt 1 biên tập hợp nhất · đợt 2 chốt đánh số
+  [83]-[96] · đợt 3 kiểm xuất + lưu kho · đợt 4 rà biên tập viên toàn văn 42 mục/0 lỗi
+  số học · đợt 5 mở rộng A 20/20 mục +3.742 từ · đợt 6 mở rộng B 22/22 mục +3.695 từ
+  · đợt 7 chốt chương verify 10/10). Chương kế tiếp: ch5 "Summary Trees & Knowledge
+  Graphs" theo khuôn 6 đợt chuẩn.

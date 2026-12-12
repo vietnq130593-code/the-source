@@ -1,0 +1,64 @@
+
+Despite its advantages, proposition-level retrieval is not without controversy and limitations. Some researchers argue that this approach may be overly granular for certain tasks, where larger context units are necessary to capture pragmatic or discourse-level information [3]. For tasks requiring understanding of narrative flow or argumentative structure, the loss of context inherent in proposition extraction may actually degrade performance.
+
+The computational overhead of proposition extraction represents another significant limitation. The process of identifying propositions from text requires sophisticated natural language processing that is computationally expensive compared to simple chunking [4]. This overhead may outweigh the benefits for simpler tasks where chunk-level retrieval performs adequately, creating a trade-off between precision and efficiency.
+
+There is ongoing debate about the optimal level of granularity for different types of reasoning tasks. Rather than adopting a universal proposition approach, some researchers suggest developing task-specific retrieval units that can be optimized for particular applications [6]. This adaptive approach may provide better performance across diverse tasks than a one-size-fits-all proposition strategy.
+
+Evaluation of proposition-level retrieval remains challenging due to the lack of standardized benchmarks. Most existing evaluation metrics focus on document or chunk-level performance, making it difficult to assess proposition-level retrieval on its own terms [1]. The development of new evaluation frameworks that can properly assess the advantages of proposition-level retrieval represents an important area for future research.
+
+## Future Directions and Applications
+
+The field of proposition-level retrieval is still evolving, with several promising directions for future research. One important area is the development of more sophisticated proposition extraction methods that can handle the complexity of natural language while maintaining computational efficiency [4]. Advances in large language models may enable more accurate proposition identification through improved semantic understanding.
+
+The integration of multimodal knowledge graphs with proposition-level retrieval represents another promising direction. By combining propositional text with visual and structured knowledge, systems could enhance performance on tasks requiring both textual and visual evidence [5]. This multimodal approach could be particularly valuable for domains like medical diagnosis, where information is often presented in diverse formats.
+
+Proposition-level retrieval shows particular promise for specialized domains where precise semantic units are critical for reliable decision-making. In fields like medicine, legal reasoning, and scientific research, the accuracy of individual propositions can directly impact outcomes. The development of domain-specific proposition extraction methods could significantly improve performance in these high-stakes applications.
+
+Advances in interpretable embeddings for entity matching could be combined with proposition retrieval to provide more transparent and auditable reasoning processes [10]. This transparency is increasingly important as AI systems are deployed in sensitive domains where decisions must be explainable and justifiable.
+
+The development of modular frameworks that can dynamically adjust retrieval granularity based on task requirements represents an important direction for future RAG systems [6]. Such systems could automatically select the optimal level of granularity—whether document, chunk, or proposition—based on the specific needs of each query, maximizing performance across diverse applications.
+
+## References
+
+[1] Think-on-Graph 2.0: Deep and Faithful Large Language Model Reasoning with Knowledge-guided Retrieval Augmented Generation — arXiv (Cornell University) (2024) — DOI: 10.48550/arxiv.2407.10805
+
+[2] CommunityKG-RAG: Leveraging Community Structures in Knowledge Graphs for Advanced Retrieval-Augmented Generation in Fact-Checking — arXiv.org (2024) — DOI: 10.48550/arXiv.2408.08535
+
+[3] Simple is Effective: The Roles of Graphs and Large Language Models in Knowledge-Graph-Based Retrieval-Augmented Generation — International Conference on Learning Representations (2024) — DOI: 10.48550/arXiv.2410.20724
+
+[4] Simple Is Effective: The Roles of Graphs and Large Language Models in Knowledge-Graph-Based Retrieval-Augmented Generation — arXiv (Cornell University) (2024) — DOI: 10.48550/arxiv.2410.20724
+
+[5] mKG-RAG: Leveraging Multimodal Knowledge Graphs in Retrieval-Augmented Generation for Knowledge-intensive VQA — Annual International ACM SIGIR Conference on Research and Development in Information Retrieval (2025) — DOI: 10.1145/3805712.3809680
+
+[6] FRAG: A Flexible Modular Framework for Retrieval-Augmented Generation based on Knowledge Graphs — Annual Meeting of the Association for Computational Linguistics (2025) — DOI: 10.48550/arXiv.2501.09957
+
+[8] TruthfulRAG: Resolving Factual-level Conflicts in Retrieval-Augmented Generation with Knowledge Graphs — AAAI Conference on Artificial Intelligence (2025) — DOI: 10.48550/arXiv.2511.10375
+
+[9] Topology Hub Optimal Transport: Eliminating Long Context Dilution at Flash Speed — arXiv (2026)
+
+[10] Decision Columns as an Index: Interpretable Embeddings for Explainable Entity Matching and Search — arXiv (2026)
+
+## Research Appendix
+
+[1] Think-on-Graph 2.0 introduces a knowledge-guided retrieval approach that enhances LLM reasoning by retrieving specific propositions rather than document chunks. The method demonstrates improved performance on complex reasoning tasks by aligning retrieval with the semantic structure of knowledge.
+
+[2] CommunityKG-RAG leverages community structures in knowledge graphs to enhance retrieval for fact-checking tasks. The research shows that proposition-level retrieval combined with graph community analysis improves the accuracy of multi-hop reasoning.
+
+[3] The "Simple is Effective" paper explores the complementary roles of graphs and LLMs in knowledge-based RAG systems. Research indicates that proposition-level retrieval provides better alignment with reasoning requirements than traditional chunking methods.
+
+[4] This research further develops the integration of graphs and LLMs for RAG, showing proposition extraction improves knowledge grounding. The study demonstrates that propositions enable more precise retrieval for complex reasoning tasks compared to larger text units.
+
+[5] mKG-RAG extends proposition-level retrieval to multimodal knowledge graphs, combining textual propositions with visual information. The research shows enhanced performance on visual question answering through integrated multimodal proposition retrieval.
+
+[6] FRAG presents a flexible framework for RAG based on knowledge graphs that can adapt retrieval granularity. The research demonstrates that dynamically adjusting between document, chunk, and proposition levels based on task requirements improves overall performance.
+
+[8] TruthfulRAG addresses factual conflicts in RAG systems using knowledge graphs. The research demonstrates proposition-level retrieval helps identify and resolve inconsistencies between retrieved information, improving factual accuracy.
+
+[9] This research introduces Topology Hub Optimal Transport to address long context dilution in retrieval systems. The method shows proposition-level retrieval maintains relevance signals more effectively than chunk-based approaches.
+
+[10] Decision Columns research develops interpretable embeddings for entity matching that can complement proposition retrieval. The approach provides transparency in how retrieved propositions relate to query entities, improving explainability.
+
+## Dataset and Metrics
+
+Common evaluation datasets for proposition-level retrieval include HotpotQA, FEVER, and MedQA, which assess multi-hop reasoning and fact verification. Standard metrics include precision@k, recall@k, and mean reciprocal rank (MRR), with specialized metrics like proposition alignment score being developed for more granular evaluation.

@@ -1,0 +1,11 @@
+9 bài ch4: core 21434 / toàn bộ 26933
+body hiện 3543 từ = 13.2% (toàn bộ) / 16.5% (core)
+Context-Augmented Embeddings: Enhancing Domain-Specific and Temporally Sensitive Queries in RAG Systems [core 1768/toàn 2277]
+Retrieval Units in RAG Systems: Document-Level vs. Knowledge Graph-Based Approaches [core 6846/toàn 7473]
+Late Chunking in Document Processing: Preserving Context While Optimizing Computational Efficiency [core 1188/toàn 1652]
+Why ColPali and ColQwen Outperform OCR Pipelines in Document Retrieval [core 1696/toàn 2412]
+How Contextual Retrieval Reduces Retrieval Failure Rates by 49-67% [core 1573/toàn 2170]
+When LongRAG and MemoRAG Outperform Short Chunking in Long-Context Scenarios [core 1948/toàn 2937]
+Proposition-Level Retrieval: Dense X and PROPS Outperform Traditional Units for Complex Reasoning [core 1491/toàn 2065]
+Optimal Document Segmentation Strategies: Balancing Context, Structure, and Retrieval Efficiency [core 1829/toàn 2393]
+Chunk-Based vs. Source-Level Retrieval in Long-Document Processing: Performance Impacts and Cost Efficiency [core 3095/toàn 3554]
