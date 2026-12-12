@@ -1,0 +1,210 @@
+# KẾ HOẠCH CHƯƠNG TRÌNH SYSTEM CARDS 15 ĐIỂM — RÀ VÀ BỔ SUNG CHƯƠNG 1-4
+
+Ngày 12/12/2026 · lập theo chỉ thị TB sau khi phê chuẩn bộ tiêu chí (system-cards-checklist.md)
+· sách "A Map of Modern RAG Systems" (9 chương; 4 đã biên tập: #0 Evolution Map 6.491 từ ·
+#1 Query Transformation 5.535 · #2 Fusion & Rerank 9.307 · #3 Retrieval Units & Contextual
+Embeddings 10.984 · 5 chương #4/#5/#6/#8/#9 đang chờ body).
+
+Mục tiêu: mọi hệ RAG xuất hiện trong 4 chương đầu — hệ chính lẫn hệ phụ — được cung cấp
+thông tin đầy đủ nhất MỨC NGUỒN cho phép theo 15 tiêu chí card (Nguồn gốc & bối cảnh ·
+Phân loại & độ phức tạp · Kiến trúc 2 pha offline/online · Execution trace theo query mẫu ·
+Chiến lược chunking/indexing · Toán & hàm tính điểm · Prompt templates nguyên văn · Latency ·
+Chi phí token & hạ tầng · Precision/Recall/Faithfulness · Scaling bottleneck · Sweet spot ·
+Anti-patterns & production failure modes · Metrics · Golden dataset). Nguồn thiếu mục nào
+thì bỏ mục đó — KHÔNG bịa, không độn.
+
+Công việc chia **8 Phase (0-7)**, mỗi Phase đúng 1 phiên làm việc trọn vẹn — tránh quá tải
+ngữ cảnh dẫn thiếu sót (yêu cầu TB). Từ chương 5 trở đi, chuẩn card được đối chiếu NGAY
+trong quy trình biên tập chương mới (mục 7 dưới) — 4 chương đầu là chương trình hồi cứu
+riêng này.
+
+## 1. CĂN CỨ ĐÃ CÓ SẴN (không phải làm lại)
+
+- **system-cards-checklist.md** — 15 tiêu chí + 2 nguyên tắc chỉ đạo (bỏ thương hiệu The
+  Source; mức nguồn quyết định) + trạng thái quét 9 chương (tầng 1 có mục riêng / tầng 2
+  đề danh / tầng 3 chưa vào sách).
+- **sys-scan-report.txt** — số lần nhắc từng hệ trong body 4 chương + danh mục bài gốc gán
+  5 chương chờ.
+- **cards-gap-preliminary.md** (script cards-gap-scan.mjs, quét marker ±700 ký tự quanh mỗi
+  lần nhắc) — bảng gap SƠ BỘ 15 tiêu chí × ~45 hệ. Kết luận định hướng:
+  - Tiêu chí sách đã mạnh: **5 chunking/indexing · 6 scoring/loss · 10 precision/recall ·
+    14 metrics** (sách giàu con số, công thức RRF có sẵn, NDCG/MRR có sẵn).
+  - Tiêu chí thiếu CÓ HỆ THỐNG (trọng tâm bổ sung): **3 kiến trúc 2 pha offline/online ·
+    4 execution trace theo query mẫu · 7 prompt nguyên văn (ô 7 dương nhiều là dương tính
+    giả — từ "prompting"; prompt trích nguyên văn gần như chưa có) · 8 latency định lượng ·
+    9 chi phí token/cần theo pha · 13 failure modes dạng triệu chứng→gốc→vá**.
+  - Tiêu chí rải rác tùy hệ: 1 origin (thường có 1 mảnh, thiếu cặp "paper + năm +
+    bottleneck"), 2 lineage (naive/advanced/modular/agentic — chỉ nói ngầm), 11 scaling,
+    12 sweet spot (nói ngầm), 15 golden dataset (chỉ chương có bài eval).
+- Dump bài gốc: c3-bodies.txt (7 bài chương #2 Fusion) · c4-bodies.txt (9 bài chương #3
+  Units) có sẵn; chương #0 và #1 dump lại theo khuôn c1-dump-articles.ts / c2-dump-articles.ts
+  (a*p_* hiện có chỉ là dump PHẦN ĐUÔI bài phục vụ đợt 6 ch#3 — không dùng làm nguyên liệu
+  card). Phase 0 xác minh đủ 26 bài trước khi rà.
+
+## 2. NGUYÊN TẮC XUYÊN SUỐT (mọi Phase)
+
+1. **Mức nguồn quyết định** — nguyên liệu = bài gốc trong DB + References [1]-[96] + chú
+   giải Appendix. Thiếu → bỏ mục, ghi "nguồn không hỗ trợ" trong card nội bộ. Không bịa.
+2. **Không đụng đánh số** [1]-[96] — 100% tái dùng nguồn sẵn (như đợt 8). Phase nào thấy
+   bắt buộc nguồn mới → DỪNG, báo TB duyệt riêng (khuôn đợt 5 thêm [81]/[82]).
+3. **Không tái cấu trúc** — giãn/chèn tại chỗ trong mục hiện có; không di chuyển câu có
+   sẵn; không đổi heading; không tạo bảng/rô mới trong body — thông tin card viết dưới
+   dạng văn xuôi hợp nhất đúng văn phong sách.
+4. **Không chẩn độ dài theo chương khác** — band số chỉ ước hoạch; nội dung quyết định.
+5. **1 Phase = 1 phiên trọn** (dump → draft → finalize → verify → key-map → commit → push
+   → báo cáo TB kèm bảng card trước/sau) — không gộp Phase để tránh quá tải ngữ cảnh.
+6. **KHÔNG xuất bản thử PDF/EPUB** khi TB chưa ra lệnh (giữ chỉ thị từ đợt 6).
+7. Mỗi Phase giữ bộ script khuôn đợt 5-8: dump + backup · finalize guard idempotent +
+   rollback · verify (khuôn 10-11 bước + bước card-check mới) — đặt tên cards-r<n>-*.
+
+## 3. THANG ĐO MỨC CARD (verify dùng thang này)
+
+| Mức | Định nghĩa |
+|---|---|
+| 0 | Tên chưa xuất hiện trong body |
+| 1 | Name-drop 1-2 câu (đề danh) — hiện trạng tầng 2 |
+| 2 | Có nội dung thật nhưng chưa theo khung card (thiếu ≥1 tiêu chí mà nguồn còn hỗ trợ) |
+| 3 | Đạt — mọi tiêu chí NGUỒN CÒN HỖ TRỢ đều có nội dung tương xứng trong body |
+
+"Nguồn còn hỗ trợ" = trong bài gốc/refs/appendix tồn tại nguyên liệu cho tiêu chí đó (ví dụ
+bài gốc trích prompt nguyên văn → tiêu chí 7 bắt buộc; bài chỉ nói "prompting" không trích
+→ tiêu chí 7 ghi "nguồn không hỗ trợ", bỏ hợp lệ). Chữ ký quyết định do Phase 0 lập card
+nội bộ 15 ô cho từng hệ — ô nào rỗng vì nguồn thì ghi rõ để verify không đòi.
+
+## 4. LỘ TRÌNH 8 PHASE
+
+Ước từ là band hoạch định (khuôn công suất 1 đợt 1.200-3.700 từ đã kiểm chứng đợt 5-8);
+Phase 0 sẽ chốt lại chính xác sau khi rà nguyên liệu — sai lệch lớn thì báo TB trước Phase 1.
+
+### PHASE 0 — Rà nguyên liệu & worklist chi tiết + vệ sinh thương hiệu (chỉ đọc body chương)
+- Đọc đủ 26 bài gốc 4 chương (xác minh dump; thiếu thì dump lại từ DB theo chapterId).
+- Với MỖI hệ (tầng 1 + tầng 2, danh mục sys-scan-report): lập **card nội bộ 15 ô** từ nguyên
+  liệu nguồn — điền trích nguyên văn + vị trí bài gốc, hoặc "nguồn không hỗ trợ".
+- Từ card sinh **worklist chèn chi tiết**: từng mục gồm vị trí (mục § + câu mốc trước/sau),
+  nội dung cần bổ sung (tiêu chí nào, câu gì), nguồn (bài gốc nào/refs nào), ước từ. Tách
+  6 file đúng phạm vi Phase 1-6: cards-worklist-ch0.md · ch1.md · ch2a.md · ch2b.md ·
+  ch3a.md · ch3b.md.
+- **Vệ sinh thương hiệu** (việc ghi DB nhỏ, làm ngay trong Phase 0): viết lại 2 câu preface
+  nêu "The Source" theo khung kinh nghiệm cá nhân (bỏ tên app) + dọn Book.description
+  metadata (bỏ khuôn "hiện thực trong THE SOURCE") — commit riêng, verify preface không
+  còn chuỗi "The Source"/"the source" dạng thương hiệu (danh từ chung giữ).
+- Chốt band ước từng Phase 1-6 + bảng tóm "hệ × mức hiện tại → mức đích" — báo TB.
+- KHÔNG đụng body 4 chương (Phase 1-6 mới ghi).
+
+### PHASE 1 — Chương #0 The RAG Evolution Map (§1.1-§1.8)
+Hệ: REALM · RETRO · FiD (§1.2, lịch sử pre-modern — origin/lineage đã có, thiếu trace/2-pha
+theo mức nguồn) · GraphRAG · STAR-RAG · CommunityKG-RAG · TagRAG · Think-on-Graph 2.0 ·
+TruthfulRAG · StructuGraphRAG · LazyGraphRAG · mKG-RAG · MemOnce (§1.3-§1.6, §1.8 — nâng từ
+mức 1-2 lên 3 theo nguyên liệu). Ước **+1.200-2.200 từ**.
+
+### PHASE 2 — Chương #1 Query Transformation (§2.1-§2.9)
+Hệ: HyDE (§2.2 — card đầy đủ: 2-pha offline/online, trace 1 query, prompt gốc, latency
+"một lần sinh tài liệu giả", sweet spot/hạn chế) · KG-based rewriting (§2.4) · step-back
+(§2.5) · decomposition (§2.6) · mmRAG · CommunityKG-RAG · HybridRAG · CobbleAI (§2.6-2.7).
+Ước **+1.200-2.500 từ**.
+
+### PHASE 3 — Chương #2 phần A: Fusion (§3.1-§3.5)
+Hệ: RRF (§3.2 — có công thức/sweet spot; thiếu 2-pha trace "1 query qua 3 retriever →
+gộp", scaling khi corpus lớn, golden dataset theo TREC) · weighted RRF · dynamic fusion
+(§3.3) · cross-modal RRF (§3.4) · hybrid determinants (§3.5) · STAR-RAG · bandit-RAG ·
+De-TarDis · mmRAG (vị trí ch2). Ước **+1.500-3.000 từ**.
+
+### PHASE 4 — Chương #2 phần B: Rerank (§3.6-§3.9)
+Hệ: bi-/cross-encoder (§3.6) · ColBERT/PLAID (§3.7 — late interaction đã sâu; thêm
+latency/cost P95 theo mức nguồn) · RankGPT/RankZephyr/RankLLaMA (§3.8 — prompt permutation
+nguyên văn nếu bài gốc trích, crossover cost) · TagRAG · ToR-RAG · schema-matching ·
+MiniMax-01 (§3.6/§3.8). Ước **+1.500-3.000 từ**.
+
+### PHASE 5 — Chương #3 phần A: Retrieval units (§4.1-§4.6)
+Hệ: Dense X/PROPS + document-level (§4.2) · economics digest/sparse reading (§4.3 — đã
+sâu về 9; thiếu 2-pha indexing rõ) · late chunking (§4.4) · contextual retrieval /
+contextual embeddings / context-augmented (§4.5-§4.6 — trace + cost re-embed). Ước
+**+1.500-3.000 từ**.
+
+### PHASE 6 — Chương #3 phần B: Long units & multimodal (§4.7-§4.9)
+Hệ: LongRAG · MemoRAG (§4.7) · ColPali/ColQwen (§4.8) · Document GraphRAG · HiVe-Mem ·
+Think-on-Graph 2.0 · STAR-RAG · bandit (vị trí ch3) + rà §4.9 rest-of-map. Ước
+**+1.500-3.000 từ**.
+
+### PHASE 7 — Rà chéo & chốt chương trình
+- Chạy card-check toàn 4 chương (rerun cards-gap-scan trên body mới + đối chiếu tay card
+  nội bộ): mọi hệ đạt 3 hoặc "nguồn không hỗ trợ" hợp lệ; không hệ nào tụt sau giãn.
+- Rà lặp nội dung chéo chương (hệ xuất hiện nhiều chương — STAR-RAG/mmRAG/bandit — nói sâu
+  1 chỗ, chỗ khác tham chiếu không lặp nguyên văn).
+- Verify tổng thể khuôn chốt (refs liên tục · không trích treo · 96 chú giải · render ·
+  không ký tự Việt/CJK · heading 9 mục mỗi chương · byte-identical phần không đụng).
+- Commit tổng tư liệu chương trình + push 2 repo + báo cáo TB (bảng mức 3 trước/sau).
+
+**Band tổng chương trình: +8.000-15.000 từ** cho 4 chương (Phase 0 chốt; nguyên tắc: nội
+dung quyết định, band chỉ để TB hình dung quy mô).
+
+## 5. QUY TRÌNH CHUẨN MỖI PHASE 1-6 (khuôn đợt 8 mở rộng, 8 bước)
+
+1. `cards-r<n>-dump.mjs` — dump body chương theo phạm vi + backup trước ghi.
+2. Thu nguyên liệu: đọc worklist + trích đoạn bài gốc liên quan (nguyên văn cho 7 prompt,
+   con số cho 8/9/14) — KHÔNG viết ngoài nguyên liệu.
+3. Soạn `cards-r<n>-draft.md` — giãn theo worklist, chỉ đụng vị trí liệt kê, văn phong mục 6.
+4. `cards-r<n>-finalize.mjs` — ghi DB chỉ body chương đó, guard idempotent (body hiện tại ==
+   backup) + `cards-r<n>-restore.mjs` rollback.
+5. `cards-r<n>-verify.mjs` — khuôn verify 10 bước (refs · trích treo · chú giải · render ·
+   ký tự · heading · byte-identical phần không đụng) + **bước card-check**: rerun gap-scan
+   phạm vi Phase — mọi hệ cấp 3 hoặc ghi "nguồn không hỗ trợ"; worklist 100% mục hoàn tất.
+6. key-map chương ghi "PHASE n — card theo hệ (tên chương)".
+7. Commit tư liệu Phase (script + worklist + draft + card nội bộ) + push origin +
+   backup-to-private + xác minh GitHub API.
+8. Báo cáo TB: bảng card trước/sau (mức từng hệ + số tiêu chí đạt), số từ/trích trước-sau,
+   mọi quyết định "bỏ vì nguồn không hỗ trợ".
+
+## 6. QUY TẮC VĂN PHONG (yêu cầu cốt lõi TB — bổ sung khớp ngữ cảnh tự nhiên)
+
+1. **Trước khi viết mỗi chỗ chèn: đọc 2 câu trước + 2 câu sau** trong body — xác định thể
+   đoạn (định nghĩa / cơ chế / ứng dụng / số liệu / hạn chế / hướng nghiên cứu) — viết đúng
+   thể đó.
+2. **Câu mở đầu bổ sung nối ngữ nghĩa với câu đứng trước** (lặp danh từ chủ đề của câu
+   trước); câu kết trôi tiếp về câu sau đã có — không đổi câu có sẵn, không mở bằng nhãn
+   ("Origin:", "Latency:") — card là văn xuôi hợp nhất, không liệt kê máy.
+3. Mẫu câu theo thể đoạn (bám văn phong sách hiện có):
+   - 2 pha kiến trúc: "The pipeline splits cleanly in two: at index time …; at query
+     time …" — nối vào câu cơ chế đang có.
+   - Trace: "Walk one query through it: …" (đúng giọng "Consider…" sách dùng).
+   - Số liệu latency/cost: "The cost side is equally concrete: …" / "The latency budget
+     is dominated by …".
+   - Sweet spot: "The sweet spot is narrow and specific: …".
+   - Failure modes: "The production failure modes are consistent across deployments:
+     the symptom is …, the root cause …, the fix …" — giọng post-mortem như §3.6 paradox.
+   - Golden dataset: "The evaluation debt is the tell: …".
+4. Mỗi mảng card chỉ viết đúng 1 lần tại vị trí tự nhiên nhất (mục chủ đề của hệ); các
+   lần nhắc hệ ở chương khác chỉ tham chiếu ngắn — Phase 7 rà chống lặp.
+5. Tiếng Anh toàn văn; trích dẫn [n] theo quy ước; 0 ký tự Việt/CJK.
+
+## 7. QUY TRÌNH CHƯƠNG 5 TRỞ ĐI (chuẩn mới áp NGAY khi biên tập chương mới)
+
+Trong khuôn biên tập chương mới (như ch1-4 đã làm), thêm 3 bước:
+1. **Lập card nội bộ TRƯỚC khi viết body** — cho mọi hệ chính của chương, từ bài gốc
+   chương đó: card 15 ô, ô rỗng ghi "nguồn không hỗ trợ".
+2. **Viết body theo card** — mọi tiêu chí nguồn còn hỗ trợ có nội dung tương xứng tại mục
+   chủ đề; hệ phụ tối thiểu 1-2 câu cơ chế.
+3. **Verify thêm bước card-check** (bước khuôn trên) trước khi chốt chương.
+
+Chương đầu áp: #4 Summary Trees & Knowledge Graphs (11 bài gán: RAPTOR · HippoRAG 1/2 ·
+GraphRAG · LightRAG · LazyGraphRAG · SiReRAG · MemGPT/Letta · Mem0 · Zep/Graphiti · GNN vs
+Personalized PageRank).
+
+## 8. RỦI RO & BIỆN PHÁP
+
+| Rủi ro | Biện pháp |
+|---|---|
+| Nguồn thiếu mục (đặc biệt 7 prompt nguyên văn, 11 scaling, 15 golden) | Bỏ mục hợp lệ — ghi "nguồn không hỗ trợ" trong card nội bộ; không bịa |
+| Nguyên liệu có trong bài gốc nhưng đã bị cắt khi biên tập | Phase 0 rà toàn văn bài gốc, khôi phục đúng mức (khuôn đợt 5 đã làm) |
+| Cần nguồn mới cho card | DỪNG Phase — báo TB duyệt biểu số (khuôn đợt 5) |
+| Quá tải ngữ cảnh khi 1 Phase quá nặng | Worklist tách file; Phase nào vượt band >1,5 lần → tách tiếp Phase phụ (a/b) như ch2/ch3 đã tách |
+| Band ước lệch thực đo | Phase 0 chốt lại; nguyên tắc nội dung quyết định |
+| Lặp nội dung chéo chương | Phase 7 rà chéo; nguyên tắc "viết 1 lần tại vị trí tự nhiên nhất" |
+
+## 9. TRÌNH TỰ PHÊ DUYỆT
+
+Kế hoạch này chờ TB duyệt. Sau duyệt: **Phase 0 → báo bảng card + band chốt → duyệt từng
+cặp Phase liên tiếp** (TB có thể chỉnh phạm vi từng Phase trước khi chạy). Mọi Phase kết
+thúc bằng báo cáo đầy đủ — TB quyết định Phase kế tiếp.
+
+Trạng thái: ĐÃ LẬP KẾ HOẠCH — chờ phê duyệt, chưa ghi bất kỳ body chương nào.
