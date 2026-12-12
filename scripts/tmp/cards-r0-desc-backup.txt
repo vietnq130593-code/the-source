@@ -1,0 +1,1 @@
+Tập hợp 9 chương về kiến trúc RAG hiện đại — mỗi chương 1 chủ đề, nhiều bài, khuôn: nguyên lý → hiện thực trong THE SOURCE → khi nào chọn. Góc khác biệt: mọi chương đối chiếu hệ thống production thật (~1.300 nguồn, Hybrid GraphRAG + Agentic Verifier), không review paper suông. Chỉ thị TB 09/12: bản in sách dùng TIẾNG ANH — bài lấy bản gốc EN, chương đặt tên EN.

@@ -203,8 +203,9 @@ Personalized PageRank).
 
 ## 9. TRÌNH TỰ PHÊ DUYỆT
 
-Kế hoạch này chờ TB duyệt. Sau duyệt: **Phase 0 → báo bảng card + band chốt → duyệt từng
-cặp Phase liên tiếp** (TB có thể chỉnh phạm vi từng Phase trước khi chạy). Mọi Phase kết
-thúc bằng báo cáo đầy đủ — TB quyết định Phase kế tiếp.
+Kế hoạch được TB phê duyệt 12/12 ("Ok tiến hành Phase 0"). **PHASE 0 ĐÃ HOÀN TẤT 12/12**
+(cards-phase0-report.md): 26 bài gốc dump đủ · card nội bộ 45 hệ · 6 worklist 41 mục ·
+thương hiệu preface/desc vệ sinh xong · band chốt lại +2.860-3.900 từ (giải trình trong
+báo cáo). Tiếp theo: Phase 1-6 theo worklist, mỗi Phase báo TB trước khi sang Phase kế.
 
-Trạng thái: ĐÃ LẬP KẾ HOẠCH — chờ phê duyệt, chưa ghi bất kỳ body chương nào.
+Trạng thái: PHASE 0 XONG — chờ TB lệnh Phase 1 (ch0, 12 mục +530-610 từ).
