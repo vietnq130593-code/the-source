@@ -156,3 +156,55 @@ Kiểm chứng tổng thể cuối:
 
 **CHƯƠNG 3 HOÀN TẤT 6/6 ĐỢT** (đợt 1 biên tập · đợt 2 chốt số · đợt 3 kiểm xuất + lưu kho ·
 đợt 4 rà biên tập viên toàn văn · đợt 5 rà soát mở rộng · đợt 6 chốt chương).
+
+## ĐỢT 8 CH3 — BỔ SUNG GIẢI THÍCH THUẬT NGỮ THEO PHẢN HỒI TB (12/12/2026)
+
+- **Bối cảnh**: TB đọc hết chương 3, phản hồi 25 thuật ngữ "được nhắc nhưng không/khó
+  giải thích". Kiểm chứng 6 script (c3-term-check.mjs + -b/-c/-d/-e/-f, tư liệu
+  c3-term-plan.md): 16/25 name-drop đúng như TB nói (1 câu hoặc 1 clause liệt kê) ·
+  9/25 khái niệm có chiều sâu nhưng thuật ngữ chưa mở khóa (lexical/sparse đồng danh
+  không nói rõ; bi-/cross-encoder gặp ở §3.6 trước chỗ giải §3.7; attention chưa từng
+  được giới thiệu ở chương nào).
+- **Đã ghi DB** (c3-r8-finalize.mjs, guard idempotent: body hiện tại == backup mới ghi;
+  rollback c3-r8-restore.mjs): body 8.133 → **9.307 từ** (+1.174), chỉ ghi body:CH3 —
+  References/Appendix KHÔNG đụng (không nguồn mới → không đụng đánh số [1]-[96]).
+- **Giãn 20/20 mục worklist W1-W20** (c3-r8-patch.py, 15 patch khớp đúng 1 lần mỗi
+  patch): W1 STAR-RAG §3.2 (semantic+topological, lọc weakly-relation, 28% accuracy/22%
+  overhead — đúng chú giải [6]) · W2 mmRAG §3.3 lần đầu (modular theo modality +
+  intervention points [18]) · W3-W6 giãn 4 hướng research directions thành câu đầy đủ
+  (temporal weighting = function of age · active probing = measurement thay chờ ·
+  self-improvement = deployment thành training data · standardised evaluation = benchmark
+  side) · W7 attention định nghĩa tại chỗ §3.4 (learned weighting scheme → cross-attention
+  2 stream → gating multiplier) · W8 gloss đồng danh lexical=sparse / dense=embedding §3.1
+  (mở khóa 6 thuật ngữ nhóm B một lần) · W9 fusion weights gloss §3.3 (multiplier of
+  trust) · W10-W11 bi-/cross-encoder gloss §3.6 (compression vs 1 forward pass/cặp) ·
+  W12-W13 hierarchical/cross-document variants giãn §3.6 · W14-W15 MSMARCO (Bing queries
+  + web passages) / Natural Questions (real Google queries + Wikipedia) gloss ·
+  W16 CommunityKG-RAG §3.7 (zero-shot, claims verified across sources) · W17 RankGPT
+  (pattern-setter — LLM tổng quát emit permutation) vs RankZephyr/RankLLaMA (specialists'
+  reply — compact open-weight tuned listwise) §3.8 · W18 TagRAG §3.6 (tags theo tầng
+  hierarchy, vá fragment-level) · W19 ToR-RAG §3.6 (tree-of-retrieval — sub-questions
+  nhánh, traversal thay linear pass) · W20 schema-matching §3.8 (correspondence giữa
+  2 nguồn cấu trúc, similarity-over-names fail, KG resolves → checkable anchoring).
+- **Mức nguồn giữ đúng**: ToR-RAG/Rank* viết đúng trong phạm vi chú giải Appendix + câu
+  bài gốc — không bịa chi tiết (nguyên tắc riêng đợt 8). Chỉ 2 con số thêm (28%/22%
+  STAR-RAG) đều lấy nguyên chú giải [6] đã ghi trong sách.
+- **Trích dẫn**: 192 → 204 lần dẫn · 44 nguồn duy nhất (không đổi số lượng nguồn —
+  chỉ tăng lần dẫn của 12 nguồn tái dùng [3, 5, 6, 10, 12, 18, 44, 68, 74, 75, 78, 79]).
+- **Kiểm chứng c3-r8-verify.mjs — ĐẠT 11/11**: 10 bước khuôn (refs 96 liên tục · khối
+  ch3 [55]-[82] đủ 28 · không trích treo · 96 chú giải khớp · render sạch · không ký tự
+  Việt/CJK · 9 mục 3.1-3.9 + intro + §3.5/§3.9 byte-identical với trước ghi · ch4
+  nguyên vẹn 10.984 · chuyển tiếp ch3→ch4 nguyên) + bước 11 riêng đợt 8: 23/23 chuỗi
+  đặc trưng 25 thuật ngữ đều có mặt trong body sau giãn.
+- **Đo sau đợt**: 9.307 từ = **50,2% thước toàn phần (18.544) / 64,7% thước core
+  (14.393)** — trước đợt 43,9%/56,5%. Khối lượng +1.174 từ thấp hơn band ước 1.300-1.800
+  (kế hoạch): các chú giải nguồn chỉ hỗ trợ giải ở mức đã viết — dừng đúng mức nguồn,
+  không độn (nguyên tắc TB).
+- **Tư liệu đợt 8**: c3-term-plan.md (kế hoạch TB duyệt) · c3-term-check.mjs/-b/-c/-d/
+  -e/-f (6 script kiểm chứng thuật ngữ) · c3-r8-dump.mjs + c3-r8-body.md + c3-r8-body-backup.md
+  (dump + backup) · c3-r8-annotations.mjs (trích chú giải 14 nguồn) · c3-r8-patch.py
+  (15 patch W1-W20) · c3-r8-draft.md (bản thảo hoàn chỉnh) · c3-r8-finalize.mjs (ghi DB
+  guard) · c3-r8-restore.mjs (rollback) · c3-r8-verify.mjs (11 bước).
+- **CHƯƠNG 3 HIỆN 8/8 ĐỢT** (6 đợt chuẩn + đợt 7 rà số học đợt 4 + đợt 8 bổ sung thuật
+  ngữ theo phản hồi độc giả). Commit "bổ sung thuật ngữ ch3 theo phản hồi TB" → push
+  public + private backup.
