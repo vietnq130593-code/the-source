@@ -91,3 +91,12 @@ scripts/cards-7sys-covers.py + public/images/articles/<7 slug>/cover.png.
 NẠP 7 PAPER XONG + VERIFY PASS — DB 163 bài (7 mới: ch1 7 · ch2 11 · ch3 10 bài/chương).
 Chờ TB lệnh bước kế tiếp (card nội bộ 7 hệ → worklist → ghi body), sau đó mới quay lại
 Phase 1-6 theo cards-program-plan.md.
+
+## 7. THỰC THI 7H-1 CH1 (13/12 — sau lệnh TB "Duyệt, bạn có thể triển khai")
+
+H1 PseudoAct §2.3 (3 câu: cơ chế serialization + 3 triệu chứng + countermeasure 4 nguyên
+thủy + 20.93pp FEVER) + H2 KG-Anchored §2.5 (2 câu: tên + SCUT/China Southern Power Grid +
+skeleton giữ thuật ngữ / topic nối nguyên lý). Body ch1 5535 → 5697 từ (+162), trích giữ
+nguyên 109 (0 [n] mới), mỗi tên đúng 1 lần đầu tiên trong body; verify 25/25 PASS
+(cards-7h1-dump/draft-build/finalize/verify/restore.mjs — idempotent + rollback). Còn lại:
+7H-2 ch2 (5 mục) → 7H-3 ch3 (4 mục).

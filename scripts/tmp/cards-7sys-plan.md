@@ -213,8 +213,9 @@ tiêu chí — verify đợt 7H đối chiếu phần này).
 
 ## 5. TRÌNH TỰ THỰC THI ĐỢT 7H (sau khi TB duyệt)
 
-1. **7H-1 ch1** — dump ch1 → draft H1-H2 → finalize guard idempotent → verify (khuôn 10
-   bước + card-check 7 hệ phạm vi ch1) → key-map → commit + push. 2 mục ~110-130 từ.
+1. **7H-1 ch1 — ĐÃ XONG 13/12** (TB duyệt "Duyệt, bạn có thể triển khai"): dump → draft
+   (H1 99 + H2 63 từ) → finalize guard → verify 25/25 PASS (cards-7h1-*.mjs; rollback
+   sẵn) → commit + push. 2 mục, +162 từ thực tế (band ước 110-130 — nội dung quyết định).
 2. **7H-2 ch2** — khuôn như trên cho H1-H4 ch2a + H1 ch2b. 5 mục ~520-610 từ.
 3. **7H-3 ch3** — khuôn như trên cho H1-H2 ch3a + H1-H2 ch3b. 4 mục ~285-345 từ.
 4. Verify chéo đợt 7H: rerun gap-scan 3 chương — 7 hệ đạt mức 3 trừ PseudoAct (mức 2,
@@ -238,5 +239,5 @@ tiêu chí — verify đợt 7H đối chiếu phần này).
 - ĐÃ XONG (13/12): nạp 7 paper (đợt trước) · card nội bộ 7 hệ (cards-internal.md) · kế
   hoạch này · 11 mục [7H] cập nhật thẳng 5 worklist · cards-program-plan.md bổ sung đợt
   7H vào lộ trình · system-cards-checklist.md cập nhật "đặc lưu ý".
-- CHỜ TB: duyệt kế hoạch vị trí (mục 3) + band ~+915-1.085 từ → lệnh chạy 7H-1/2/3 → sau
-  đó Phase 1-6 như cũ.
+- TB ĐÃ DUYỆT 13/12 ("Duyệt, bạn có thể triển khai") — 7H-1 ch1 ĐÃ CHẠY xong (verify
+  25/25 PASS). Tiếp theo: 7H-2 ch2 (5 mục) → 7H-3 ch3 (4 mục) → Phase 1-6 như cũ.

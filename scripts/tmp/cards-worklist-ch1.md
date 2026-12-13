@@ -80,6 +80,12 @@ Thực hiện trong phiên 7H-1 (cùng lúc dump/finalize ch1, khuôn 8 bước)
 trích [n] mới (trích sẵn ở câu lân cận làm neo). Anchor đã dò 1x trong body 13/12
 (cards-7sys-context2.mjs) — verify lại 1x khi thực thi.
 
+✓ ĐÃ THỰC THI 7H-1 (13/12, TB lệnh "Duyệt, bạn có thể triển khai"): H1+H2 ghi DB —
+5535 → 5697 từ (+162; H1 99 từ + H2 63 từ), trích giữ nguyên 109, PseudoAct/KG-Anchored
+mỗi tên đúng 1 lần vào body; verify 25/25 PASS (cards-7h1-dump/-draft-build/-finalize/
+-verify/-restore.mjs — guard idempotent + rollback sẵn). Phần còn lại của ch1 thuộc
+Phase 2 (W1-W6 cũ).
+
 **H1 · PseudoAct diagnosis + countermeasure (mức 2; card chính đầy đủ = ch6, chương sau) — §2.3, chèn sau câu "…the model writes a coherent overview that drops exactly the technical nuance a specialist document would have matched on [49]." (anchor 1x "drops exactly the technical nuance a specialist document would have matched on"; đọc 2 câu kế cận)**
 - Tiêu chí: 1 Origin · 2 Lineage-mảnh · 3 TwoPhase-mảnh · 10 · 13 Fail · 14 (đích ch6 cho
   phần còn lại: 4 trace · 9 token-compounding · 12 sweet · 15 golden)
