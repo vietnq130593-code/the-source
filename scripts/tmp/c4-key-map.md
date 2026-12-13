@@ -215,3 +215,23 @@ gov-scheme chuyển về khối ch3. Kiểm chứng c3-r5-verify.mjs: body ch4 8
   số học · đợt 5 mở rộng A 20/20 mục +3.742 từ · đợt 6 mở rộng B 22/22 mục +3.695 từ
   · đợt 7 chốt chương verify 10/10). Chương kế tiếp: ch5 "Summary Trees & Knowledge
   Graphs" theo khuôn 6 đợt chuẩn.
+
+## ĐỢT 7H-3 (ch3 này) — ĐỢT 7 HỆ: TriRAG + MemFolder CARD CHÍNH + 2 THAM CHIẾU NGẮN (13/12/2026)
+
+Đợt 7 hệ (cards-7sys-plan.md TB đã duyệt), phạm vi ch3 "Retrieval Units & Contextual
+Embeddings" — body 10.984 → 11.463 từ (+479). KHÔNG đụng đánh số [1]-[96] (0 marker trích
+mới — 331 trích lượt giữ nguyên), KHÔNG đụng References/Appendix, KHÔNG đổi câu có sẵn:
+4 chèn thuần tại chỗ (verify: phần còn lại byte-identical backup).
+
+| chỗ | hệ | loại | nội dung chèn |
+|---|---|---|---|
+| §4.2 cuối cụm fine-end (sau [15]) | **TriRAG [12 khu vực]** | **CARD CHÍNH** | triple = đối trọng graph của proposition · Zhang/Shafiq ICSC 2/2025 + IJSC 10/2025 · minimal viable shape of graph-RAG · 2 pha vector-store-over-facts · precision tầng đơn vị · trace TQA · eval panel + ablation · sweet Ayurveda · hạn chế atomicity ≠ coverage |
+| §4.5 sau [44] | Talk2Doc [61] | tên 1 câu | inter-issue structure trong weighted graph — subgraph (không chunk) là đơn vị truy xuất |
+| §4.8 cuối | SkinMind [65] | tên 1 câu | 2 loại chứng cứ qua 1 multimodal graph — probing loop, evidence first-class |
+| §4.9 sau [77] | **MemFolder [77]** | **CARD CHÍNH** | Liu/Lu…Zhang/Chen 11/2026 · 2 component chia memory groups (RecordFolder + ContextFolder + vòng verify) · 99,0% Mem0 @ 50% ít record +1,9pp · LoCoMo/PersonaMem/LongMemEval + M3-Bench-web/-robot · write-time đổi read-time |
+
+Tư liệu: cards-7h3-worklist.md · -patch.mjs · -draft.md · -body-backup.md · -finalize.mjs
+(guard idempotent) · -restore.mjs · -verify.mjs (ĐẠT HẾT 10/10 + 9b — gồm card-check 29
+mảnh sự kiện + hồi cứu toàn thư 0 trích treo). Ghi chú phiên: 1 lần rollback bản nháp đầu
+(đệ TriRAG §4.4) sau khi fetch remote lộ kế hoạch chuẩn — thực thi lại đúng card chính
+§4.2.

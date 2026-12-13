@@ -60,6 +60,9 @@ rest-of-map (giữ nguyên forward-ref chương 5+).
 
 # ĐỢT 7H — 2 mục ch3 Long units & Multimodal (13/12 · theo cards-7sys-plan.md · TRƯỚC Phase 6)
 
+✓ ĐÃ THỰC THI 7H-3 (13/12, cùng lượt ghi DB với 2 mục ch3a): H1 SkinMind tên §4.8 (34 từ)
++ H2 MemFolder card chính §4.9 (160 từ) — chi tiết trong cards-7h3-report.md mục 1.
+
 Thực hiện trong phiên 7H-3 (cùng chương ch3). Câu chèn KHÔNG kèm trích [n] mới. Anchor đã
 dò 1x trong body 13/12 — verify lại 1x khi thực thi.
 
@@ -94,4 +97,4 @@ dò 1x trong body 13/12 — verify lại 1x khi thực thi.
 Ghi chú chương sau: khi biên tập ch4 (Summary Trees & KG — nhóm Mem0/MemGPT/Zep), 1 câu
 cross-ref MemFolder cạnh Mem0 (đối thoại trực tiếp bằng số 99%/50%) — KHÔNG card mới.
 
-**TỔNG PHASE 6: 5 mục cũ, +330-375 từ. ĐỢT 7H Long units: 2 mục mới, +145-175 từ.**
+**TỔNG PHASE 6: 5 mục cũ, +330-375 từ. ĐỢT 7H Long units: 2 mục — ĐÃ THỰC THI 13/12, thực tế +194 từ (MemFolder card 160 + SkinMind 34).**

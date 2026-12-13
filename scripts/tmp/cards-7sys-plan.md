@@ -223,7 +223,14 @@ tiêu chí — verify đợt 7H đối chiếu phần này).
    chiếu bài gốc → nội dung quyết định), trích giữ nguyên 204 (0 [n] mới), 5 tên hệ lần đầu
    vào body ch2 (SkinMind 2x = tên + SkinMind-KG). Lưu ý: origin KG-Anchored không lặp ở
    ch2 (đã ghi ch1 §2.5 đợt 7H-1 — nguyên tắc 1.2).
-3. **7H-3 ch3** — khuôn như trên cho H1-H2 ch3a + H1-H2 ch3b. 4 mục ~285-345 từ.
+3. **7H-3 ch3 — ĐÃ XONG 13/12** (TB chỉ thị "Tiếp tục 7H-3 ch3"): dump → draft →
+   finalize guard → verify ĐẠT HẾT (cards-7h3-*.mjs; rollback sẵn — có 1 lần rollback
+   vol.yaml bản nháp đầu đệ TriRAG sai chỗ §4.4 rồi thực thi lại đúng kế hoạch) → commit +
+   push. 4 mục ghi DB: body ch3 10984 → 11463 từ (+479; H1 ch3a TriRAG card chính §4.2
+   190 + H2 ch3a Talk2Doc tên §4.5 31 + H1 ch3b SkinMind tên §4.8 34 + H2 ch3b MemFolder
+   card chính §4.9 160 — band ước 285-345, 2 card chính 12 ô F + mọi số đặc thù đối chiếu
+   bài gốc → nội dung quyết định), trích giữ nguyên 331 (0 [n] mới), 4 tên hệ vào body ch3
+   đúng vị trí kế hoạch.
 4. Verify chéo đợt 7H: rerun gap-scan 3 chương — 7 hệ đạt mức 3 trừ PseudoAct (mức 2,
    ghi rõ "card chính ch6 — chương sau"); không câu nào lặp ý đã có; 0 trích [n] mới; 0
    ký tự ngoài phạm vi an toàn; phần không đụng byte-identical.
@@ -245,6 +252,10 @@ tiêu chí — verify đợt 7H đối chiếu phần này).
 - ĐÃ XONG (13/12): nạp 7 paper (đợt trước) · card nội bộ 7 hệ (cards-internal.md) · kế
   hoạch này · 11 mục [7H] cập nhật thẳng 5 worklist · cards-program-plan.md bổ sung đợt
   7H vào lộ trình · system-cards-checklist.md cập nhật "đặc lưu ý".
-- TB ĐÃ DUYỆT 13/12 ("Duyệt, bạn có thể triển khai") — 7H-1 ch1 ĐÃ CHẠY xong (verify
-  25/25 PASS) · 7H-2 ch2 ĐÃ CHẠY xong (verify 78/78 PASS, body 10139 từ). Tiếp theo:
-  7H-3 ch3 (4 mục) → verify chéo đợt 7H + báo cáo TB → Phase 1-6 như cũ.
+- TB ĐÃ DUYỆT 13/12 ("Duyệt, bạn có thể triển khai" + "Tiếp tục 7H-3 ch3") — 7H-1 ch1
+  ĐÃ CHẠY xong (verify 25/25 PASS) · 7H-2 ch2 ĐÃ CHẠY xong (verify 78/78 PASS, body
+  10139 từ) · 7H-3 ch3 ĐÃ CHẠY xong (verify ĐẠT HẾT, body 11463 từ). ĐỢT 7H HOÀN TẤT
+  3/3 phiên: 7/7 hệ có tên trong body (PseudoAct mức 2 ch1 — card chính ch6 theo kế
+  hoạch), +1.473 từ tổng, 0 nguồn mới, 0 marker trích mới. Tiếp theo: verify chéo đợt
+  7H (đã gộp trong verify 7H-3: 7 hệ đủ tên + 29 mảnh sự kiện + 0 trích treo toàn thư)
+  → Phase 1-6 như cũ.

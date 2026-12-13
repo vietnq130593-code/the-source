@@ -60,6 +60,11 @@ Không đụng: BM25/hybrid §4.5 (card ch2 Phase 3 owns), bandit §4.5 (cross-r
 
 # ĐỢT 7H — 2 mục ch3 Units (13/12 · theo cards-7sys-plan.md · chạy TRƯỚC Phase 5)
 
+✓ ĐÃ THỰC THI 7H-3 (13/12, phiên 7H-3 ch3 — khuôn 7H-1/7H-2): H1 TriRAG card chính §4.2
+(190 từ — chèn cuối cụm proposition fine-end sau câu "…the finest commitments the domain
+makes [15]", đúng kế hoạch) + H2 Talk2Doc tên §4.5 (31 từ) ghi DB cùng lượt với 2 mục ch3b
+— chi tiết trong cards-7h3-report.md mục 1.
+
 Thực hiện trong phiên 7H-3 (khuôn 8 bước). Câu chèn KHÔNG kèm trích [n] mới. Anchor đã dò
 1x trong body 13/12 — verify lại 1x khi thực thi. Lưu ý thứ tự: H1 chèn trong khối
 fine-end §4.2 SAU khi W1 (Dense X/PROPS) đã chèn — 2 mảng cùng khối nhưng khác vị trí
@@ -98,4 +103,4 @@ câu, KHÔNG đè nhau.
 - Nguồn: bài gốc Talk2Doc nạp DB 13/12.
 - Ước: ~25-35 từ.
 
-**TỔNG PHASE 5: 5 mục cũ, +405-465 từ. ĐỢT 7H Units: 2 mục mới, +140-170 từ.**
+**TỔNG PHASE 5: 5 mục cũ, +405-465 từ. ĐỢT 7H Units: 2 mục — ĐÃ THỰC THI 13/12, thực tế +221 từ (TriRAG card 190 + Talk2Doc 31).**

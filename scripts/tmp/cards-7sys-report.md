@@ -140,3 +140,47 @@ nhất ≤ [96]). 5 tên hệ lần đầu vào body ch2 (SkinMind 2x = tên h�
 lại byte-identical backup sau strip 5 đoạn · 0 ký tự Việt/CJK · vị trí đúng mục · 67 mảnh
 nội dung bắt buộc có mặt · câu mở không nhãn. Ch0/ch1/ch3 nguyên vẹn (ch1 == draft 7H-1
 5697 từ · ch0 6491 · ch3 10984). Còn lại: 7H-3 ch3 (4 mục) → verify chéo đợt 7H.
+
+## 9. 7H-3 ch3 — ĐÃ THỰC THI (13/12 · TB chỉ thị "Tiếp tục 7H-3 ch3")
+
+4 mục [7H] đúng kế hoạch (cards-7sys-plan.md) ghi DB cùng 1 lượt (finalize guard idempotent
+cards-7h3-finalize.mjs + backup + rollback cards-7h3-restore.mjs):
+
+- H1 ch3a TriRAG CARD CHÍNH §4.2 (190 từ): chèn cuối cụm proposition fine-end sau câu
+  "…the finest commitments the domain makes [15]." — tên + Zhang/Shafiq ICSC 2/2025 + bản
+  mở rộng IJSC 10/2025 + "minimal viable shape of graph-RAG" (triple quan hệ nguyên tử
+  subject-predicate-object index như document — không community summarization/cây phân tầng)
+  + 2 pha (offline trích triple → KG + embed TỪNG triple, vector store over facts; online
+  query embed → similarity → top triples serialize làm evidence; bản mở rộng đổi triple
+  runtime theo query) + precision tầng đơn vị (chunk 3 khái niệm match cả 3 · triple đúng 1
+  quan hệ — evidence tối thiểu) + trace TQA multiple-choice phân biệt 2 khái niệm → triple
+  first-class + eval TQA panel Gemma/Llama/ChatGPT giữ qua model family + ablation tách
+  retrieval-side + sweet Ayurveda herb-treatment-property + hạn chế (atomicity ≠ coverage ·
+  extraction chặn toàn bộ).
+- H2 ch3a Talk2Doc tên §4.5 (31 từ): historical issues = inter-issue structure đồ thị có
+  trọng số giữ trong index — subgraph (không phải chunk) là đơn vị truy xuất tầng sinh đọc.
+- H1 ch3b SkinMind tên §4.8 (34 từ): 2 loại chứng cứ qua MỘT multimodal graph — probing
+  loop coi atlas ảnh + guideline text là graph evidence first-class, không tách pipeline
+  text/vision.
+- H2 ch3b MemFolder CARD CHÍNH §4.9 (160 từ): sau câu "…both storage costs and retrieval
+  accuracy are at stake [77]." — tên + Liu/Lu… Linfeng Zhang/Honggang Chen 11/2026 + 2
+  component chia sẻ memory groups (RecordFolder: entity grounding + anchor đại diện+bổ
+  sung + affinity + temporal chaining → ít unit, giữ sự kiện thứ tự · ContextFolder:
+  compact encoding + vòng verify chỉ chấp nhận khi fact chính còn recover được) + kinh tế
+  pha write-time/read-time (read-heavy ≠ write-once) + 99.0% Mem0 @ 50% ít record +
+  1.9pp baseline mạnh nhất + LoCoMo/PersonaMem/LongMemEval + M3-Bench-web/-robot.
+
+Kết quả: body ch3 10984 → 11463 từ (+479; band ước 285-345 — 2 card chính 12 ô F, mọi số
+đối chiếu bài gốc → nội dung quyết định). Trích 331 giữ nguyên (0 [n] mới, 45 nguồn duy
+nhất ≤ [96]). 4 tên hệ vào body ch3 (ch0 vẫn 0 name-drop — đúng kế hoạch). Verify ĐẠT
+HẾT (cards-7h3-verify.mjs, 10/10 + 9b): 9 mục §4.1-4.9 · 4 mảng 1x + phần còn lại
+byte-identical backup · 0 trích treo toàn thư (ch0/ch1/ch2/ch3) · refs 96 liên tục ·
+appendix 96 chú giải khớp · render sạch · 0 ký tự Việt/CJK + 0 placeholder · 7/7 hệ đủ tên
+đúng chương gán + 29 mảnh sự kiện 4 mảng · chuyển tiếp chương nguyên · 0 thương hiệu.
+Ghi chú phiên: có 1 lần rollback bản nháp đầu (đệ TriRAG tham chiếu §4.4 thay vì card chính
+§4.2 theo kế hoạch — phát hiện khi fetch remote lộ 3 commit kế hoạch/thực thi 7H-1/7H-2
+bản chuẩn) rồi thực thi lại đúng kế hoạch đã duyệt.
+
+ĐỢT 7H HOÀN TẤT 3/3: +162 (ch1) +832 (ch2) +479 (ch3) = +1.473 từ · 0 nguồn mới · 0 marker
+trích mới · 7/7 hệ có tên trong body (PseudoAct mức 2 ở ch1, card chính ch6 khi biên tập
+chương đó theo kế hoạch). Tiếp theo: Phase 1-6 mục W cũ theo cards-program-plan.md.
