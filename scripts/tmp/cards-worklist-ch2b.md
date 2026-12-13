@@ -75,6 +75,11 @@ spot; ở đây chỉ tham chiếu có sẵn).
 Thực hiện trong phiên 7H-2 (cùng lúc phần Fusion — cùng 1 chương body ch2). Câu chèn
 KHÔNG kèm trích [n] mới. Anchor đã dò 1x trong body 13/12 — verify lại 1x khi thực thi.
 
+✓ ĐÃ THỰC THI 7H-2 (13/12, cùng lượt ghi DB với 4 mục Fusion): H1 InfraRSI §3.8 ghi DB
+(182 từ — 5-stage + censored + 2.75 times speedup / MFU 17.4→30.0% + ranh giới production
+fleet), InfraRSI tên đúng 1 lần đầu tiên vào body; verify chung 78/78 PASS (cards-7h2-*.mjs).
+Ch2 §3.8 [49,29] quanh đoạn chèn GIỮ nguyên câu sẵn (đúng plan — không lặp ý planner).
+
 **H1 · InfraRSI card (9 ô F) — §3.8, chèn sau cụm "…recursive self-improvement squeezing specialist cost down toward generalist capability [80], agent frameworks delegating the rerank decision itself — when to rerank, how deeply, with which scorer — to a planner [49, 29]." (anchor 1x "when to rerank, how deeply, with which scorer"; trước câu "Domain fine-tuning closes the gap…")**
 - Tiêu chí: 1 · 2 (agentic harness) · 3 (5-stage) · 4 Trace-mảnh · 9-mảnh (trials-volume
   economics) · 10 · 12 · 13 · 14 (5/6/7/8/11/15 N hợp lệ)
@@ -92,4 +97,4 @@ KHÔNG kèm trích [n] mới. Anchor đã dò 1x trong body 13/12 — verify l�
 - Nguồn: bài gốc InfraRSI nạp DB 13/12 (arXiv 2611.11558).
 - Ước: ~80-100 từ.
 
-**TỔNG PHASE 4: 6 mục cũ, +490-620 từ. ĐỢT 7H Rerank: 1 mục mới, +80-100 từ.**
+**TỔNG PHASE 4: 6 mục cũ, +490-620 từ. ĐỢT 7H Rerank: 1 mục — ĐÃ THỰC THI 13/12, thực tế +182 từ.**

@@ -82,6 +82,15 @@ Thực hiện trong phiên 7H-2 (khuôn 8 bước). Câu chèn KHÔNG kèm tríc
 câu lân cận làm neo. Anchor đã dò 1x trong body 13/12 (cards-7sys-context2.mjs /
 -anchors.mjs) — verify lại 1x khi thực thi. Mọi số từ bài gốc nạp DB 13/12.
 
+✓ ĐÃ THỰC THI 7H-2 (13/12, phiên 7H-2 ch2 — khuôn 7H-1): H1-H4 ghi DB — body ch2 9307 →
+10139 từ (+832; H1 195 + H2 187 + H3 72 + H4 196 từ), trích giữ nguyên 204 (0 [n] mới),
+KG-Anchored/Talk2Doc/TriRAG/InfraRSI mỗi tên đúng 1 lần + SkinMind 2 (tên + SkinMind-KG)
+— lần đầu vào body ch2; verify 78/78 PASS (cards-7h2-dump/-draft-build/-finalize/-verify/
+-restore.mjs — guard idempotent + rollback sẵn; phần còn lại byte-identical backup).
+Lưu ý riêng: origin KG-Anchored (đại học + chương trình lưới) KHÔNG lặp ở ch2 — đã ghi ở
+ch1 §2.5 đợt 7H-1 (nguyên tắc 1.2 plan); +832 vs band ước 440-510 → 5 card chính dày
+(9-14 ô F, mọi số đặc thù đối chiếu bài gốc) — nội dung quyết định.
+
 **H1 · KG-Anchored RAG card chính (14 ô F) — §3.2, chèn sau câu "…KG-anchored systems fuse knowledge-graph streams with topic-modelled document streams for professional corpora such as power-system documentation, where the structured stream carries domain-specific trustworthiness the flat one cannot certify [41]." (anchor 1x "the structured stream carries domain-specific trustworthiness the flat one cannot certify"; trước câu "And the direction the sources themselves point down…")**
 - Tiêu chí: 1 · 2 · 3 · 4 Trace · 5 · 6 · 8*/9* (gián tiếp) · 10 · 11 · 12 · 13 · 14 · 15
 - Nội dung: (a) gọi tên + origin 1 câu: KG-Anchored RAG (South China University of
@@ -157,4 +166,4 @@ câu lân cận làm neo. Anchor đã dò 1x trong body 13/12 (cards-7sys-contex
 Không đụng 7 hệ ở chỗ khác của Fusion (ch2 §3.7 [76,77] giữ trích thuần — ý câu sẵn đã
 đủ; PseudoAct [49,29] §3.8 thuộc ch2b H1).
 
-**TỔNG PHASE 3: 7 mục cũ, +540-660 từ. ĐỢT 7H Fusion: 4 mục mới, +440-510 từ.**
+**TỔNG PHASE 3: 7 mục cũ, +540-660 từ. ĐỢT 7H Fusion: 4 mục — ĐÃ THỰC THI 13/12, thực tế +650 từ (4 card).**

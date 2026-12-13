@@ -216,7 +216,13 @@ tiêu chí — verify đợt 7H đối chiếu phần này).
 1. **7H-1 ch1 — ĐÃ XONG 13/12** (TB duyệt "Duyệt, bạn có thể triển khai"): dump → draft
    (H1 99 + H2 63 từ) → finalize guard → verify 25/25 PASS (cards-7h1-*.mjs; rollback
    sẵn) → commit + push. 2 mục, +162 từ thực tế (band ước 110-130 — nội dung quyết định).
-2. **7H-2 ch2** — khuôn như trên cho H1-H4 ch2a + H1 ch2b. 5 mục ~520-610 từ.
+2. **7H-2 ch2 — ĐÃ XONG 13/12** (TB lệnh "Duyệt, bạn có thể triển khai" tiếp diễn từ 7H-1):
+   dump → draft → finalize guard → verify 78/78 PASS (cards-7h2-*.mjs; rollback sẵn) →
+   commit + push. 5 mục ghi DB: body ch2 9307 → 10139 từ (+832; H1 195 + H2 187 + H3 72 +
+   H4 196 + ch2b-H1 182 — band ước 520-610, 5 card chính 9-14 ô F + mọi số đặc thù đối
+   chiếu bài gốc → nội dung quyết định), trích giữ nguyên 204 (0 [n] mới), 5 tên hệ lần đầu
+   vào body ch2 (SkinMind 2x = tên + SkinMind-KG). Lưu ý: origin KG-Anchored không lặp ở
+   ch2 (đã ghi ch1 §2.5 đợt 7H-1 — nguyên tắc 1.2).
 3. **7H-3 ch3** — khuôn như trên cho H1-H2 ch3a + H1-H2 ch3b. 4 mục ~285-345 từ.
 4. Verify chéo đợt 7H: rerun gap-scan 3 chương — 7 hệ đạt mức 3 trừ PseudoAct (mức 2,
    ghi rõ "card chính ch6 — chương sau"); không câu nào lặp ý đã có; 0 trích [n] mới; 0
@@ -240,4 +246,5 @@ tiêu chí — verify đợt 7H đối chiếu phần này).
   hoạch này · 11 mục [7H] cập nhật thẳng 5 worklist · cards-program-plan.md bổ sung đợt
   7H vào lộ trình · system-cards-checklist.md cập nhật "đặc lưu ý".
 - TB ĐÃ DUYỆT 13/12 ("Duyệt, bạn có thể triển khai") — 7H-1 ch1 ĐÃ CHẠY xong (verify
-  25/25 PASS). Tiếp theo: 7H-2 ch2 (5 mục) → 7H-3 ch3 (4 mục) → Phase 1-6 như cũ.
+  25/25 PASS) · 7H-2 ch2 ĐÃ CHẠY xong (verify 78/78 PASS, body 10139 từ). Tiếp theo:
+  7H-3 ch3 (4 mục) → verify chéo đợt 7H + báo cáo TB → Phase 1-6 như cũ.

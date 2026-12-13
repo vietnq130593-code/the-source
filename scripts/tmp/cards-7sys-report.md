@@ -100,3 +100,43 @@ skeleton giữ thuật ngữ / topic nối nguyên lý). Body ch1 5535 → 5697 
 nguyên 109 (0 [n] mới), mỗi tên đúng 1 lần đầu tiên trong body; verify 25/25 PASS
 (cards-7h1-dump/draft-build/finalize/verify/restore.mjs — idempotent + rollback). Còn lại:
 7H-2 ch2 (5 mục) → 7H-3 ch3 (4 mục).
+
+## 8. THỰC THI 7H-2 CH2 (13/12 — lệnh TB tiếp diễn "Duyệt, bạn có thể triển khai")
+
+5 mục [7H] của ch2 (4 Fusion + 1 Rerank) ghi DB cùng 1 lượt — khuôn 8 bước 7H-1, chỉ
+body:CH3, guard idempotent + rollback (cards-7h2-restore.mjs):
+
+- H1 KG-Anchored card chính §3.2 (195 từ): tên + 2 bệnh có số (dilution 0.8062 · drift
+  2,556 node/272 cạnh/87.87% cô lập) + 2 pha (offline skeleton 255 anchor top-20%
+  degree×IDF + Knowledge Attachment Matrix document-topic × topic-skeleton qua BERTopic,
+  gắn qua topic membership mềm; online softmax temperature 0.5 → coordinate mapping →
+  PageRank resonance top-15) + số (F 0.3835 · CP 0.4400 · NDCG@5 0.6480 trên 8 tài liệu/
+  122 đơn vị; GraphRAG-Local 0.1209/0.1769; bỏ resonance → 0.1074) + ranh giới. Origin
+  (SCUT + lưới) KHÔNG lặp — đã ở ch1 §2.5 đợt 7H-1.
+- H2 Talk2Doc card chính §3.3 (187 từ): tên + origin (Asad Khan, ICIC Ningbo 2025) + 2 pha
+  (weighted KG trực tiếp từ câu hỏi bệnh nhân: intra-issue + inter-issue + trọng số cạnh;
+  online subgraph quanh symptom → structural context → LLM) + trọng số làm routing tại
+  retrieval (không router riêng) + metric battery 2 nửa (NDCG/Recall/MRR + BLEU/METEOR/
+  ROUGE) + sweet spot symptom + 2 hạn chế. KHÔNG lặp 34%/verifiability/routing sẵn trong ¶.
+- H3 TriRAG định danh §3.3 (72 từ): tên + Zhang/Shafiq ICSC 2025 + mở rộng journal + triple
+  = đơn vị truy xuất (subject-predicate-object, index như document — vector store over
+  facts) + mảnh noise tầng đơn vị. Số/eval để dành card chính ch3 §4.2 (7H-3).
+- H4 SkinMind card chính §3.4 (196 từ): tên + origin (Jing Hao, 11/2026) + 2 pha (offline
+  SkinMind-KG 62 triệu token + 423K ảnh → 1.0 triệu node/2.0 triệu cạnh + ghi xung đột;
+  online orchestrator + policy model qua 8 graph-probing tools, progressive disclosure,
+  evidence subgraph) + số (+8.70 GPT-5.4-mini / +8.89 Gemini-2.5-Flash trên 6 VQA benchmark
+  so direct answering — gain quy evidence-seeking, giữ qua 2 họ policy model) + ranh giới.
+  KHÔNG lặp modality weighting §3.3.
+- H1(ch2b) InfraRSI card §3.8 (182 từ): tên + origin (Yuchuan Tian dẫn, 11/2026) + 5-stage
+  (init khoá scope + contract chống reward hacking → doctor chuẩn hoá noise → run co-optimise
+  + re-verify + experience bank xuyên phần cứng → report/apply audit + commit) + censored
+  model fit cả trial OOM + số (2.75× speedup · MFU 17.4% → 30.0% trên 4 workload dense+MoE)
+  + ranh giới production fleet.
+
+Kết quả: body ch2 9307 → 10139 từ (+832; band ước 520-610 — 5 card chính 9-14 ô F, mọi số
+đối chiếu bài gốc → nội dung quyết định). Trích 204 giữ nguyên (0 [n] mới, 44 nguồn duy
+nhất ≤ [96]). 5 tên hệ lần đầu vào body ch2 (SkinMind 2x = tên hệ + SkinMind-KG). Verify
+78/78 PASS (cards-7h2-verify.mjs): DB == draft · 9 mục §3.1-3.9 · 5 anchor 1x · phần còn
+lại byte-identical backup sau strip 5 đoạn · 0 ký tự Việt/CJK · vị trí đúng mục · 67 mảnh
+nội dung bắt buộc có mặt · câu mở không nhãn. Ch0/ch1/ch3 nguyên vẹn (ch1 == draft 7H-1
+5697 từ · ch0 6491 · ch3 10984). Còn lại: 7H-3 ch3 (4 mục) → verify chéo đợt 7H.
