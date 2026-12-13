@@ -1,5 +1,9 @@
 # WORKLIST PHASE 1 — ch0 The RAG Evolution Map (§1.1-§1.8 · body 6.491 từ)
 
+REVIEW 13/12/2026 (TB chỉ thị "review lại worklist trước"): 12/12 anchor đã verify nguyên
+văn — mỗi mảnh match đúng 1 lần trong body, đúng § khai (script cards-r0-wlreview.mjs).
+Đã vá: W6 đổi khía cạnh (chi phí-pha) để không trùng ch2b-W4 (card chính TagRAG §3.6).
+
 Khuôn: mỗi mục = 1 chỗ chèn; câu chèn viết TIẾNG ANH, giọng đúng thể đoạn (quy tắc mục 6
 cards-program-plan.md); chỉ đụng vị trí dưới đây, không di chuyển câu có sẵn. Ô F/P đối
 chiếu cards-internal.md (ch0). Anchor = mảnh câu tìm trong body (grep xác định duy nhất).
@@ -50,11 +54,12 @@ chiếu cards-internal.md (ch0). Anchor = mảnh câu tìm trong body (grep xác
 - Nguồn: chú giải [5].
 - Ước: ~40 từ.
 
-**W6 · TagRAG 2-pha — §1.4, chèn sau câu "…TagRAG attacks the fragment-level problem from the opposite …"**
-- Tiêu chí: 3 TwoPhase
-- Nội dung: 1-2 câu: tag tree dựng offline lúc ingestion (tag hóa tài liệu theo tầng khái
-  niệm); online: query khớp tag trước khi chạm embedding — tham chiếu ngắn, card chính đã
-  ở ch2 §3.6 (đợt 8 W18).
+**W6 · TagRAG 2-pha (khía cạnh chi phí-pha, KHÔNG trùng ch2b-W4) — §1.4, chèn sau câu "…TagRAG attacks the fragment-level problem from the opposite …"**
+- Tiêu chí: 3 TwoPhase · 9 Cost
+- Nội dung: 1 câu duy nhất, khía cạnh khác card chính §3.6: tag tree là tài sản thuần
+  offline — chỉnh taxonomy là chi phí re-ingestion chứ không phải trễ query; phía query
+  chỉ còn tag lookup rẻ. (Cơ chế cascade "khớp tag trước khi rơi vào retrieval đắt"
+  viết đúng 1 lần ở §3.6 — ch2b W4 owns.)
 - Nguồn: chú giải [10].
 - Ước: ~30 từ.
 

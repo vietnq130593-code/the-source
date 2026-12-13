@@ -29,7 +29,8 @@ duy nhất 2 ghi DB nhỏ ngoài body: preface (bỏ thương hiệu) + Book.des
    block, 0 "prompt template"/"system prompt". Hệ có chiến lược prompting mô tả bằng văn
    xuôi nguồn → ô P: đúng 1 câu mô tả chiến lược (HyDE, step-back, decomposition,
    RankGPT), KHÔNG đặt dựng template. Nguyên tắc TB: không bịa.
-2. **Band chương trình chốt lại: +2.860-3.900 từ** (kế hoạch ước thô +8.000-15.000).
+2. **Band chương trình chốt lại: +2.840-3.375 từ** (cộng dồn 6 band Phase — ước mid
+   3.015; chuẩn hoá ngày 13/12 sau khi rà lại số học; kế hoạch ước thô +8.000-15.000).
    Lý do đo được: đợt 5-8 đã lấp sẵn phần lớn cơ chế/số liệu (ô K chiếm đa số); phần
    card còn thiếu đúng vị trí tiêu chí 3 (2-pha offline/online) + 4 (trace theo query
    mẫu) + 15 (golden) + 12 (sweet spot) — vốn là các cụm 2-5 câu mỗi hệ, không phải
@@ -65,7 +66,8 @@ Mức 3 = mọi ô F đã lấp trong body; ô N hợp lệ (nguồn không hỗ
 | 6 ch3B | LongRAG 2→3 · MemoRAG 2→3 · ColPali/ColQwen 2→3 · Document GraphRAG 1→3 · HiVe-Mem 1→3 | 5 mục · +330-375 |
 | 7 | rà chéo 4 chương + card-check tổng + chống lặp cross-chapter | verify-only |
 
-**TỔNG: 41 mục · +2.860-3.875 từ · mọi hệ về mức 3 (hoặc N hợp lệ ghi trong cards-internal.md).**
+**TỔNG: 41 mục · +2.840-3.375 từ (ước mid 3.015 — cộng dồn 6 band) · mọi hệ về mức 3
+(đúng mức nguồn hỗ trợ; ô N hợp lệ ghi trong cards-internal.md).**
 
 ## 4. Tư liệu Phase 0 (10 file mới)
 
@@ -74,8 +76,46 @@ cards-source-scan.mjs · cards-source-support.md · cards-internal.md ·
 cards-worklist-ch0/ch1/ch2a/ch2b/ch3a/ch3b.md (6 file) · cards-r0-brandfix.mjs ·
 cards-r0-preface-backup.md · cards-r0-desc-backup.txt · cards-phase0-report.md (file này).
 
-## 5. TRẠNG THÁI
+## 5. REVIEW WORKLIST 13/12/2026 (TB chỉ thị "review lại worklist trước")
 
-**PHASE 0 HOÀN TẤT** — sẵn sàng Phase 1 (ch0, 12 mục +530-610 từ) theo quy trình 8 bước
-khuôn đợt 8 mở rộng (dump → draft → finalize guard → verify 10 bước + card-check →
-key-map → commit → push → báo cáo). Chờ TB lệnh chạy Phase 1 (hoặc chỉnh worklist trước).
+7 script chỉ-đỌC (cards-r0-wlreview.mjs → wlreview7.mjs + cards-r0-wlverify-final.mjs),
+kiểm 4 lớp trên body DB + 26 bài gốc dump:
+
+1. **L1 anchor nguyên văn: 21/21 mảnh có sẵn match đúng 1 lần, đúng §** — không lỗi.
+2. **Mapping bài gốc 26/26 khớp chủ đề từng W** (title đối chiếu A1-A9 từng chương);
+   ch1#A2 mô tả cơ chế HyDE bằng văn xuôi không dùng tên — vẫn hợp lệ nguồn full.
+3. **Refs cited 17/17 cặp** ([5]/[6]/[10]/[13]/[15]/[22]/[23]/[43]/[56]/[57]/[59]/[81]/
+   [18]/[3]+[78]/[79]/[74]/[76]) đều có thật gần tên hệ trong body.
+4. **Ước từ từng Phase cộng mid đều nằm trong band khai.**
+
+Phát hiện + đã vá 6 worklist (tư liệu nội bộ, không đụng sách):
+
+- **Vá 1 — ch2b-W1 khai sai §**: gloss bi-/cross-encoder "one vector per document"
+  thực nằm ĐẦU §3.7 (không phải §3.6) — đã sửa khai §3.7.
+- **Vá 2 — ch3b-W4 khai sai §**: "§4.2/§4.9 (2 nhắc)" sai đo — Document GraphRAG 2 nhắc
+  thực ở §4.2 + §4.4 (§4.9 KHÔNG có) — đã đổi vị trí §4.2 + hoá anchor "lifted complex
+  technical queries 22%" + ghi rõ câu sẵn đã có "manufacturing results + 22%" — câu chèn
+  phải giải thích vì sao manufacturing là sweet spot, không lặp con số.
+- **Vá 3 — trùng lặp TagRAG ch0-W6 ↔ ch2b-W4**: hai mục định chèn nội dung gần trùng
+  ("tag tree dựng offline; query khớp tag trước") — ch0-W6 đổi khía cạnh chi phí-pha
+  (chỉnh taxonomy = chi phí re-ingestion; query chỉ tag lookup rẻ), ch2b-W4 giữ cơ chế
+  cascade (khớp tag trước khi rơi retrieval đắt). Hai câu không còn trùng văn/khía cạnh.
+- **Vá 4 — hoá anchor 1x cho 16 mục còn mờ**: ch1 W2/W3/W4 · ch2a W2/W3/W4/W5/W7 ·
+  ch2b W2/W3/W4/W5 · ch3a W1-W5 · ch3b W1/W2/W3/W4 — mỗi mục giờ có mảnh câu nguyên
+  văn grep 1 lần (verify-final 42/42 anchor duy nhất, 0 lệch §).
+- **Vá 5 — sửa 3 con số nhắc sai đo**: ch1 W3 12→10 (step-back) · ch1 W4 23→18
+  (decomposition/sub-question) · ch2a W3 10→4 cross-modal +16 modality · ch3a W3 8→5
+  (late chunking) · bỏ "BM25 8 nhắc" ch2a-W4 (đo §3.5 chỉ 1 nhắc).
+- **Vá 6 — band tổng chuẩn hoá**: report cũ ghi +2.860-3.875 lệch số học — cộng dồn đúng
+  6 band = +2.840-3.375 (mid 3.015).
+
+Kết quả chốt: **6 worklist giờ tự bạn đầy đủ — mỗi mục có vị trí § + anchor nguyên văn
+(1x) + tiêu chí + nội dung + nguồn + ước từ; Phase 1-6 triển khai không cần dò lại chỗ
+chèn.** KHÔNG ghi body chương nào (đúng phạm vi — chỉ tư liệu scripts/tmp).
+
+## 6. TRẠNG THÁI
+
+**PHASE 0 HOÀN TẤT + REVIEW WORKLIST 13/12 XONG** (42/42 anchor verify 1x sau vá) —
+sẵn sàng Phase 1 (ch0, 12 mục +530-610 từ) theo quy trình 8 bước khuôn đợt 8 mở rộng
+(dump → draft → finalize guard → verify 10 bước + card-check → key-map → commit → push →
+báo cáo). Chờ TB lệnh chạy Phase 1.

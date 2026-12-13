@@ -1,6 +1,8 @@
 # WORKLIST PHASE 2 — ch1 Query Transformation (§2.1-§2.9 · body 5.535 từ)
 
 Khuôn như Phase 1 (giọng đúng thể đoạn, chỉ chèn tại chỗ, không đụng câu có sẵn).
+REVIEW 13/12/2026: anchor nguyên văn 6/6 verify 1x đúng § (W1/W5/W6 sẵn; W2/W3/W4
+hoá thêm mảnh 1x — script cards-r0-wlreview.mjs + wlreview5.mjs). Số nhắc đo lại theo body.
 Ô F/P đối chiếu cards-internal.md (ch1). Ghi chú đặc thù: cả 4 hệ chính của chương là
 intervention MỘT PHA QUERY-TIME — câu 2-pha của card phải nói đúng bản chất: "không đổi
 gì offline; mọi chi phí dồn sang pha query" (đây chính là kiến trúc thuộc tính của chúng).
@@ -16,10 +18,12 @@ gì offline; mọi chi phí dồn sang pha query" (đây chính là kiến trúc
   tăng tuyến theo độ dài tài liệu giả, không phải theo kho; (d) golden: bộ kiểm phải đo
   được mức đại diện (top-k thật vs giả) — dùng benchmark retrieval chuẩn của nguồn nhắc
   (đối chiếu bài gốc ch1#A1/A2 trước khi nêu tên dataset).
-- Nguồn: ch1#A1 (4 nhắc HyDE/hypothetical document) + ch1#A2 full.
+- Nguồn: ch1#A1 (4 nhắc HyDE/hypothetical) + ch1#A2 full (A2 mô tả cơ chế bằng
+  văn xuôi, không dùng tên HyDE — vẫn hợp lệ nguồn full vì đúng chủ đề LLM-generated
+  document embeddings).
 - Ước: ~230 từ.
 
-**W2 · KG-rewriting 2-pha + trace — §2.4, chèn sau câu mở mục (đọc 2 câu kế cận trước khi viết)**
+**W2 · KG-rewriting 2-pha + trace — §2.4, chèn sau câu mở mục "…The second move repairs a different defect…" (anchor 1x — câu đầu §2.4; đọc 2 câu kế cận trước khi viết)**
 - Tiêu chí: 2 Lineage (1 câu nếu chưa rõ) · 3 TwoPhase · 4 Trace · 15 Golden
 - Nội dung: (a) 2-pha: đồ thị/supertag ingestion offline (dựng 1 lần, tốn kém 1 lần) —
   viết lại truy vấn online bằng cấu trúc đó (rẻ, theo lượt); (b) trace 2-3 câu: query
@@ -30,7 +34,7 @@ gì offline; mọi chi phí dồn sang pha query" (đây chính là kiến trúc
 - Nguồn: ch1#A3 full (61 nhắc rewriting).
 - Ước: ~90 từ.
 
-**W3 · Step-back 2-pha + trace + overhead — §2.5, chèn sau cụm giàu hiện có (12 nhắc) tại vị trí cơ chế, đọc 2 câu kế cận**
+**W3 · Step-back 2-pha + trace + overhead — §2.5, chèn sau cụm "…The effect aligns query representations with knowledge structures at an appropriate abstraction level…" (anchor 1x — vị trí mô tả hiệu quả cơ chế; đọc 2 câu kế cận trước khi viết)**
 - Tiêu chí: 3 TwoPhase · 4 Trace · 7P Prompt-strategy · 8 Latency · 9 Cost · 15 Golden
 - Nội dung: (a) 1-2 câu 2-pha: query-time thuần, kho không đụng; (b) trace 2-3 câu:
   câu hỏi chi tiết → 1 lần gọi LLM rút câu hỏi trừu tượng 1 tầng ("step back") →
@@ -42,7 +46,7 @@ gì offline; mọi chi phí dồn sang pha query" (đây chính là kiến trúc
 - Nguồn: ch1#A4 full (25 nhắc).
 - Ước: ~130 từ.
 
-**W4 · Decomposition 2-pha + trace + chi phí nhân — §2.6, chèn sau cụm giàu hiện có (23 nhắc) tại vị trí cơ chế**
+**W4 · Decomposition 2-pha + trace + chi phí nhân — §2.6, chèn sau câu "…Decomposition breaks the compound question into sub-questions that each name one retrievable thing…" (anchor 1x — câu cơ chế đầu mục; 18 nhắc decomposition/sub-question trong chương)**
 - Tiêu chí: 3 TwoPhase · 4 Trace · 7P Prompt-strategy · 8 Latency · 9 Cost · 15 Golden
 - Nội dung: (a) 1 câu 2-pha: online thuần; (b) trace 3-4 câu: câu hỏi phức → tách thành
   sub-question nhắm mục tiêu → MỖI sub-question 1 retrieval riêng → hợp kết quả (gộp theo
