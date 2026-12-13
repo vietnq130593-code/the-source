@@ -1,0 +1,32 @@
+[
+ {
+  "w": "W1",
+  "after": "The counterintuitive fix — ask the language model to hallucinate a document, then retrieve with that — works for reasons worth understanding rather than deploying blindly.",
+  "text": "What deploying it actually buys is worth spelling out, because the technique is a pure query-side intervention: the store is untouched, the index is untouched, and everything new happens upstream of the first retrieval step. Walk one question through it: the question goes to the language model, which is asked to answer it directly in document form, as though the relevant literature already existed; the generated text is then embedded; that vector is matched against the dense store; and the real documents most similar to the hypothetical come back as the retrieval list [3]. The cost side is equally concrete: against a baseline that embeds the question and retrieves, the added bill is one LLM generation per query, and that generation's cost grows with the length of the hypothetical document, not with the size of the store being searched. The evaluation question follows directly — a benchmark has to establish that the hypothetical really stands in for the real thing, retrieval precision on the returned set and the embedding distance between generated and actual documents, across the domains the sources cover, from technical support to academic literature [32]."
+ },
+ {
+  "w": "W2",
+  "after": "The second move repairs a different defect, and the stakes of getting it wrong deserve naming before the mechanics.",
+  "text": "The repair's economics are also its lineage: graph-based rewriting entered the field to put structure behind the rewrite, and it prices that structure accordingly — the graph is an offline asset, built once, at ingestion, before any traffic arrives, while the rewrite that consults it runs online, cheaply, per query [13]. Walk one terminology-mismatched question through it: the question is phrased in the user's vocabulary and lacks the ontology's canonical term; the rewrite traverses the graph for the concept the corpus actually indexes; the rewritten query now carries that concept; and retrieval matches at a rate the original phrasing never could [10]. The evaluation requirement falls out of the failure: only a test set that deliberately holds terminology-mismatched queries — originals paired with their ideal rewrites and the documents that answer them — exposes what rewriting is worth [37]."
+ },
+ {
+  "w": "W3",
+  "after": "The effect aligns query representations with knowledge structures at an appropriate abstraction level — in community-organised knowledge domains, where related concepts cluster, abstraction-aligned retrieval navigates the clusters instead of the isolated terms, and the retrieval sees connections that surface similarity never surfaces [5].",
+  "text": "The mechanics that produce the alignment are almost disarmingly simple, and all of them live at query time — nothing is built offline, and the store is untouched. Walk one question through it: the specific question goes to the model once, with the instruction to state the more general conceptual question behind it; that abstraction then runs the retrieval, gathering the framework-level context; and the specific question is answered inside that context, original question and retrieved framework entering synthesis together [39]. The overhead is correspondingly simple: one abstraction call and one retrieval pass, per query [39]. And the evaluation world is the one the sources enumerate: precision, recall, and F1 alongside latency and resource use, on domains from power-system documentation to educational QA pairs [40, 41]."
+ },
+ {
+  "w": "W4",
+  "after": "Decomposition breaks the compound question into sub-questions that each name one retrievable thing.",
+  "text": "The split is entirely query-time work: nothing is prepared ahead, and the question is taken apart as asked. Walk one compound question through it: the question is first analysed for its constituent parts, syntax and semantics together; the parts become sub-questions, each running its own retrieval; the sub-answers are then merged; and the final synthesis draws on the assembled whole [28]. The bill multiplies accordingly — N sub-questions mean N retrievals and N intermediate generations before that synthesis — which makes decomposition the one technique in this chapter whose cost grows linearly with the complexity of the question itself [43]. And the evaluation requirement follows the failure it repairs: a test set only measures the method where it holds genuinely multi-hop questions, the kind single-shot retrieval cannot answer in one pass [14]."
+ },
+ {
+  "w": "W5",
+  "after": "HybridRAG's approach — combining knowledge-graph and vector retrieval so each sub-query runs against the store it suits, executing only the sub-queries that promise value — is the working template for that discipline [43].",
+  "text": "The sweet spot it was built for is financial information extraction — earnings-call and reporting material, where precise domain terminology and entity relationships must both be retrieved at once [43]."
+ },
+ {
+  "w": "W6",
+  "after": "Education adds a final variant: course-grounded systems like CobbleAI decompose learning queries into components addressed by different retrieval strategies, the same principle in a gentler domain [22].",
+  "text": "The system's own constraints give that variant its shape: CobbleAI was built for budget and data-residency limits — local LLM inference over automatically constructed course knowledge graphs, with the syllabus supplying the ready-made knowledge structure — and its sweet spot is large-scale adaptive tutoring [22]."
+ }
+]

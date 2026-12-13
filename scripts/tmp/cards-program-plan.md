@@ -228,5 +228,10 @@ Trạng thái: **ĐỢT 7H XONG 3/3 PHIÊN 13/12** (7H-1 ch1 +162 · 7H-2 ch2 +8
 → **PHASE 1 XONG 13/12** (TB lệnh "Tiến hành Phase 1 được rồi" — cards-r1-report.md):
 ch0 11/12 mục chèn (W10 LazyGraphRAG bỏ — 0 evidence nguồn, ghi N) · body 6.491 → 7.184 từ
 (+693, trích 80 → 111, 100% tái dùng không đụng đánh số) · verify 10/10 + card-check đạt
-(reconstruct byte-identical) · key-map ch0 lập c0-key-map.md — **chờ TB lệnh Phase 2** (ch1,
-6 mục +545-645 từ).
+(reconstruct byte-identical) · key-map ch0 lập c0-key-map.md
+→ **PHASE 2 XONG 13/12** (TB lệnh "Tiến hành Phase 2 đi" — cards-r2-report.md): ch1 6/6
+mục chèn (W1 HyDE card đầy đủ §2.2 · W2 KG-rewriting §2.4 · W3 Step-back §2.5 · W4
+Decomposition §2.6 · W5 HybridRAG sweet §2.6 · W6 CobbleAI §2.6) · body 5.697 → 6.357 từ
+(+660, trích 105 → 123 gộp nhóm, 100% tái dùng không đụng đánh số) · verify 10/10 ĐẠT
+(reconstruct byte-identical) · key-map ch1 lập c1-key-map.md — **chờ TB lệnh Phase 3** (ch2
+phần A Fusion §3.1-§3.5, worklist cards-worklist-ch2a.md).

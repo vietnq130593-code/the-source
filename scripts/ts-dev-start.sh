@@ -12,7 +12,7 @@
 #
 # IDEMPOTENT: đã có server sống trên port 3000 → không khởi động lại (tránh
 # duplicate instances). Chạy: bash scripts/ts-dev-start.sh
-cd /home/z/my-project || exit 1
+cd /home/z/my-project/the-source || exit 1
 
 # 1) Env sống còn: recycle sandbox revert .env về template SQLite → gieo lại bộ
 #    chuẩn (DATABASE_URL postgres, Blogger OAuth…) trước khi boot. Server boot
@@ -38,7 +38,7 @@ if pid == 0:
     os.setsid()
     if os.fork() == 0:
         # con lần 2 — tiến trình server thật sự, sẽ mồ côi (PPID=1)
-        os.chdir("/home/z/my-project")
+        os.chdir("/home/z/my-project/the-source")
         with open("/tmp/ts-dev.log", "ab") as logf:
             os.dup2(logf.fileno(), 1)
             os.dup2(logf.fileno(), 2)

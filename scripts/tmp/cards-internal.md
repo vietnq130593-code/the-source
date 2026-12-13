@@ -57,18 +57,22 @@ Ghi chú F ch0 (SAU PHASE 1): 11/12 mục worklist ghi xong (W1-W9, W11, W12); W
 bỏ vì 0 nguồn. Mọi ô F cũ đã lấp → K; LazyGraphRAG 3/8/9 → N (0 evidence). Verify 10/10
 đạt 13/12 (cards-r1-verify.mjs), bằng chứng chỉ-chèn: reconstruct(backup + 11 chèn) === DB.
 
-## ch1 — Query Transformation (Phase 2 · §2.1-§2.9 · body 5.535 từ)
+## ch1 — Query Transformation (Phase 2 · §2.1-§2.9 · body 5.535 → 7H-1 5.697 → 6.357 từ — PHASE 2 GHI 13/12)
 
 | hệ | 1|2|3|4|5|6|7|8|9|10|11|12|13|14|15 | nguồn chính |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| HyDE | K|K|F|F|N|K|P|F|F|K|N|K|K|K|F | ch1#A1+A2 full |
-| KG-rewriting | K|F|F|F|N|K|N|K|K|K|N|K|K|K|F | ch1#A3 full (61 nhắc) |
-| Step-back | K|K|F|F|N|K|P|F|F|K|N|K|K|K|F | ch1#A4 full (25 nhắc) |
-| Decomposition | K|K|F|F|N|K|P|F|F|K|K|K|K|K|F | ch1#A5 full (54 nhắc) |
+| HyDE | K|K|K|K|N|K|K|K|K|K|N|K|K|K|K | ch1#A1+A2 full — PHASE 2 W1 ✓ (3/4/7P/8/9/15 lấp; golden viết mức nguồn — A1/A2 không nêu tên dataset riêng, chỉ miền + phép đo) |
+| KG-rewriting | K|K|K|K|N|K|N|K|K|K|N|K|K|K|K | ch1#A3 full (61 nhắc) — PHASE 2 W2 ✓ (2 lineage+3 offline/online+4 trace thuật ngữ+15 mismatch lấp) |
+| Step-back | K|K|K|K|N|K|K|K|K|K|N|K|K|K|K | ch1#A4 full (25 nhắc) — PHASE 2 W3 ✓ (3/4/7P/8/9/15 lấp) |
+| Decomposition | K|K|K|K|N|K|K|K|K|K|K|K|K|K|K | ch1#A5 full (54 nhắc) — PHASE 2 W4 ✓ (3/4/7P/8/9/15 lấp; chi phí nhân N tuyến tính theo độ phức tạp query) |
 | mmRAG | | | | | | | | | | | | | | | | X — card chính ở ch2 §3.3 (đợt 8 W2), không lặp |
 | CommunityKG-RAG | | | | | | | | | | | | | | | | X — card chính ở ch2 §3.7 (W16) |
-| HybridRAG | K|N|N|N|N|N|N|N|N|N|N|F|N|N|N | chú giải [43] — 1 câu sweet spot finance |
-| CobbleAI | K|F|N|N|N|N|N|N|N|K|N|F|N|N|N | chú giải [22] — lineage+sweet spot education |
+| HybridRAG | K|N|N|N|N|N|N|N|N|N|N|K|N|N|N | chú giải [43] — PHASE 2 W5 ✓ (12 sweet tài chính ICAIF lấp) |
+| CobbleAI | K|K|N|N|N|N|N|N|N|K|N|K|N|N|N | chú giải [22] — PHASE 2 W6 ✓ (2 lineage budget/data-residency + 12 sweet tutoring quy mô lớn lấp) |
+
+Ghi chú F ch1 (SAU PHASE 2): 6/6 mục worklist ghi xong (W1-W6); mọi ô F cũ đã lấp → K.
+PseudoAct/KG-Anchored ch1 thuộc đợt 7H-1 (xem c1-key-map.md mục ĐỢT 7H-1). Verify 10/10
+đạt 13/12 (cards-r2-verify.mjs), bằng chứng chỉ-chèn: reconstruct(backup + 6 chèn) === DB.
 | Weighted RRF §2.9 | | | | | | | | | | | | | | | | X — forward-ref, Phase 3 owns |
 
 ## ch2A — Fusion (Phase 3 · §3.1-§3.5 · body 9.307 từ)

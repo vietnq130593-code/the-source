@@ -7,6 +7,13 @@ hoá thêm mảnh 1x — script cards-r0-wlreview.mjs + wlreview5.mjs). Số nh�
 intervention MỘT PHA QUERY-TIME — câu 2-pha của card phải nói đúng bản chất: "không đổi
 gì offline; mọi chi phí dồn sang pha query" (đây chính là kiến trúc thuộc tính của chúng).
 
+✓ ĐÃ THỰC THI PHASE 2 (13/12/2026, TB lệnh "Tiến hành Phase 2 đi"): W1-W6 ghi DB —
+body 5.697 → 6.357 từ (+660; W1 188 + W2 139 + W3 126 + W4 132 + W5 30 + W6 45), trích
+105 → 123 (gộp nhóm), 100% tái dùng [3][10][13][14][22][28][32][37][39][40][41][43] không
+đụng đánh số; verify 10/10 ĐẠT (cards-r2-dump/-finalize/-verify/-restore.mjs — guard
+idempotent + rollback sẵn; reconstruct backup+6 chèn byte-identical DB). Key-map: c1-key-map.md.
+Band ước 545-645 → thực +660 (+15 đầu trên — nội dung quyết định).
+
 **W1 · HyDE card đầy đủ — §2.2, chèn sau cụm mở "…The counterintuitive fix — ask the language model to hallucinate a document, then retrieve with that — works for reasons worth understanding…" (đọc trước 2 câu kế cận: "When an LLM generates a hypothetical document for a query, the embedding of that gen…")**
 - Tiêu chí: 3 TwoPhase · 4 Trace · 7P Prompt-strategy · 8 Latency · 9 Cost · 15 Golden
 - Nội dung: (a) 2-pha: kỹ thuật thuần query-side — kho không đổi, index không đổi, mọi
