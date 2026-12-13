@@ -34,29 +34,28 @@ Cột: 1 Origin · 2 Lineage · 3 TwoPhase · 4 Trace · 5 Chunk · 6 Scoring ·
    KG-Anchored, InfraRSI): giữ nguyên trích thuần — KHÔNG ép đưa tên (tránh name-drop mới);
    cân nhắc chỉ khi TB ra lệnh đợt riêng.
 
-## ch0 — The RAG Evolution Map (Phase 1 · §1.1-§1.8 · body 6.491 từ)
+## ch0 — The RAG Evolution Map (Phase 1 · §1.1-§1.8 · body 6.491 → 7.184 từ — PHASE 1 GHI 13/12)
 
 | hệ | 1|2|3|4|5|6|7|8|9|10|11|12|13|14|15 | nguồn chính |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| REALM | K|K|F|F|K|N|N|F|F|K|N|N|K|K|F | ch0#A2 full |
-| RETRO | K|K|F|N|F|N|N|N|N|K|N|N|F|N|N | ch0#A2 win |
-| FiD | K|K|F|N|K|N|N|F|F|K|N|N|K|N|F | ch0#A2 full |
-| GraphRAG | K|K|F|X|F|N|N|N|N|K|N|N|N|K|X | ch0#A1 + §1.5 ví dụ Leiden (card sâu thuộc chương 5 kế tiếp) |
-| STAR-RAG | K|K|N|N|N|K|N|F|K|K|N|F|N|N|N | chú giải [6] (đợt 8 W1) |
-| CommunityKG-RAG | K|N|N|N|F|N|N|N|N|K|N|F|N|N|N | chú giải [5] + ch0#A2 |
-| TagRAG | K|N|F|N|F|N|N|N|N|K|N|N|N|N|N | chú giải [10] (đợt 8 W18 ở ch2 — đây chỉ 2-pha 1 câu) |
-| Think-on-Graph 2.0 | K|F|N|N|N|N|N|N|N|K|N|N|N|N|N | chú giải ToG |
-| TruthfulRAG | K|K|N|N|N|N|N|N|N|K|N|F|F|N|N | ch0#A5 + chú giải [13] |
-| StructuGraphRAG | K|N|F|N|F|N|N|N|N|K|N|F|N|N|N | ch0#A1 + chú giải |
-| LazyGraphRAG | K|N|F|N|N|N|N|F|F|N|N|N|N|N|N | chú giải (1 lần nhắc body §1.5) |
-| mKG-RAG | K|N|N|N|F|N|N|N|N|K|N|F|N|N|N | chú giải [15] |
-| MemOnce | K|F|N|N|N|N|N|N|F|K|N|F|N|N|N | ch0#A4 + chú giải [23] |
+| REALM | K|K|K|K|K|N|N|K|K|K|N|N|K|K|K | ch0#A2 full — PHASE 1 W1 ✓ (3/4/8/9/15 lấp bằng cụm §1.2) |
+| RETRO | K|K|K|N|K|N|N|N|N|K|N|N|N|N|N | ch0#A2 win — PHASE 1 W1+W2 ✓ (3/5 lấp; 13=N: evidence "Degrad" là tên FiD — false positive, bỏ hợp lệ) |
+| FiD | K|K|K|N|K|N|N|K|K|K|N|N|K|N|K | ch0#A2 full — PHASE 1 W1 ✓ (3/8/9/15 lấp bằng cụm §1.2) |
+| GraphRAG | K|K|K|X|K|N|N|N|N|K|N|N|N|K|X | ch0#A1/A5 + §1.5 ví dụ Leiden — PHASE 1 W3 ✓ (3/5 lấp; card sâu thuộc chương 5 kế tiếp) |
+| STAR-RAG | K|K|N|N|N|K|N|K|K|K|N|K|N|N|N | chú giải [6] — PHASE 1 W4 ✓ (8/12 lấp; số 28%/22% giữ ở card chính ch2 §3.2) |
+| CommunityKG-RAG | K|N|N|N|K|N|N|N|N|K|N|K|N|N|N | chú giải [5] + ch0#A2 — PHASE 1 W5 ✓ (5/12 lấp) |
+| TagRAG | K|N|K|N|K|N|N|N|N|K|N|N|N|N|N | chú giải [10] — PHASE 1 W6 ✓ (3/5 lấp — khía cạnh chi phí-pha, cơ chế cascade thuộc card chính ch2 §3.6) |
+| Think-on-Graph 2.0 | K|K|N|N|N|N|N|N|N|K|N|N|N|N|N | chú giải ToG — PHASE 1 W7 ✓ (2 lấp) |
+| TruthfulRAG | K|K|N|N|N|N|N|N|N|K|N|K|K|N|N | ch0#A1/A5 + chú giải [13] — PHASE 1 W8 ✓ (12/13 lấp) |
+| StructuGraphRAG | K|N|K|N|K|N|N|N|N|K|N|K|N|N|N | ch0#A1 — PHASE 1 W9 ✓ (3/5/12 lấp) |
+| LazyGraphRAG | K|N|N|N|N|N|N|N|N|N|N|N|N|N|N | PHASE 1 chốt: 3/8/9 → **N — 0 evidence trong 26 bài gốc** (chỉ 1 nhắc A5 "select structures according to task types"; không chú giải riêng; quét hỗ trợ `···············`). W10 BỎ — không bịa chi phí hoãn |
+| mKG-RAG | K|N|N|N|K|N|N|N|N|K|N|K|N|N|N | chú giải [15] — PHASE 1 W11 ✓ (5/12 lấp; sweet spot y khoa đa modal không có trong nguồn — bỏ) |
+| MemOnce | K|K|N|N|N|N|N|N|K|K|N|K|N|N|N | ch0#A4 + chú giải [23] — PHASE 1 W12 ✓ (2/9/12 lấp) |
 | HyDE/RAPTOR/HippoRAG/LazyGraphRAG §1.8 forward-ref | | | | | | | | | | | | | | | | X — forward-ref, chương 5 xử |
 
-Ghi chú F ch0: REALM/RETRO/FiD gộp 1 cụm chèn cuối §1.2 (~150 từ: 2-pha "retrieve at
-inference time" + chi phí inference + benchmark); GraphRAG chỉ 2 câu 2-pha cho ví dụ Leiden
-§1.5 (offline community detection → online traversal); các hệ phụ mỗi hệ 1-2 câu đúng mức
-chú giải.
+Ghi chú F ch0 (SAU PHASE 1): 11/12 mục worklist ghi xong (W1-W9, W11, W12); W10 LazyGraphRAG
+bỏ vì 0 nguồn. Mọi ô F cũ đã lấp → K; LazyGraphRAG 3/8/9 → N (0 evidence). Verify 10/10
+đạt 13/12 (cards-r1-verify.mjs), bằng chứng chỉ-chèn: reconstruct(backup + 11 chèn) === DB.
 
 ## ch1 — Query Transformation (Phase 2 · §2.1-§2.9 · body 5.535 từ)
 

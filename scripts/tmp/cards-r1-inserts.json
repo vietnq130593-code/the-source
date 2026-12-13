@@ -1,0 +1,57 @@
+[
+  {
+    "w": "W1",
+    "after": "while FiD explored the use of multiple retrieved passages to improve performance on complex questions.",
+    "text": "What separates these designs from the pipelines later in this book is where retrieval lives: inside the inference step itself, part of the model's computation rather than a stage bolted around it. Walk one open-domain question through them: the question is encoded, passages are pulled from the external collection as part of answering, and the answer is conditioned on what comes back. The cost side follows from the placement: because retrieval runs at inference time, every answer pays it, and the era's systems struggled to efficiently identify and use the most relevant passages from the large repositories they consulted. Their evaluation world was correspondingly narrow — open-domain question-answering benchmarks and knowledge-intensive tasks, the datasets on which Lewis's RAG, REALM, and FiD were validated [1]."
+  },
+  {
+    "w": "W2",
+    "after": "setting the stage for the field that followed [1].",
+    "text": "The unit underneath that mid-generation retrieval is the passage — text cut from the corpus into self-contained chunks — and the cost rides the writing process: retrieval is paid continuously across generation rather than once per query [1]."
+  },
+  {
+    "w": "W3",
+    "after": "Consider GraphRAG with Leiden community detection.",
+    "text": "The pipeline splits cleanly in two beneath it: at index time the Leiden communities are settled, built into the knowledge base before any traffic arrives, so the graph's organisation is a preparation cost rather than a charge on each query; at query time the only live decision is placement — where the community structure enters — and what the query pays, and gets back, follows from that choice [7, 8]."
+  },
+  {
+    "w": "W4",
+    "after": "derails naive traversal [6].",
+    "text": "The sweet spot is narrow and specific: noisy multi-hop expansion, where weakly relevant relations pile up faster than naive traversal can filter them — precisely the queries where structure-aware scoring earns its keep. The dual scoring runs at query time on every candidate, a standing cost the design works to repay: its reported accuracy gains come paired with a cut in computational overhead [6]."
+  },
+  {
+    "w": "W5",
+    "after": "directly repairing the pre-modern era's blindness to them [5].",
+    "text": "The community layer is also the indexing structure: retrieval addresses a neighbourhood of related entities rather than isolated pairs, the graph's own clusters doing the pre-grouping that pairwise matching would otherwise have to do at query time. That structure is what lets the framework run zero-shot — the context comes from the graph, not from training [5]."
+  },
+  {
+    "w": "W6",
+    "after": "the level of detail the query actually needs [10].",
+    "text": "The tag tree is likewise an asset of the index rather than the query path: its levels of abstraction are organised ahead of traffic, so a query spends its budget walking the level it needs, not building one on the spot [10]."
+  },
+  {
+    "w": "W7",
+    "after": "cause-and-effect relationships and hierarchical dependencies [12].",
+    "text": "In lineage terms it marks the crossing from retrieval about a graph to reasoning along one — the step on the spectrum that resolves, later in this chapter, into the agentic position, where the graph is walked by decision rather than by lookup [12]."
+  },
+  {
+    "w": "W8",
+    "after": "TruthfulRAG exists for the problem the others assume away: sources conflict.",
+    "text": "The sweet spot is the workload where the evidence quarrels with itself and with the model. The failure mode it exists to intercept is specific: a conflict between retrieved evidence and the model's own parametric knowledge goes unadjudicated, generation proceeds anyway, and the result is a confident answer on contested ground — symptom and root cause in one [13]."
+  },
+  {
+    "w": "W9",
+    "after": "alongside the structured relationships of graphs.",
+    "text": "The construction itself is the two-phase story: the graph is built offline, directly from the source documents before any query arrives — structure assembled out of the corpus rather than imposed on it — so the trail from any answer back to the text that produced it stays open by design. Provenance is not an afterthought bolted on for audit but a property of how the index was made [4]."
+  },
+  {
+    "w": "W11",
+    "after": "listing features rather than understanding architectural implications [15].",
+    "text": "The structure it indexes over is itself the point: a knowledge graph whose entities carry their modalities with them — text and image held together in one structure, the relations that survive the fusion — so retrieval works over structural relations rather than any single modality's view. Its sweet spot is knowledge-intensive visual question answering, where the answer depends on reading and seeing together [15]."
+  },
+  {
+    "w": "W12",
+    "after": "only justified for workloads that actually span that horizon [23].",
+    "text": "The economics are the tier's signature: memory states are written once and read many times, so the maintenance overhead amortises across every future interaction that reuses them — a memory-centric lineage rather than a retrieval-per-query one. The sweet spot is the workload that returns: repeated questions over the same knowledge, where the second visit is cheaper than the first [23]."
+  }
+]

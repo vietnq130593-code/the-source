@@ -223,6 +223,10 @@ DB 163 bài, verify PASS) · card nội bộ 7 hệ + kế hoạch vị trí (ca
 mục [7H] cập nhật thẳng 5 worklist XONG — CHỜ TB duyệt kế hoạch 7H rồi chạy 7H-1/2/3.
 Tiếp theo: đợt 7H → Phase 1-6 theo worklist, mỗi Phase báo TB trước khi sang Phase kế.
 
-Trạng thái: ĐỢT 7H (bước 2-3) XONG về kế hoạch — chờ TB duyệt cards-7sys-plan.md trước
-khi ghi body; sau đó 7H-1 (ch1) → 7H-2 (ch2) → 7H-3 (ch3) → Phase 1 (ch0, 12 mục cũ
-+530-610 từ).
+Trạng thái: **ĐỢT 7H XONG 3/3 PHIÊN 13/12** (7H-1 ch1 +162 · 7H-2 ch2 +832 · 7H-3 ch3
++479 — kế hoạch cards-7sys-plan.md TB duyệt; 7/7 hệ References-chưa-tên vào body xong)
+→ **PHASE 1 XONG 13/12** (TB lệnh "Tiến hành Phase 1 được rồi" — cards-r1-report.md):
+ch0 11/12 mục chèn (W10 LazyGraphRAG bỏ — 0 evidence nguồn, ghi N) · body 6.491 → 7.184 từ
+(+693, trích 80 → 111, 100% tái dùng không đụng đánh số) · verify 10/10 + card-check đạt
+(reconstruct byte-identical) · key-map ch0 lập c0-key-map.md — **chờ TB lệnh Phase 2** (ch1,
+6 mục +545-645 từ).
