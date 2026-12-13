@@ -56,4 +56,42 @@ sâu (hierarchical 34/29/37, memory 58/52, đỉnh 50K/100K) — chỉ còn thi�
 Không đụng: ToG 2.0/STAR-RAG/bandit §4.9 (cross-ref — card ch0 Phase 1 owns brief), §4.9
 rest-of-map (giữ nguyên forward-ref chương 5+).
 
-**TỔNG PHASE 6: 5 mục, +330-375 từ.**
+---
+
+# ĐỢT 7H — 2 mục ch3 Long units & Multimodal (13/12 · theo cards-7sys-plan.md · TRƯỚC Phase 6)
+
+Thực hiện trong phiên 7H-3 (cùng chương ch3). Câu chèn KHÔNG kèm trích [n] mới. Anchor đã
+dò 1x trong body 13/12 — verify lại 1x khi thực thi.
+
+**H1 · SkinMind tên 1 câu — §4.8, chèn sau câu "…imaging reports searched with their findings, case files navigated across text and visual evidence, textbook diagrams retrieved with their lessons, dermatology weighing lesion photographs against clinical description — is the argument that the page stays in the unit inventory [65, 36]." (anchor 1x "is the argument that the page stays in the unit inventory"; trước heading §4.9)**
+- Tiêu chí: 5-mảnh (2 loại evidence qua MỘT multimodal graph — nối tên; card chính
+  SkinMind ở ch2 §3.4 — KHÔNG lặp)
+- Nội dung: 1 câu: SkinMind lấy hai loại chứng cứ đó qua đúng một multimodal graph duy
+  nhất — probing loop của nó coi atlas ảnh và guideline text là graph evidence first-class,
+  không tách pipeline text/vision riêng.
+- Nguồn: bài gốc SkinMind nạp DB 13/12.
+- Ước: ~25-35 từ.
+
+**H2 · MemFolder card chính (12 ô F) — §4.9, chèn sau câu "…long-horizon memory takes folding by structure — memory organization adjusting dynamically to interaction patterns, keeping retrieval overhead from growing with interaction history, the answer to the agent-system trade-off where memory stores grow continuously and both storage costs and retrieval accuracy are at stake [77]." (anchor 1x "keeping retrieval overhead from growing with interaction history"; KHÔNG lặp ý câu sẵn)**
+- Tiêu chí: 1 · 2 (memory-centric) · 3 (2 component 2 pha) · 4 Trace · 5 (folding = unit)
+  · 9 (write-time/read-time) · 10 · 11 (2 trục record/context) · 12 · 13 · 14 · 15
+  (6/7/8 N hợp lệ)
+- Nội dung: (a) gọi tên + origin 1 câu: MemFolder (Xuyang Liu, Chenwen Lu, … Linfeng
+  Zhang, Honggang Chen, 11/2026) hiện thực hóa đúng phép gấp đó — hai thành phần chia sẻ
+  memory groups; (b) 2 pha: RecordFolder — định vị entity mention qua các record, chọn
+  anchor đại diện + bổ sung, gom record tương hợp theo affinity + temporal chaining →
+  ÍT retrieval unit hơn (giữ sự kiện thứ tự — thứ mà affinity thuần sẽ san phẳng);
+  ContextFolder — nén mỗi group thành compact encoding + vòng verify: encoding chỉ được
+  chấp nhận khi fact chính còn recover được — chống silent loss mà pruning phải chịu;
+  (c) kinh tế pha 1 câu: toàn việc tốn kém dồn về write-time (gấp + nén + verify một lần
+  mỗi record) — read-time hưởng: index gọn hơn + context ngắn hơn; hợp read-heavy
+  long-term agent, không hợp write-once archive; (d) số 1 câu: giữ 99.0% hiệu năng trung
+  bình của Mem0 với 50% record ít hơn — hơn baseline mạnh nhất 1.9pp — trên LoCoMo ·
+  PersonaMem · LongMemEval + M3-Bench-web/robot (cả đa modal).
+- Nguồn: bài gốc MemFolder nạp DB 13/12 (arXiv 2611.26427).
+- Ước: ~120-140 từ.
+
+Ghi chú chương sau: khi biên tập ch4 (Summary Trees & KG — nhóm Mem0/MemGPT/Zep), 1 câu
+cross-ref MemFolder cạnh Mem0 (đối thoại trực tiếp bằng số 99%/50%) — KHÔNG card mới.
+
+**TỔNG PHASE 6: 5 mục cũ, +330-375 từ. ĐỢT 7H Long units: 2 mục mới, +145-175 từ.**

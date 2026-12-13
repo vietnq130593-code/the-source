@@ -72,7 +72,39 @@ gì offline; mọi chi phí dồn sang pha query" (đây chính là kiến trúc
 - Nguồn: chú giải [22].
 - Ước: ~30 từ.
 
-Không đụng: mmRAG/CommunityKG-RAG (§2.6 — card chính ở ch2, chỉ tham chiếu), Weighted RRF
-(§2.9 forward-ref Phase 3).
+---
 
-**TỔNG PHASE 2: 6 mục, +545-645 từ.**
+# ĐỢT 7H — 2 mục ch1 (13/12 · theo cards-7sys-plan.md · chạy TRƯỚC Phase 2)
+
+Thực hiện trong phiên 7H-1 (cùng lúc dump/finalize ch1, khuôn 8 bước). Câu chèn KHÔNG kèm
+trích [n] mới (trích sẵn ở câu lân cận làm neo). Anchor đã dò 1x trong body 13/12
+(cards-7sys-context2.mjs) — verify lại 1x khi thực thi.
+
+**H1 · PseudoAct diagnosis + countermeasure (mức 2; card chính đầy đủ = ch6, chương sau) — §2.3, chèn sau câu "…the model writes a coherent overview that drops exactly the technical nuance a specialist document would have matched on [49]." (anchor 1x "drops exactly the technical nuance a specialist document would have matched on"; đọc 2 câu kế cận)**
+- Tiêu chí: 1 Origin · 2 Lineage-mảnh · 3 TwoPhase-mảnh · 10 · 13 Fail · 14 (đích ch6 cho
+  phần còn lại: 4 trace · 9 token-compounding · 12 sweet · 15 golden)
+- Nội dung: 2-3 câu đúng thể đoạn diagnosis: (a) PseudoAct gắn chứng cứ cho triệu chứng
+  vừa nêu — gốc ở serialization: reactive loop (ReAct-style) phải dồn nhiệm vụ có nhánh
+  thành một luồng điều kiện duy nhất, và chính chỗ dồn đó làm mất nuance; ba triệu chứng
+  kèm theo: redundant tool usage · unstable reasoning · token compounding theo history;
+  (b) countermeasure 1 câu: plan pseudocode tổng hợp TRƯỚC khi hành động (4 primitive
+  sequencing/conditional/loop/parallel — branching giữ nguyên là branching trong plan);
+  (c) 1 số: +20.93 điểm tuyệt đối FEVER trên baseline reactive
+  (benchmark đúng dạng multi-hop mà lỗi này bị phạt). KHÔNG phình quá 3 câu — mục §2.3 là
+  mục mô tả lỗi, card đầy thuộc ch6.
+- Nguồn: bài gốc PseudoAct nạp DB 13/12 (arXiv 2602.23668, Yihan Wen & Xin Chen 2/2026).
+- Ước: ~70-80 từ.
+
+**H2 · KG-Anchored tên + cơ chế intermediate abstraction — §2.5, chèn sau câu "…the useful abstraction is *intermediate* — preserving domain terminology while connecting it to the wider principles it instantiates [41]." (anchor 1x "preserving domain terminology while connecting it to the wider principles it instantiates"; trước câu "Historical material makes the same demand…")**
+- Tiêu chí: 1 Origin (mảnh — đủ 1 câu; full card ở ch2 §3.2)
+- Nội dung: 1-2 câu đúng khía cạnh abstraction (KHÔNG lặp nội dung card chính §3.2): hệ
+  làm cơ chế này cụ thể là KG-Anchored RAG (South China University of Technology + chương
+  trình khoa học kỹ thuật China Southern Power Grid) — skeleton đồ thị giữ thuật ngữ
+  domain, cấu trúc topic nối vào nguyên lý rộng: intermediate abstraction có kiến trúc,
+  không phải phỏng đoán.
+- Nguồn: bài gốc KG-Anchored nạp DB 13/12 (MDPI Electronics 15(11):2362).
+- Ước: ~40-50 từ.
+
+Không đụng 7 hệ ở chỗ khác của ch1. Sau 7H-1: Phase 2 (W1-W6 cũ) chạy như cũ.
+
+**TỔNG PHASE 2: 6 mục cũ, +545-645 từ. ĐỢT 7H ch1: 2 mục mới, +110-130 từ.**

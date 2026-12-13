@@ -104,5 +104,9 @@ Hệ đã xuất hiện trong body 4 chương biên tập — 3 tầng:
   trong subtitle sách, chờ các chương sau xử lý.
 
 Đặc lưu ý: Talk2Doc, TriRAG, SkinMind, MemFolder, PseudoAct, KG-Anchored RAG, InfraRSI
-đã nằm trong References + chú giải Appendix nhưng **tên chưa từng xuất hiện trong body**
-chương nào (trích [n] thuần) — khi hồi cứu cân nhắc đưa tên kèm 1 câu hoặc hạ mô tả.
+đã nằm trong References + chú giải Appendix nhưng tên chưa từng xuất hiện trong body
+chương nào (trích [n] thuần). **TB đã ra lệnh đợt riêng 13/12**: 7 paper gốc nạp DB xong
+(cards-7sys-report.md) · card nội bộ 15 ô x 7 hệ + kế hoạch triển khai đầy đủ
+(cards-7sys-plan.md — card chính: KG-Anchored/Talk2Doc/SkinMind/InfraRSI ở ch2, TriRAG/
+MemFolder ở ch3, PseudoAct mức 2 ở ch1 + card chính ch6) · 11 mục [7H] cập nhật thẳng
+5 worklist — chờ TB duyệt kế hoạch trước khi ghi body.

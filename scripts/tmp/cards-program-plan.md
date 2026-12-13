@@ -76,6 +76,18 @@ nội bộ 15 ô cho từng hệ — ô nào rỗng vì nguồn thì ghi rõ đ�
 Ước từ là band hoạch định (khuôn công suất 1 đợt 1.200-3.700 từ đã kiểm chứng đợt 5-8);
 Phase 0 sẽ chốt lại chính xác sau khi rà nguyên liệu — sai lệch lớn thì báo TB trước Phase 1.
 
+### ĐỢT 7H (CHẠY TRƯỚC PHASE 1 — bổ sung 13/12 theo lệnh TB)
+
+7 hệ References-có-tên-chưa-vào-body (Talk2Doc · TriRAG · SkinMind · MemFolder ·
+PseudoAct · KG-Anchored · InfraRSI): nạp 7 paper gốc vào DB XONG 13/12 (đợt nạp —
+cards-7sys-report.md; DB 163 bài, verify PASS). Kế hoạch vị trí đầy đủ:
+**cards-7sys-plan.md**; card nội bộ 15 ô × 7 hệ: cards-internal.md phần "ĐỢT 7 HỆ"; 11
+mục [7H] cập nhật thẳng 5 worklist (ch0: 0 mục — không trích/chủ đề 7 hệ ở ch0). Phân bổ:
+card chính KG-Anchored/Talk2Doc/SkinMind/InfraRSI ở ch2 · TriRAG/MemFolder ở ch3 ·
+PseudoAct mức 2 ở ch1, card chính ch6 (chương sau — khi biên tập). Tách 3 phiên con theo
+chương: 7H-1 ch1 (2 mục) · 7H-2 ch2 (5 mục) · 7H-3 ch3 (4 mục), band +915-1.085 từ. Sau đợt
+7H: 6 hệ mức 3; PseudoAct mức 2 (ghi rõ card chính ch6). Sau đó Phase 1-6 chạy mục W cũ.
+
 ### PHASE 0 — Rà nguyên liệu & worklist chi tiết + vệ sinh thương hiệu (chỉ đọc body chương)
 - Đọc đủ 26 bài gốc 4 chương (xác minh dump; thiếu thì dump lại từ DB theo chapterId).
 - Với MỖI hệ (tầng 1 + tầng 2, danh mục sys-scan-report): lập **card nội bộ 15 ô** từ nguyên
@@ -206,6 +218,11 @@ Personalized PageRank).
 Kế hoạch được TB phê duyệt 12/12 ("Ok tiến hành Phase 0"). **PHASE 0 ĐÃ HOÀN TẤT 12/12**
 (cards-phase0-report.md): 26 bài gốc dump đủ · card nội bộ 45 hệ · 6 worklist 41 mục ·
 thương hiệu preface/desc vệ sinh xong · band chốt lại +2.860-3.900 từ (giải trình trong
-báo cáo). Tiếp theo: Phase 1-6 theo worklist, mỗi Phase báo TB trước khi sang Phase kế.
+báo cáo). 13/12 TB ra lệnh đợt riêng 7 hệ: nạp 7 paper gốc XONG (cards-7sys-report.md —
+DB 163 bài, verify PASS) · card nội bộ 7 hệ + kế hoạch vị trí (cards-7sys-plan.md) + 11
+mục [7H] cập nhật thẳng 5 worklist XONG — CHỜ TB duyệt kế hoạch 7H rồi chạy 7H-1/2/3.
+Tiếp theo: đợt 7H → Phase 1-6 theo worklist, mỗi Phase báo TB trước khi sang Phase kế.
 
-Trạng thái: PHASE 0 XONG — chờ TB lệnh Phase 1 (ch0, 12 mục +530-610 từ).
+Trạng thái: ĐỢT 7H (bước 2-3) XONG về kế hoạch — chờ TB duyệt cards-7sys-plan.md trước
+khi ghi body; sau đó 7H-1 (ch1) → 7H-2 (ch2) → 7H-3 (ch3) → Phase 1 (ch0, 12 mục cũ
++530-610 từ).

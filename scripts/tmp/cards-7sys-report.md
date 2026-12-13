@@ -68,10 +68,17 @@ Nguyên tắc giữ nguyên: tiêu chí nào nguồn không nêu → ô N hợp 
 
 ## 3. Bước kế tiếp của đợt 7 hệ (chờ TB duyệt hoặc lệnh tiếp)
 
-1. Lập card nội bộ 15 ô × 7 hệ từ nguyên liệu mới (bổ sung vào cards-internal.md phần riêng).
-2. Worklist đợt 7 hệ: mỗi hệ 1-2 vị trí chèn cạnh chỗ trích [n] hiện có trong body ch1/ch2/ch3
-   (đưa TÊN hệ vào body lần đầu — thay name-drop bằng 2-4 câu cơ chế đúng vị trí tự nhiên).
-3. Quy trình khuôn 8 bước như Phase 1-6 + verify card-check.
+1. ~~Lập card nội bộ 15 ô × 7 hệ~~ XONG 13/12 — cards-internal.md phần "ĐỢT 7 HỆ"
+   (78 ô F đếm được: KG-Anchored 14 · TriRAG 12 · MemFolder 12 · Talk2Doc 11 ·
+   SkinMind 10 · PseudoAct 10 · InfraRSI 9; mọi ô N ghi rõ "nguồn không nêu").
+2. ~~Worklist đợt 7 hệ~~ XONG 13/12 — 11 mục [7H] cập nhật thẳng 5 worklist (ch1: 2 ·
+   ch2a: 4 · ch2b: 1 · ch3a: 2 · ch3b: 2; ch0: 0 mục — không trích/chủ đề 7 hệ ở ch0).
+   Kế hoạch vị trí đầy đủ + phương pháp "đáp nhau đúng chỗ": **cards-7sys-plan.md**.
+3. Chờ TB duyệt cards-7sys-plan.md → chạy 7H-1 (ch1, 2 mục) → 7H-2 (ch2, 5 mục) →
+   7H-3 (ch3, 4 mục) — khuôn 8 bước + verify card-check 7 hệ; band +915-1.085 từ.
+   PseudoAct card chính đầy đủ triển khai ở ch6 khi biên tập chương đó (lệnh TB phân lớp
+   13/12); MemFolder/SkinMind/KG-Anchored chỉ 1 câu cross-ref khi ch4/ch6 biên tập.
+4. Sau đợt 7H: quay lại Phase 1-6 theo cards-program-plan.md như cũ.
 
 ## 4. Tư liệu đợt (13 file mới + 7 cover)
 

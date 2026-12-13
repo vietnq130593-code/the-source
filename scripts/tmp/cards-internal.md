@@ -140,3 +140,73 @@ F* RRF cột 5: 1 câu "indifferent to what the lists index" (đơn vị truy xu
 So band kế hoạch +8.000-15.000: đợt 5-8 đã lấp sẵn phần lớn cơ chế/số liệu; phần card còn
 thiếu đúng vị trí 3/4/15/12. Nguyên tắc TB giữ nguyên: nội dung quyết định — band suy giảm
 là kết quả rà, không phải cắt xén chất lượng (mọi ô F đều sẽ được lấp).
+
+---
+
+# ĐỢT 7 HỆ (7H) — Talk2Doc · TriRAG · SkinMind · MemFolder · PseudoAct · KG-Anchored · InfraRSI (13/12/2026)
+
+TB ra lệnh đợt riêng 13/12: 7 hệReferences-có-tên-chưa-vào-body được đưa vào sách đủ card
+theo mức nguồn (quyết định #5 ở trên được HỦY bởi lệnh này). Nguyên liệu = 7 bài gốc nạp DB
+13/12 (cards-7sys-drafts/ + cards-7sys-report.md). Kế hoạch vị trí: cards-7sys-plan.md.
+Phân bổ: card chính KG-Anchored/Talk2Doc/SkinMind/InfraRSI ở ch2 · TriRAG/MemFolder ở ch3 ·
+PseudoAct mức 2 ở ch1 + card chính ch6 (chương sau). PseudoAct ô dưới đây = mục tiêu cho
+TOÀN đợt (ch1 + ch6); ô đã lấp ở ch1 ghi chú.
+
+| hệ (chủ đề nhà) | 1|2|3|4|5|6|7|8|9|10|11|12|13|14|15 | nguồn chính |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| KG-Anchored (ch2 §3.2 chính + ch1 §2.5 tên) | F|F|F|F|F|F|N|F*|F*|F|F|F|F|F|F | bài gốc nạp (MDPI Electronics 15(11):2362 đầy đủ) |
+| Talk2Doc (ch2 §3.3 chính + ch3 §4.5 tên) | F|F|F|F|F|F|N|N|N|K†|N|F|F|F|F | bài gốc nạp (ICIC 2025 poster vol.IV) |
+| TriRAG (ch3 §4.2 chính + ch2 §3.3 tên) | F|F|F|F|F|F|N|N|F†|F|N|F|F|F|F | bài gốc nạp (ICSC 2025 + IJSC mở rộng — 2 Source) |
+| SkinMind (ch2 §3.4 chính + ch3 §4.8 tên) | F|F|F|F|F|N|N|N|N|F|N|F|F|F|F | bài gốc nạp (arXiv 2611.08935, 14 tác giả) |
+| MemFolder (ch3 §4.9 chính) | F|F|F|F|F|N|N|N|F|F|F|F|F|F|F | bài gốc nạp (arXiv 2611.26427, 9 tác giả) |
+| PseudoAct (ch1 §2.3 mức 2 + card chính ch6 sau) | F|F|F|F|N|N|N|N|F|F|N|F|F|F|F | bài gốc nạp (arXiv 2602.23668) |
+| InfraRSI (ch2 §3.8 tại chỗ) | F|F|F|F|N|N|N|N|F†|F|N|F|F|F|N | bài gốc nạp (arXiv 2611.11558, 10 tác giả) |
+
+Chú thích ô:
+- KG-Anchored F* (8 Latency/9 Cost): gián tiếp — online "handful vector/matrix ops + 1
+  local PageRank" vs offline đắt 1 lần/corpus revision (mức mô tả, không số ms/token).
+  10: RAGAS F=0.3835 · CP=0.4400 · ROUGE-2=0.0482 · nDCG@5=0.6480; GraphRAG-Local
+  0.1209/0.1769; bỏ PageRank → 0.1074. 13: dilution (cosine 0.8062) + drift (87.87% node
+  cô lập, PageRank 92.95% gần đều). 15: 8 tài liệu/122 đơn vị + operating points
+  (top-c=5 · top-g=3 · threshold 0.75 · τ=0.5). 14: RAGAS + BERTScore + ROUGE-2/L +
+  nDCG đa tầng + 6 baseline + Qwen-2.5-32B/DeepSeek-R1-32B.
+- Talk2Doc K† (10): 34% + verifiability cao hơn đã CÓ SẴN trong body §3.3 — không lặp lại.
+  11 N: chỉ claim "scalable across domains" định tính — không nêu bottleneck. 8/9 N:
+  abstract không báo latency/token cost/KG construction time. 12: symptom-related queries
+  (class hưởng lợi; admin/billing không chắc). 14: NDCG/Recall multi-cutoff + MRR +
+  BLEU/METEOR/ROUGE (chấm 2 nửa). 15: thiết kế golden phải chấm cả 2 nửa pipeline.
+- TriRAG F† (9): mức 1 câu không số — "fewer, tighter units mean the model reads less"
+  (processing efficiency đúng nguồn). 15: TQA (multiple-choice curriculum — đo select-
+  right-option qua evidence). 12: domain reason-in-predicate (Ayurveda). 10: cải thiện giữ
+  qua panel Gemma/Llama/ChatGPT (định tính đúng nguồn — không bảng số từng model).
+- SkinMind 10: +8.70 (GPT-5.4-mini) / +8.89 (Gemini-2.5-Flash) over direct answering ·
+  6 VQA benchmark. 5: SkinMind-KG schema dermatologist-informed (62M token + 423K ảnh →
+  1.0M node/2.0M edge + conflict resolution). 13: offline invest theo domain + latency
+  khác loại (orchestration loop) + conflict-resolution dependency. 8/9 N: per-probe
+  latency/token cost ở full paper (35 trang) — nguyên liệu nạp là abstract + digest, chưa
+  có số. 15: golden phải đo baseline direct-answer (gain quy về evidence-seeking).
+- MemFolder 9: write-time work / read-time savings (đầy cơ chế, không số latency). 10:
+  99.0% hiệu năng trung bình Mem0 @ 50% record ít hơn (+1.9pp vs baseline mạnh nhất).
+  11: 2 trục chi phí (record count + context length) — folding giảm cả hai. 14:
+  LoCoMo/PersonaMem/LongMemEval + M3-Bench-web/robot. 13: verification feedback chống
+  silent loss (triệu chứng → gốc: nén mất fact → vá: encoding chỉ nhận khi recover được).
+- PseudoAct (đích toàn đợt; ch1 lấp 1/2/13/10/14 một phần): 9: token không compound theo
+  step (plan + observation thay vì toàn history). 10: +20.93 điểm tuyệt đối FEVER · SOTA
+  HotpotQA. 13: 3 triệu chứng reactive (redundant tool usage · unstable reasoning · token
+  compounding) → gốc: control flow ngầm → vá: plan first-class. 15: FEVER/HotpotQA
+  (multi-hop evidence-gathering). Ch1 lấp ngay: 13 (gốc serialization) + 3-mảnh (plan
+  pseudocode) + 10/14 (FEVER) — còn lại lấp ở card chính ch6.
+- InfraRSI F† (9): mức 1 câu — economics của diverse-seed + experience bank "tiêu thụ
+  thất bại như tài sản" hợp production training fleet (đúng nguồn, không số token). 10:
+  2.75× speedup · MFU 17.4%→30.0% (4 workload dense+MoE) — mức hiệu năng hạ tầng. 12:
+  production training fleet (không phải single-GPU experimentation). 15 N: 4 workload là
+  eval workload, nguồn không dựng golden theo nghĩa card. 13: guarantee giới hạn bởi task
+  contract (silent drift chỉ lộ nếu contract bắt được).
+
+Đếm ô F tổng 7 hệ: KG-Anchored 14 · Talk2Doc 11 · TriRAG 12 · SkinMind 10 · MemFolder 12
+· PseudoAct 10 · InfraRSI 9 = **78 ô** (ch1 ~4 + ch2 ~44 + ch3 ~21 + ch6 ~9 ước phân theo
+vị trí lấp). Band đợt 7H: +915-1.085 từ (ch1 ~110-130 · ch2 ~520-610 · ch3 ~285-345).
+
+Ghi chú verify đợt 7H: rerun gap-scan sau ghi — 6 hệ đạt mức 3; PseudoAct đạt mức 2 ở ch1
+với ghi rõ "card chính ch6 — chương sau" (TB đã duyệt phân lớp bằng lệnh 13/12). Ch2 §3.7
+[76,77] và ch2 §3.8 [49,29] GIỮ trích thuần (ý câu sẵn đã đủ — không name-drop mới).

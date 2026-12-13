@@ -68,4 +68,28 @@ không trùng ch0-W6 (đã đổi khía cạnh chi phí-pha). Còn lại hoá an
 Không đụng: ToR-RAG (đã đạt mức chú giải — không thêm), HybridRAG (ch1 W5 owns 1 câu sweet
 spot; ở đây chỉ tham chiếu có sẵn).
 
-**TỔNG PHASE 4: 6 mục, +490-620 từ.**
+---
+
+# ĐỢT 7H — 1 mục ch2 Rerank (13/12 · theo cards-7sys-plan.md · chạy TRƯỚC Phase 4)
+
+Thực hiện trong phiên 7H-2 (cùng lúc phần Fusion — cùng 1 chương body ch2). Câu chèn
+KHÔNG kèm trích [n] mới. Anchor đã dò 1x trong body 13/12 — verify lại 1x khi thực thi.
+
+**H1 · InfraRSI card (9 ô F) — §3.8, chèn sau cụm "…recursive self-improvement squeezing specialist cost down toward generalist capability [80], agent frameworks delegating the rerank decision itself — when to rerank, how deeply, with which scorer — to a planner [49, 29]." (anchor 1x "when to rerank, how deeply, with which scorer"; trước câu "Domain fine-tuning closes the gap…")**
+- Tiêu chí: 1 · 2 (agentic harness) · 3 (5-stage) · 4 Trace-mảnh · 9-mảnh (trials-volume
+  economics) · 10 · 12 · 13 · 14 (5/6/7/8/11/15 N hợp lệ)
+- Nội dung: (a) gọi tên + origin 1 câu: InfraRSI (nhóm công-nghiệp-học thuật do Yuchuan
+  Tian dẫn, 11/2026) — harness agentic tối ưu chính hạ tầng training, nơi 1 thay đổi có
+  thể chạm biên OOM/xung đột compiler/nhiễu đo lường/drift số thầm; (b) 5-stage 2-3 câu:
+  init khóa scope chỉnh sửa + task contract (chống reward hacking) → doctor chuẩn hóa
+  noise nền → run co-optimize launch knobs + code patches, re-verify, ghi vào experience
+  bank xuyên phần cứng → report/apply audit + commit; (c) 1 mảnh đặc thù: censored model
+  fit CẢ các trial OOM — thất bại được định giá làm tài sản, model memory-bounds trước khi
+  đề xuất; (d) 1 câu số: 2.75× speedup + MFU 17.4% → 30.0% trên 4 workload dense + MoE,
+  hơn các tuner + coding agent hiện có; (e) 1 câu ranh giới: chỉ có nghĩa ở production
+  training fleet — nơi trial thất bại đủ rẻ để làm tài sản, không phải single-GPU
+  experimentation.
+- Nguồn: bài gốc InfraRSI nạp DB 13/12 (arXiv 2611.11558).
+- Ước: ~80-100 từ.
+
+**TỔNG PHASE 4: 6 mục cũ, +490-620 từ. ĐỢT 7H Rerank: 1 mục mới, +80-100 từ.**

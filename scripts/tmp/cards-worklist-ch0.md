@@ -111,3 +111,7 @@ chiếu cards-internal.md (ch0). Anchor = mảnh câu tìm trong body (grep xác
 **TỔNG PHASE 1: 12 mục, +530-610 từ** (đoạn ch0 band 550-800 — thực tế chi tiết hóa thấp
 hơn do các hệ phụ đã có 1 câu từ đợt trước; chỉ còn tầng 2-pha/trace/sweet-spot đúng mức
 chú giải).
+
+Ghi chú ĐỢT 7H (13/12): ch0 có **0 mục 7H** — không hệ nào trong 7 hệ (Talk2Doc · TriRAG ·
+SkinMind · MemFolder · PseudoAct · KG-Anchored · InfraRSI) có trích [n] hay chủ đề nhà ở
+ch0; không tạo name-drop mới (quyết định cards-7sys-plan.md mục 2).

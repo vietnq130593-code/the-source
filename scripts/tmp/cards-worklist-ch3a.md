@@ -56,4 +56,46 @@ hoá hết anchor 1x (wlreview4/wlreview6/wlreview7.mjs). Đặc thù: chương 
 Không đụng: BM25/hybrid §4.5 (card ch2 Phase 3 owns), bandit §4.5 (cross-ref), cross-modal
 §4.8 (Phase 6 owns).
 
-**TỔNG PHASE 5: 5 mục, +405-465 từ.**
+---
+
+# ĐỢT 7H — 2 mục ch3 Units (13/12 · theo cards-7sys-plan.md · chạy TRƯỚC Phase 5)
+
+Thực hiện trong phiên 7H-3 (khuôn 8 bước). Câu chèn KHÔNG kèm trích [n] mới. Anchor đã dò
+1x trong body 13/12 — verify lại 1x khi thực thi. Lưu ý thứ tự: H1 chèn trong khối
+fine-end §4.2 SAU khi W1 (Dense X/PROPS) đã chèn — 2 mảng cùng khối nhưng khác vị trí
+câu, KHÔNG đè nhau.
+
+**H1 · TriRAG card chính (12 ô F) — §4.2, chèn cuối cụm proposition fine-end: SAU câu "…Dense X and PROPS get the density into the vectors: embeddings built for the semantic content of propositions rather than surface text patterns, so the similarity that ranks units measures the claim rather than the wording [12]." và câu Faithfulness-dividend kế tiếp (đọc trọn 2 câu trước/sau khi viết — chốt điểm chèn cuối cùng theo quy tắc 6.1; anchor 1x "measures the claim rather than the wording"; offset ~17.9k trong body ch3)**
+- Tiêu chí: 1 · 2 · 3 · 4 Trace · 5 (triple = unit) · 6 (similarity) · 9-mảnh · 10 · 12 ·
+  13 · 14 · 15 (7/8/11 N hợp lệ)
+- Nội dung: (a) gọi tên + vị trí trên spectrum: proposition có đối trọng hình đồ thị —
+  triple quan hệ nguyên tử subject-predicate-object; TriRAG (Hongzhi Zhang & M. Omair
+  Shafiq, ICSC 2/2025; bản mở rộng IJSC 10/2025) là hệ index đúng đơn vị đó — "minimal
+  viable shape of graph-RAG": không community summarization, không cây phân tầng — chỉ
+  quan hệ nguyên tử được index như tài liệu; (b) 2 pha: offline — trích triple từ corpus
+  thành KG + embed TỪNG triple (vector store over facts, không phải over passages); online
+  — query embed → similarity với triple vectors → top triples serialize làm evidence;
+  bản mở rộng: đổi triple runtime theo query (index không đóng băng hoàn toàn); (c) vì sao
+  precision: 1 chunk nhắc 3 khái niệm sẽ bị lấy cho câu hỏi về cả 3 — match thô; 1 triple
+  khẳng định đúng 1 quan hệ — evidence tối thiểu, model đọc ít hơn; (d) trace 2 câu: câu
+  hỏi TQA multiple-choice phân biệt 2 khái niệm liên quan → triple đúng quan hệ phân biệt
+  được lấy ra first-class thay vì câu chôn trong passage → evidence ngắn hơn + trúng quyết
+  định hơn; (e) eval 1-2 câu: TQA (Textbook QA) + panel Gemma/Llama/ChatGPT — cải thiện
+  GIỮ qua các model family; ablation tách retrieval-side khỏi end-task xác nhận đúng
+  chiều nhân quả; (f) sweet + hạn chế 1-2 câu: sweet spot = domain suy luận bằng predicate
+  (Ayurveda: quan hệ herb-treatment-property); câu cần passage liền mạch (procedure
+  walkthrough) nằm ngoài — atomicity không phải coverage; chất lượng trích xuất chặn toàn
+  bộ (graph-first dependency).
+- Nguồn: bài gốc TriRAG nạp DB 13/12.
+- Ước: ~115-135 từ.
+
+**H2 · Talk2Doc tên 1 câu — §4.5, chèn sau câu "…The same repair runs inside weighted knowledge-graph stores for clinical patient question answering, matching historical issues and structured records to current inquiries [61], and at document scale in regulatory compliance, walking lengthy standards against device evidence [44]." (anchor 1x "matching historical issues and structured records to current inquiries")**
+- Tiêu chí: 5-mảnh (đơn vị subgraph — nối tên vào kho weighted-KG đã mô tả; card chính
+  Talk2Doc ở ch2 §3.3 — KHÔNG lặp)
+- Nội dung: 1 câu: trong Talk2Doc các historical issues đó chính là cấu trúc inter-issue
+  mà đồ thị có trọng số giữ trong index — subgraph (không phải chunk) là đơn vị truy xuất
+  mà tầng sinh đọc.
+- Nguồn: bài gốc Talk2Doc nạp DB 13/12.
+- Ước: ~25-35 từ.
+
+**TỔNG PHASE 5: 5 mục cũ, +405-465 từ. ĐỢT 7H Units: 2 mục mới, +140-170 từ.**
