@@ -75,9 +75,18 @@ function splitIntoPages(md: string, limit = WORDS_PER_PAGE): Split {
 
   const pages = groups.map((g) => g.map((b) => b.text).join("\n\n"))
   const wordsPerPage = groups.map((g) => g.reduce((s, b) => s + b.words, 0))
+  // FIX TOC (self-verify Phase 7): quét heading trên MỌI DÒNG của khối —
+  // heading ATX markdown KHÔNG bắt buộc dòng trống đứng trước (CommonMark);
+  // bản thảo ch2 có §3.3/§3.6 dính sát đoạn trước → split /\n{2,}/ gộp heading
+  // vào khối văn, detection chỉ-dòng-đầu bỏ sót → mục lục con thiếu mục.
   const headings: HeadingRef[] = []
   groups.forEach((g, pi) => {
-    for (const b of g) if (b.heading) headings.push({ ...b.heading, page: pi })
+    for (const b of g) {
+      for (const line of b.text.split("\n")) {
+        const hm = line.match(/^(#{2,3})\s+(.+)$/)
+        if (hm) headings.push({ level: hm[1].length === 3 ? 3 : 2, text: hm[2].trim(), page: pi })
+      }
+    }
   })
   return { pages, wordsPerPage, headings }
 }
