@@ -12,7 +12,15 @@
 #
 # IDEMPOTENT: đã có server sống trên port 3000 → không khởi động lại (tránh
 # duplicate instances). Chạy: bash scripts/ts-dev-start.sh
-cd /home/z/my-project/the-source || exit 1
+#
+# APP_DIR tự phát hiện: sandbox cũ để app tại /home/z/my-project/the-source,
+# sandbox mới đặt thẳng /home/z/my-project → chọn thư mục có package.json.
+if [ -f /home/z/my-project/the-source/package.json ]; then
+  APP_DIR=/home/z/my-project/the-source
+else
+  APP_DIR=/home/z/my-project
+fi
+cd "$APP_DIR" || exit 1
 
 # 1) Env sống còn: recycle sandbox revert .env về template SQLite → gieo lại bộ
 #    chuẩn (DATABASE_URL postgres, Blogger OAuth…) trước khi boot. Server boot
@@ -32,13 +40,15 @@ fi
 python3 - <<'PYEOF'
 import os, sys
 
+APP_DIR = "/home/z/my-project/the-source" if os.path.isfile("/home/z/my-project/the-source/package.json") else "/home/z/my-project"
+
 pid = os.fork()
 if pid == 0:
     # con lần 1 — trở thành leader session mới (mất controlling terminal)
     os.setsid()
     if os.fork() == 0:
         # con lần 2 — tiến trình server thật sự, sẽ mồ côi (PPID=1)
-        os.chdir("/home/z/my-project/the-source")
+        os.chdir(APP_DIR)
         with open("/tmp/ts-dev.log", "ab") as logf:
             os.dup2(logf.fileno(), 1)
             os.dup2(logf.fileno(), 2)
