@@ -1,0 +1,27 @@
+[
+ {
+  "w": "W1",
+  "after": "small chunks serve as indices into longer \"lecture\" units, and retrieval returns the lecture — the context that actually gets read.",
+  "text": "The unit's work splits by phase, and the two phases pay differently. At index time the hierarchy is built whole — small chunks indexed as pointers, the lecture units they index stored beside them as the retrieval's substance — an inventory made once, when the corpus is laid in. At query time the tiers run in sequence, and walking one question through it shows the division: a synthesis question needing more than a fragment matches the cheap pointer tier first, the lecture units the winning chunks index follow as the retrieval's return, and the generation tier answers from the long unit itself [93]."
+ },
+ {
+  "w": "W2",
+  "after": "records kept as retrievable prompts rather than consolidated parameters.",
+  "text": "A record's life divides the same way: on the write side, an experience is recorded once — kept whole or distilled into its essential pattern, the cost settled at recording time — and on the read side a query only searches, spending the store's accumulated structure without adding to it. Walk one record through both: what an earlier session deposited returns when a later situation calls for it, the retrieval doing the work the write side already paid for [94]."
+ },
+ {
+  "w": "W3",
+  "after": "so the page-as-evidence flows into generation rather than stopping at retrieval [15, 37].",
+  "text": "The phasing is the page's own economy. At index time each page enters as an image and is embedded once, whole — every visual and textual feature carried into the store as it stands, the image never detoured through text on its way in, so the index holds tables and diagrams in place rather than flattened into text they never were. At query time the question meets those representations directly, and walking one through shows the unit whole: the diagram question matches against the stored page features, the winning page returns as the retrieval's answer, and the generation tier receives the page itself as evidence — layout, tables, captions intact. The evaluation debt is the tell: a golden set has to be dense with the mixed-content pages — figures, tables, charts — where extraction loses most, or the advantage never shows [15]."
+ },
+ {
+  "w": "W4",
+  "after": "lifted complex technical queries 22% over standard document retrieval [74].",
+  "text": "Manufacturing is the sweet spot for a reason the domain itself supplies: its concepts connect by field logic rather than general language logic — the structure a graph can hold and generic retrieval cannot see [74]."
+ },
+ {
+  "w": "W5",
+  "after": "And HiVe-Mem's interleave, horizontal expansion balanced against vertical composition, needs further development as interaction histories grow more complex [76].",
+  "text": "The lineage is the long-unit family's memory-centric branch: expansion adds new memory sources horizontally, composition assembles evidence vertically — and what the design protects is the organization of memory itself [76]."
+ }
+]

@@ -1,5 +1,14 @@
 # WORKLIST PHASE 6 — ch3 Long units & Multimodal (§4.7-§4.9 · body 10.984 từ)
 
+**ĐÃ THỰC THI PHASE 6 13/12** (TB lệnh "Tiếp tục" — cards-r6-report.md): 5/5 mục W1-W5
+chèn đúng anchor 1-lần · body 11.954 → 12.346 từ (+392, band 330-375) · trích +5 cụm tái
+dùng [93][94][15][74][76] · verify 10/10 ĐẠT (cards-r6-verify.mjs — reconstruct
+byte-identical + chống đè 7H-3 4/4 + Phase 5 probes 5/5). 2 quyết định nguồn chính: W2
+viết đúng mức A6 memory-as-records (outline/re-read cục bộ BỎ — A6 không hỗ trợ) · W3 bỏ
+"patch"/"maxsim" (A4 không có thuật ngữ), golden không nêu tên dataset. Chi tiết:
+cards-r6-draft.md mục "BỎ VÌ NGUỒN" + cards-r6-report.md. Còn nguyên: phần "Không đụng"
+(ToG 2.0/STAR-RAG/bandit §4.9 cross-ref — giữ), đợt 7H-3 2 mục đã thực thi trước đó.
+
 Khuôn như Phase 1. Ô F đối chiếu cards-internal.md (ch3B). REVIEW 13/12/2026: 1 vá quan
 trọng — W4 khai "§4.2/§4.9 (2 nhắc)" SAI: đo thực Document GraphRAG 2 nhắc ở §4.2 + §4.4
 (§4.9 KHÔNG có) — đã sửa vị trí + hoá anchor. W1/W2/W3 hoá anchor 1x. Đặc thù: §4.7 đã rất

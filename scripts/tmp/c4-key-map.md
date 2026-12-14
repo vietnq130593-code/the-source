@@ -235,3 +235,59 @@ Tư liệu: cards-7h3-worklist.md · -patch.mjs · -draft.md · -body-backup.md 
 mảnh sự kiện + hồi cứu toàn thư 0 trích treo). Ghi chú phiên: 1 lần rollback bản nháp đầu
 (đệ TriRAG §4.4) sau khi fetch remote lộ kế hoạch chuẩn — thực thi lại đúng card chính
 §4.2.
+
+## PHASE 5 CARDS ch3A — 5 mục W1-W5 Retrieval Units §4.1-§4.6 (13/12/2026)
+
+Worklist cards-worklist-ch3a.md (TB lệnh trực tiếp), khuôn cards-r1/r2/r4-*. Body ch3
+11.463 → 11.954 từ (+491) sau đợt 7H-3. 5 chèn thuần tại chỗ, 0 câu có sẵn đổi, 0 đụng
+References/Appendix, trích lượt 331 → 337 (+6 TÁI DÙNG [12][84][74][88][79][90]).
+
+| chỗ | hệ | loại | nội dung chèn |
+|---|---|---|---|
+| §4.2 sau câu "cleanest expression [12]" | Dense X/PROPS | card mảnh 4 ô (3,4,9,15) | 2-pha: offline LLM propositional hoá toàn kho (1 fact/đơn vị, đắt 1 lần ở index time) / online query embed khớp proposition store + multi-hop mỗi hop trúng 1 claim · sổ chi phí 2 phía (indexing đắt nhất spectrum, query sau rẻ+chính xác nhất — "embeddings meeting embeddings") · golden tách multi-hop + chấm từng bước chuỗi ("which hop the retrieval lost") |
+| §4.2 sau câu mở "At the coarse end…strips away." | Document-level | card mảnh 2 ô (3,4) | offline KHÔNG cắt — embed/keyword toàn tài liệu, "flattest index" · online khớp tài liệu nguyên, reading tier chọn chỗ đọc (digest/sparse — nối §4.3 không lặp số) · trace lookup đích danh → tài liệu trúng → sinh trích đích danh |
+| §4.4 sau câu inversion "…about to learn." | Late chunking | card mảnh 2 ô (3,4) | token-vector tính dưới ngữ cảnh toàn văn — boundary sau chỉ "group vectors born already knowing the document" · online query embed thường · trace "fragments never lived outside their document" |
+| §4.5 sau câu 49-67% [88] | Contextual retrieval | card mảnh 2 ô (3,4) | ingestion-time 1 model call/chunk, offline trước traffic · query thường không đổi cho người hỏi · trace "third-quarter results" khớp chunk mang vị trí, chunk trần = unanchored fragment |
+| §4.6 sau câu ba trục "domain, time and venue" | Context-augmented | mảnh trace (ô 4) | trace 2025 annual plan: vector mang toạ độ domain/fiscal year/venue — bản 2024 re-issue lands elsewhere kể cả khi từ trùng |
+
+KHÔNG đụng: BM25/hybrid §4.5 (card ch2 Phase 3 owns) · bandit §4.5 (cross-ref) ·
+cross-modal §4.8 (Phase 6 owns). Chống đè 7H-3: W1 cùng cụm fine-end §4.2 với card
+TriRAG nhưng khác vị trí câu (sau [12] cleanest-expression, TRƯỚC cụm [15] TriRAG) —
+verify TriRAG/Talk2Doc/SkinMind/MemFolder vẫn đúng 1 lần.
+
+Tư liệu: cards-r5-dump.mjs (B1 dump+backup+anchor 5/5) · cards-r5-readappx.mjs ·
+cards-r5-inserts.json (5 đoạn) · cards-r5-draft.md (B3 + mục "bỏ vì nguồn") ·
+cards-r5-finalize.mjs (B4, guard idempotent + body==backup + anchor 1x) ·
+cards-r5-restore.mjs (rollback) · cards-r5-verify.mjs (B5 — ĐẠT HẾT 10/10) ·
+cards-r5-body-backup.md / -body-after.md · cards-r5-report.md.
+
+## PHASE 6 CARDS ch3B — 5 mục W1-W5 Long units & Multimodal §4.7-§4.9 (+1 chỗ §4.2) (13/12/2026)
+
+Worklist cards-worklist-ch3b.md (TB lệnh "Tiếp tục" sau khi Phase 5 xong), khuôn
+cards-r5-*. Body ch3 11.954 → 12.346 từ (+392, band 330-375 — nội dung quyết định). 5 chèn
+thuần tại chỗ, 0 câu có sẵn đổi, 0 đụng References/Appendix, trích lượt 337 → 342 (+5 TÁI
+DÙNG [93][94][15][74][76]).
+
+| chỗ | hệ | loại | nội dung chèn |
+|---|---|---|---|
+| §4.7 sau câu dual-unit "…the context that actually gets read." | LongRAG | card mảnh 2 ô (3,4) | 2-pha: index-time 2 tầng dựng cùng lúc (chunks = pointers, lecture units = substance, "inventory made once, when the corpus is laid in") / query-time 2 tầng chạy tuần tự — trace synthesis question → cheap pointer tier match trước → lecture units theo sau → generation answers từ long unit [93]. KHÔNG lặp 40/34/29/37 |
+| §4.7 sau câu "…rather than consolidated parameters." | MemoRAG | card mảnh 2 ô (3,4) | đời record chia pha: write-side trải nghiệm ghi 1 lần (kept whole / distilled, cost settled at recording time) / read-side query chỉ search — trace đời record: "what an earlier session deposited returns when a later situation calls for it" [94]. KHÔNG lặp 58/52/41/70. LƯU Ý: viết đúng mức A6 (memory-as-records) — mô tả outline/re-read cục bộ của worklist BỎ vì A6 không hỗ trợ |
+| §4.8 sau câu "page-as-evidence flows into generation [15, 37]" | ColPali/ColQwen | card mảnh 3 ô (3,4,15) | 2-pha: index-time trang vào dưới dạng ảnh, embedded once whole ("image never detoured through text", tables/diagrams in place) / query-time question gặp representations trực tiếp — trace diagram question → stored page features → winning page trả về → generation nhận nguyên trang làm bằng chứng · golden: "dense with the mixed-content pages — figures, tables, charts — where extraction loses most" (đúng mức A4, KHÔNG nêu tên dataset) |
+| §4.2 sau câu 22% [74] | Document GraphRAG | mảnh sweet (ô 12) | manufacturing = sweet spot: concepts connect by field logic rather than general language logic (đúng mức chú giải [74]; KHÔNG lặp 22%, KHÔNG bịa bom/spec) |
+| §4.9 sau câu HiVe-Mem interleave [76] | HiVe-Mem | mảnh lineage (ô 2) | lineage = long-unit family's memory-centric branch: expansion thêm memory sources ngang / composition ghép evidence dọc — bảo vệ chính là organization of memory itself [76] |
+
+KHÔNG đụng: ToG 2.0/STAR-RAG/bandit §4.9 (cross-ref ch0 Phase 1 owns) · §4.9 rest-of-map
+(giữ nguyên forward-ref chương 5+). Chống đè: 7H-3 4 hệ (TriRAG/Talk2Doc/SkinMind/MemFolder)
++ Phase 5 5 probes vẫn đúng 1 lần (verify bước 10).
+
+Phiên đặc thù: anchor W1 worklist trích nguyên văn bài gốc A6 dùng curly quote 'lecture' —
+body dùng straight "lecture" — dump bắt đúng 0 match, hoá anchor theo body rồi verify 1x.
+Mất kết nối lớp công cụ giữa phiên 2 lần (sau khi đọc A6, trước khi đọc A4) — phiên hiện tại
+resume trọn, không đụng DB giữa chừng (body==backup guard chứng minh).
+
+Tư liệu: cards-r6-dump.mjs (B1 dump+backup+anchor 4/5 phát hiện lệch dấu W1+ngữ cảnh) ·
+cards-r6-readappx.mjs (B2 appx [15][74][76] + refs khối Chapter 4) · cards-r6-inserts.json
+(5 đoạn) · cards-r6-draft.md (B3 + mục "bỏ vì nguồn" 6 quyết định) · cards-r6-finalize.mjs
+(B4, guard idempotent + body==backup + anchor 1x) · cards-r6-restore.mjs (rollback) ·
+cards-r6-verify.mjs (B5 — ĐẠT HẾT 10/10) · cards-r6-body-backup.md / -body-after.md ·
+cards-r6-report.md.
