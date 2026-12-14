@@ -1,0 +1,70 @@
+        4 | kho:CO | bai-nuoi:b1 | §0 | Chapter 4 ended with the widest units the pipeli
+        0 | kho:CO | bai-nuoi:b7 | §0 | -hierarchy line of MemGPT/Letta, Mem0 and Zep/Graphiti (§); and the silent c
+      5.1 | kho:KHONG | bai-nuoi:— | §1 | ls, and where it quietly breaks. ## 5.1 The Structure Problem: When Flat Ret
+    1,300 | kho:CO | bai-nuoi:b1 | §1 | ed sweet spot. On corpora of roughly 1,300 sources, computational efficiency
+       2% | kho:CO | bai-nuoi:b1 | §1 | k finds marginal improvements under 2% per additional layer at significantly
+        3 | kho:CO | bai-nuoi:b1,b2,b11 | §1 | neral domains do best shallower; the 3–4 layer band is the practical optimum
+      5.2 | kho:KHONG | bai-nuoi:— | §2 | ationships are still contested §. ## 5.2 Summary Trees: RAPTOR and Recursive
+      5.3 | kho:KHONG | bai-nuoi:— | §3 | re the family line is heading §. ## 5.3 HippoRAG: Memory Indexing for Multi-
+      34% | kho:CO | bai-nuoi:b2,b11 | §3 |  in full cuts irrelevant results by 34% on knowledge-based QA §; hippocampal
+      42% | kho:CO | bai-nuoi:b2 | §3 | ; hippocampal-inspired memory shows 42% fewer instances of memory-induced de
+      35% | kho:CO | bai-nuoi:b2 | §3 | k build multi-constraint itineraries 35% better than vector baselines §. The
+        2 | kho:CO | bai-nuoi:b2,b11,b9,b10 | §3 | dding scales linearly; storage runs 2–3 times the vector equivalent; resourc
+      5.4 | kho:KHONG | bai-nuoi:— | §4 | e direction HiVe-Mem explores §. ## 5.4 GraphRAG: Communities and Global Sen
+      5.5 | kho:KHONG | bai-nuoi:— | §5 |  when the question deserves it §. ## 5.5 LightRAG: Graph Quality Without the
+   10,000 | kho:CO | bai-nuoi:b6,b11 | §5 |  spot is the medium band of roughly 10,000 to 100,000 documents, where globa
+  100,000 | kho:CO | bai-nuoi:b6 | §5 | he medium band of roughly 10,000 to 100,000 documents, where global construc
+  10,000, | kho:KHONG | bai-nuoi:— | §5 | at negligible quality loss §. Below 10,000, the cost gap narrows, though inc
+ 100,000, | kho:KHONG | bai-nuoi:— | §5 | lds remain a practical edge §. Above 100,000, even the minimized global tier
+       80 | kho:CO | bai-nuoi:b6 | §5 | tify full graphs §. The ledger reads 80–90% of GraphRAG's quality on complex
+      90% | kho:CO | bai-nuoi:b6,b5,b3 | §5 |  full graphs §. The ledger reads 80–90% of GraphRAG's quality on complex rea
+       30 | kho:CO | bai-nuoi:b6 | §5 | AG's quality on complex reasoning at 30–40% of the computational resources §
+      40% | kho:CO | bai-nuoi:b6 | §5 |  quality on complex reasoning at 30–40% of the computational resources § — t
+      5.6 | kho:KHONG | bai-nuoi:— | §6 | ns the graph tiers do not see §. ## 5.6 LazyGraphRAG: Community Summarisatio
+       60 | kho:CO | bai-nuoi:b5,b3 | §6 | . The savings are measured: roughly 60–70% lower computational cost than tra
+      70% | kho:CO | bai-nuoi:b5 | §6 | he savings are measured: roughly 60–70% lower computational cost than tradit
+       85 | kho:CO | bai-nuoi:b5,b3 | §6 | ditional GraphRAG while maintaining 85–90% of retrieval effectiveness across
+      5.7 | kho:KHONG | bai-nuoi:— | §7 | across text, tables and graphs §. ## 5.7 SiReRAG: Multi-Resolution Retrieval
+     2023 | kho:CO | bai-nuoi:b11 | §7 | resolutions is lost — Zhang et al. (2023) measured an average 27% loss of re
+      27% | kho:CO | bai-nuoi:b11 | §7 | ng et al. (2023) measured an average 27% loss of relational information when
+      45% | kho:CO | bai-nuoi:b11 | §7 | to multi-level summaries, rising to 45% for documents with complex interconn
+       50 | kho:CO | bai-nuoi:b11 | §7 | for empty or redundant triples, and 50–100 triples per chunk as the empirica
+      100 | kho:CO | bai-nuoi:b11,b9 | §7 |  empty or redundant triples, and 50–100 triples per chunk as the empirical o
+     0.81 | kho:CO | bai-nuoi:b11 | §7 | nce and complexity: SiReRAG reaches 0.81 against 0.58 for hierarchical summa
+     0.58 | kho:CO | bai-nuoi:b11 | §7 | exity: SiReRAG reaches 0.81 against 0.58 for hierarchical summarization §. V
+     0.79 | kho:CO | bai-nuoi:b11 | §7 | tegy, the usefulness of the answer: 0.79 against 0.61 for traditional RAG an
+     0.61 | kho:CO | bai-nuoi:b11 | §7 | fulness of the answer: 0.79 against 0.61 for traditional RAG and 0.68 for hi
+     0.68 | kho:CO | bai-nuoi:b11 | §7 | against 0.61 for traditional RAG and 0.68 for hierarchical approaches §. The
+      50K | kho:CO | bai-nuoi:b11 | §7 |  A100 hardware with documents up to 50K tokens, Table 1 reads factual accura
+        1 | kho:CO | bai-nuoi:b11 | §7 | th documents up to 50K tokens, Table 1 reads factual accuracy 0.83, response
+     0.83 | kho:CO | bai-nuoi:b11 | §7 | ens, Table 1 reads factual accuracy 0.83, response time 2.4s, completeness 0
+      2.4 | kho:CO | bai-nuoi:b11 | §7 | actual accuracy 0.83, response time 2.4s, completeness 0.89, relationship pr
+     0.89 | kho:CO | bai-nuoi:b11 | §7 | 3, response time 2.4s, completeness 0.89, relationship preservation 0.81 — a
+     0.62 | kho:CO | bai-nuoi:b11 | §7 | n 0.81 — against traditional RAG at 0.62/1.8/0.65/0.58, hierarchical summari
+      1.8 | kho:CO | bai-nuoi:b11 | §7 | 1 — against traditional RAG at 0.62/1.8/0.65/0.58, hierarchical summarizatio
+     0.65 | kho:CO | bai-nuoi:b11 | §7 | against traditional RAG at 0.62/1.8/0.65/0.58, hierarchical summarization at
+      2.1 | kho:CO | bai-nuoi:b11 | §7 |  hierarchical summarization at 0.68/2.1/0.71/0.62, and vector-based retrieva
+     0.71 | kho:CO | bai-nuoi:b11 | §7 | rarchical summarization at 0.68/2.1/0.71/0.62, and vector-based retrieval at
+      1.5 | kho:CO | bai-nuoi:b11 | §7 |  and vector-based retrieval at 0.71/1.5/0.68/0.55 — with bridge questions, w
+     0.55 | kho:CO | bai-nuoi:b11 | §7 | or-based retrieval at 0.71/1.5/0.68/0.55 — with bridge questions, which dema
+     0.85 | kho:CO | bai-nuoi:b11 | §7 |  at 0.83 historical, 0.79 financial, 0.85 scientific, 0.78 legal — evaluated
+     0.78 | kho:CO | bai-nuoi:b11 | §7 | l, 0.79 financial, 0.85 scientific, 0.78 legal — evaluated over 10,000 histo
+    5,000 | kho:CO | bai-nuoi:b11 | §7 | d over 10,000 historical documents, 5,000 financial filings, 8,000 scientifi
+    8,000 | kho:CO | bai-nuoi:b11 | §7 |  documents, 5,000 financial filings, 8,000 scientific papers and 7,000 legal
+    7,000 | kho:CO | bai-nuoi:b11 | §7 | ilings, 8,000 scientific papers and 7,000 legal cases — and multi-source que
+      41% | kho:CO | bai-nuoi:b11 | §7 | eemingly unrelated sources, improve 41% in response quality §. The bill is h
+      2.5 | kho:CO | bai-nuoi:b11 | §7 | . The bill is honest: indexing runs 2.5 times traditional RAG with collapsin
+      23% | kho:CO | bai-nuoi:b11 | §7 | on simple, direct queries and loses 23% on factual accuracy for relationship
+      5.8 | kho:KHONG | bai-nuoi:— | §8 | to the multi-resolution index §. ## 5.8 Choosing the Subgraph: GNNs or Perso
+     2024 | kho:CO | bai-nuoi:b9,b3 | §8 | . GNN-RAG — Mavromatis and Karypis, 2024 — trains a GNN to score nodes using
+      5.9 | kho:KHONG | bai-nuoi:— | §9 | aphs remain the open frontier §. ## 5.9 HippoRAG 2: PageRank Meets Model Und
+     5.10 | kho:KHONG | bai-nuoi:— | §10 |  than one static scoring rule §. ## 5.10 Memory Hierarchies: MemGPT, Mem0, Z
+       0, | kho:CO | bai-nuoi:b7 | §10 |  5.10 Memory Hierarchies: MemGPT, Mem0, Zep and the Long Conversation The st
+     5.11 | kho:KHONG | bai-nuoi:— | §11 | two answers composed into one §. ## 5.11 The Silent Cascade: Error Propagati
+      75% | kho:CO | bai-nuoi:b3 | §11 | ll-structured documents, drops to 60–75% on complex domain texts §; relation
+       70 | kho:CO | bai-nuoi:b3 | §11 | n texts §; relation extraction holds 70–80% on standard benchmarks and falls
+      80% | kho:CO | bai-nuoi:b3 | §11 | xts §; relation extraction holds 70–80% on standard benchmarks and falls fur
+     2020 | kho:CO | bai-nuoi:b3 | §11 | d intervals — a medical system tells 2020 treatment protocols from 2024 ones
+      300 | kho:CO | bai-nuoi:b3 | §11 | tion increases construction time by 300–500% over purely automated pipelines
+     500% | kho:CO | bai-nuoi:b3 | §11 | n increases construction time by 300–500% over purely automated pipelines §.
+     5.12 | kho:KHONG | bai-nuoi:— | §12 | monitoring absorbing all of it §. ## 5.12 The Rest of the Intervention Map T
