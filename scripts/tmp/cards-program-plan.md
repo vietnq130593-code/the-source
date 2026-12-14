@@ -235,3 +235,57 @@ Decomposition §2.6 · W5 HybridRAG sweet §2.6 · W6 CobbleAI §2.6) · body 5.
 (+660, trích 105 → 123 gộp nhóm, 100% tái dùng không đụng đánh số) · verify 10/10 ĐẠT
 (reconstruct byte-identical) · key-map ch1 lập c1-key-map.md — **chờ TB lệnh Phase 3** (ch2
 phần A Fusion §3.1-§3.5, worklist cards-worklist-ch2a.md).
+→ **PHASE 3 ch2a Fusion** — ghi DB tại sandbox cũ 13/12 (sau lệnh Phase 2, trước backup
+09:00): nội dung khớp worklist ch2a, ~+653 từ (RRF trace + TREC [56] + weighted +
+cross-modal + hybrid honest half); TƯ LIỆU script cards-r3-* MẤT sau sandbox recycle —
+chứng cứ paragraph-diff cards-r4-phase3-diff.md; đề xuất Phase 7 tái rà anchors ch2a.
+→ **PHASE 4 XONG 13/12** (TB lệnh "Triển khai Phase 4 — ch2B Rerank" — cards-r4-report.md):
+6/6 mục ch2b chèn (W1 bi-/cross-encoder cascade+trace §3.7 · W2 ColBERT/PLAID 2-pha +
+trace + storage-cost + golden MSMARCO/NQ §3.7 · W3 Rank* trace + golden listwise §3.8 ·
+W4 TagRAG 2-pha cascade §3.6 · W5 schema-matching sweet spot §3.8 · W6 MiniMax-01
+lightning attention listwise §3.8) · body ch2 10.792 → 11.331 từ (+539, band 490-620)
+· trích 206 → 212 gộp nhóm, 100% tái dùng [71][3][10][79][78] không đụng đánh số ·
+verify 10/10 ĐẠT (reconstruct byte-identical + CARD-CHECK 6/6) · key-map ch2 lập
+c2-key-map.md (gộp 7H-2 + Phase 3 + Phase 4) — **chờ TB lệnh Phase 5** (ch3 phần A
+Retrieval units §4.1-§4.6 theo cards-worklist-ch3a.md).
+→ **PHASE 5 XONG 13/12** (TB lệnh "triển khai luôn Phase 5 theo cards-worklist-ch3a.md" —
+cards-r5-report.md): 5/5 mục ch3a chèn (W1 Dense X/PROPS 2-pha propositional hoá + sổ
+chi phí 2 phía + golden tách multi-hop/chấm từng bước §4.2 · W2 document-level 2-pha
+index-phẳng-nhất + trace lookup đích danh §4.2 · W3 late chunking token-vector sinh-ra-
+mang-ngữ-cảnh + online trace §4.4 · W4 contextual retrieval ingestion-time 1 call/chunk
++ trace third-quarter results §4.5 · W5 context-augmented trace 2025 annual plan 3 trục
+§4.6) · body ch3 11.463 → 11.954 từ (+491, band 405-465, lệch +56 giữa band — nội dung
+quyết định, tiền lệ 7H-3) · trích lượt 331 → 337, 100% tái dùng [12][84][74][88][79][90]
+không đụng đánh số · verify 10/10 ĐẠT (reconstruct byte-identical + CARD-CHECK 5/5 hệ +
+7 mảnh đặc thù + 7H-3 chống đè 4/4) · key-map ch3 cập nhật c4-key-map.md (gộp 7H-3 +
+Phase 5) · cards-internal.md ch3A F→K (Dense X/PROPS 4 ô; Document-level/Late
+chunking/Contextual retrieval 2 ô; Context-augmented ô 4 — ô 3 giữ F Phase 7 đối chiếu)
+→ **PHASE 6 XONG 13/12** (TB lệnh "Tiếp tục" — cards-r6-report.md): 5/5 mục ch3b chèn
+(W1 LongRAG index-time 2 tầng dựng cùng lúc / query-time tuần tự + trace synthesis
+question §4.7 · W2 MemoRAG write-side ghi 1 lần cost settled at recording time /
+read-side chỉ search + trace đời record §4.7 — viết đúng mức A6 memory-as-records, mô tả
+outline/re-read cục bộ của worklist BỎ vì A6 không hỗ trợ · W3 ColPali/ColQwen index-time
+embedded once whole không detour qua text + trace diagram question → nguyên trang làm
+bằng chứng + golden mixed-content pages §4.8 · W4 Document GraphRAG manufacturing sweet
+spot field logic §4.2 · W5 HiVe-Mem lineage memory-centric branch §4.9) · body ch3
+11.954 → 12.346 từ (+392, band 330-375, lệch +40 giữa band — nội dung quyết định, tiền
+lệ 7H-3 +35%) · trích lượt 337 → 342, 100% tái dùng [93][94][15][74][76] không đụng đánh
+số · verify 10/10 ĐẠT (reconstruct byte-identical + CARD-CHECK 5/5 hệ + 8 mảnh đặc thù +
+7H-3 chống đè 4/4 + Phase 5 probes 5/5) · key-map ch3 cập nhật c4-key-map.md ·
+cards-internal.md ch3B F→K (LongRAG 2 ô · MemoRAG 2 ô · ColPali/ColQwen 3 ô · Document
+GraphRAG 1 ô · HiVe-Mem 1 ô)
+→ **PHASE 7 XONG 13/12 — CHƯƠNG TRÌNH 15-ĐIỂM CHỐT** (TB lệnh "Tiến hành Phase 7" +
+khởi động lại sandbox — cards-r7-report.md): rerun gap-scan toàn 4 chương
+(cards-r7-gapscan.mjs → cards-gap-final.md, 52 hệ × 2 thang ±700/cấp-mục) + đối chiếu
+trước/sau 73 cặp (cards-r7-gapdiff.mjs — 15 ô marker +→· phân loại 15/15: 7 artifact cửa
+sổ, 8 ô N hợp lệ — KHÔNG hệ tụt nội dung thật) · hồi cứu Phase 3 trọn (11/11 đoạn
+paragraph-diff xác còn trong body — vá được lỗ hổng tư liệu r3 thất lạc) · 4 ô F hoãn
+đối chiếu toàn giải K (ColBERT 8/11 · RankGPT 8/9 · Context-augmented 3 — cards-internal
+mục PHASE 7) · rà lặp chéo chương: 0 shingle 10-từ lặp nội dung (2 refrain cấu trúc
+sách hợp lệ) — đúng 1 vá lặp TriRAG ch2 §3.3 (−10 từ, attribution về card chính ch3) ·
+verify chốt 115 PASS / 0 FAIL (cards-r7-verify.mjs: khuôn chốt 8/8 · hồi cứu 17/17 ·
+chống tụt 78 probes mọi đợt 100% đúng 1 lần · rà lặp E toàn đạt · STAR-RAG 28%/22% cụm
+nguyên 1 lần) · tổng 4 chương biên tập 37.208 từ (7.184 · 6.357 · 11.321 · 12.346) ·
+commit + push + báo cáo TB (cards-r7-report.md). Band chốt: Phase 1-6 +3.428 từ (trong
+band Phase 0 +2.860-3.900 ✓) · đợt 7H riêng +1.473 (lệnh TB đợt riêng) · Phase 7 vá −10 ·
+tổng chương trình +4.891 so trước chương trình (32.317 → 37.208 từ).

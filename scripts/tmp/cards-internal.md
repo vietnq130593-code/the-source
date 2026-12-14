@@ -94,38 +94,44 @@ F* RRF cột 5: 1 câu "indifferent to what the lists index" (đơn vị truy xu
 
 | hệ | 1|2|3|4|5|6|7|8|9|10|11|12|13|14|15 | nguồn chính |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| bi-encoder | K|K|F|F|K|K|N|K|K|K|K|K|K|K|N | ch2#A6 (10 nhắc) |
-| cross-encoder | K|K|F|F|K|K|N|K|K|K|K|K|K|K|K | ch2#A7 full (10 nhắc) |
-| ColBERT | K|K|F|F|K|K|N|F|F|K|F|K|K|K|F | ch2#A6 full (20, TITLE) |
-| PLAID | N|K|F|F|K|K|N|F|F|K|F|K|K|K|N | ch2#A6 full — gộp cụm ColBERT |
-| RankGPT | K|K|F|F|N|K|P|F|F|K|K|K|K|K|F | ch2#A7 full (3 nhắc) |
-| RankZephyr/RankLLaMA | K|K|F|F|N|K|N|F|F|K|K|K|K|K|F | ch2#A7 (2+2 nhắc) — gộp cụm Rank* |
-| TagRAG | K|N|F|N|K|N|N|N|N|K|N|N|N|N|N | chú giải [10] — 1-2 câu 2-pha tag tree |
+| bi-encoder | K|K|K|K|K|K|N|K|K|K|K|K|K|K|N | ch2#A6 (10 nhắc) — ô 3,4 lấp W1 [71] |
+| cross-encoder | K|K|K|K|K|K|N|K|K|K|K|K|K|K|K | ch2#A7 full (10 nhắc) — ô 3,4 lấp W1 (cụm cascade) |
+| ColBERT | K|K|K|K|K|K|N|K|K|K|K|K|K|K|K | ch2#A6 full (20, TITLE) — ô 3,4,15 lấp W2; ô 8 PHASE 7 đối chiếu → K (~85ms/~450ms/0.352-0.385 MRR tại §3.6 — ngoài ±700 nhưng trong mục chủ); ô 11 PHASE 7 đối chiếu → K (storage bội token count of the corpus + quadratic maxsim scan + memory grows with collection §3.7 — đúng mức nguồn) |
+| PLAID | N|K|K|K|K|K|N|K|K|K|K|K|K|K|N | ch2#A6 full — gộp cụm ColBERT — ô 3,4 lấp W2 (cùng chèn); ô 8 Phase 7 → K (sub-linear query time §3.7) |
+| RankGPT | K|K|K|K|N|K|P|K|K|K|K|K|K|K|K | ch2#A7 full (3 nhắc) — ô 3,4,15 lấp W3; ô 8,9 PHASE 7 đối chiếu → K (§3.8 "Latency and energy… route around it" + cascade "the expensive listwise pass reranks only the survivors" — mức nguồn) |
+| RankZephyr/RankLLaMA | K|K|K|K|N|K|N|K|K|K|K|K|K|K|K | ch2#A7 (2+2 nhắc) — gộp cụm Rank* — ô 3,4 lấp W3 (cùng cụm rung listwise); ô 8 Phase 7 → K (cùng đoạn costs §3.8) |
+| TagRAG | K|N|K|N|K|N|N|N|N|K|N|N|N|N|N | chú giải [10] — ô 3 lấp W4 (cascade offline ingestion / online tag-trước) |
 | ToR-RAG | N|N|N|N|N|N|N|N|N|N|N|N|N|N|N | mức chú giải [75] đã đủ sau đợt 8 W19 — không thêm |
-| schema-matching | K|N|N|N|N|N|N|N|N|K|N|F|N|N|N | chú giải [79] — 1 câu |
-| MiniMax-01 | K|K|N|N|N|N|N|N|F|K|K|N|N|K|N | chú giải [78] — 1 câu cost lightning attention |
+| schema-matching | K|N|N|N|N|N|N|N|N|K|N|K|N|N|N | chú giải [79] — ô 12 lấp W5 (sweet spot structured stores disagree) |
+| MiniMax-01 | K|K|N|N|N|N|N|N|K|K|K|N|N|K|N | chú giải [78] — ô 9 lấp W6 (listwise nguyên bộ 1 lượt thay vì chia window) |
 
 ## ch3A — Retrieval Units (Phase 5 · §4.1-§4.6 · body 10.984 từ)
 
 | hệ | 1|2|3|4|5|6|7|8|9|10|11|12|13|14|15 | nguồn chính |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Dense X/PROPS | K|K|F|F|K|K|N|K|F|K|K|K|K|K|F | ch3#A7 full (23, TITLE) |
-| Document-level | K|K|F|F|K|K|N|K|K|K|K|K|K|K|N | ch3#A2 full |
-| Late chunking | K|N|F|F|K|K|N|K|K|K|K|K|K|K|N | ch3#A3 full (27, TITLE) |
-| Contextual retrieval | K|N|F|F|K|K|N|K|K|K|K|K|K|K|N | ch3#A5 full (23 nhắc) |
-| Context-augmented | K|N|F|F|K|K|N|K|K|K|K|K|K|K|N | ch3#A1 full (26, TITLE) |
+| Dense X/PROPS | K|K|K|K|K|K|N|K|K|K|K|K|K|K|K | ch3#A7 full (23, TITLE) — ô 3,4,9,15 lấp W1 [12] (2-pha propositional hoá + trace multi-hop + sổ 2 phía chi phí + golden tách multi-hop/chấm từng bước) |
+| Document-level | K|K|K|K|K|K|N|K|K|K|K|K|K|K|N | ch3#A2 full — ô 3,4 lấp W2 [84] (offline không cắt index phẳng nhất / online khớp tài liệu nguyên + reading tier + trace lookup đích danh) |
+| Late chunking | K|N|K|K|K|K|N|K|K|K|K|K|K|K|N | ch3#A3 full (27, TITLE) — ô 3,4 lấp W3 [74] (token-vector sinh ra đã mang ngữ cảnh toàn văn + online query thường + trace) |
+| Contextual retrieval | K|N|K|K|K|K|N|K|K|K|K|K|K|K|N | ch3#A5 full (23 nhắc) — ô 3,4 lấp W4 [88] (ingestion-time 1 call/chunk / query thường + trace third-quarter results) |
+| Context-augmented | K|N|K|K|K|K|N|K|K|K|K|K|K|K|N | ch3#A1 full (26, TITLE) — ô 4 lấp W5 [79, 90]; ô 3 PHASE 7 đối chiếu → K (§4.6 "The bill arrives first and once" = offline re-embed 1 lần 30-50% premium / "partially recovered at query time" = online — 2 phía tường minh đúng mức nguồn A1, không cần dán nhãn pha thêm) |
 | BM25/hybrid §4.5 | | | | | | | | | | | | | | | | X — card ch2 Phase 3 owns |
 
-## ch3B — Long units & Multimodal (Phase 6 · §4.7-§4.9 · body 10.984 từ)
+## ch3B — Long units & Multimodal (Phase 6 · §4.7-§4.9 · body 10.984 → 7H-3 11.463 → Phase 5 11.954 → PHASE 6 GHI 13/12 = 12.346 từ)
 
 | hệ | 1|2|3|4|5|6|7|8|9|10|11|12|13|14|15 | nguồn chính |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| LongRAG | N|K|F|F|K|K|N|K|K|K|K|K|K|K|N | ch3#A6 full (37, TITLE) |
-| MemoRAG | N|K|F|F|K|K|N|K|K|K|K|K|K|K|N | ch3#A6 full (29, TITLE) |
-| ColPali/ColQwen | K|K|F|F|K|K|N|K|K|K|K|K|K|K|F | ch3#A4 full (9+9, TITLE) |
-| Document GraphRAG | K|K|N|N|K|N|N|N|N|K|K|F|K|K|N | chú giải [74] — 1 câu |
-| HiVe-Mem | N|F|N|N|N|N|N|N|N|K|N|N|K|K|N | chú giải [76] — lineage 1 câu |
+| LongRAG | N|K|K|K|K|K|N|K|K|K|K|K|K|K|N | ch3#A6 full (37, TITLE) — PHASE 6 W1 ✓ (3/4 lấp: index-time 2 tầng dựng cùng lúc / query-time 2 tầng tuần tự + trace synthesis question; "chọn tầng theo độ phức query" + "3 tầng tài liệu nguyên/đoạn/tóm tắt" BỎ — A6 chỉ có 2 tầng) |
+| MemoRAG | N|K|K|K|K|K|N|K|K|K|K|K|K|K|N | ch3#A6 full (29, TITLE) — PHASE 6 W2 ✓ (3/4 lấp: write-side ghi 1 lần cost settled at recording time / read-side chỉ search + trace đời record; mô tả outline/re-read cục bộ của worklist BỎ — A6 mô tả memory-as-records, không có cơ chế outline) |
+| ColPali/ColQwen | K|K|K|K|K|K|N|K|K|K|K|K|K|K|K | ch3#A4 full (9+9, TITLE) — PHASE 6 W3 ✓ (3/4/15 lấp: index-time embedded once whole không detour qua text / query-time gặp representations trực tiếp + trace diagram question → nguyên trang làm bằng chứng + golden mixed-content pages đúng mức A4; "patch"/"maxsim" BỎ — A4 không có thuật ngữ) |
+| Document GraphRAG | K|K|N|N|K|N|N|N|N|K|K|K|K|K|N | chú giải [74] — PHASE 6 W4 ✓ (12 sweet lấp: manufacturing = field logic rather than general language logic; "bom/spec" BỎ — chú giải không hỗ trợ) |
+| HiVe-Mem | N|K|N|N|N|N|N|N|N|K|N|N|K|K|N | chú giải [76] — PHASE 6 W5 ✓ (2 lineage lấp: long-unit family's memory-centric branch — expansion thêm memory sources ngang / composition ghép evidence dọc) |
 | ToG 2.0/STAR-RAG/bandit §4.9 | | | | | | | | | | | | | | | | X — cross-ref (ch0 Phase 1 owns brief) |
+
+Ghi chú F ch3B (SAU PHASE 6): 5/5 mục worklist ch3b ghi xong (W1-W5); mọi ô F cũ đã lấp → K.
+SkinMind/MemFolder giữ mức 7H-3 (Phase 6 không đụng — verify 1 lần cả hai). LongRAG/
+MemoRAG ô 1 N giữ hợp lệ (A6 không ghi paper gốc + tác giả). Verify 10/10 đạt 13/12
+(cards-r6-verify.mjs), bằng chứng chỉ-chèn: reconstruct(backup + 5 chèn) === DB; chống đè
+7H-3 4/4 + Phase 5 probes 5/5 đúng 1 lần.
 
 ## TỔNG F THEO PHASE (đếm ô F+P — thước công việc, KHÔNG phải số từ)
 
@@ -213,3 +219,51 @@ vị trí lấp). Band đợt 7H: +915-1.085 từ (ch1 ~110-130 · ch2 ~520-610 
 Ghi chú verify đợt 7H: rerun gap-scan sau ghi — 6 hệ đạt mức 3; PseudoAct đạt mức 2 ở ch1
 với ghi rõ "card chính ch6 — chương sau" (TB đã duyệt phân lớp bằng lệnh 13/12). Ch2 §3.7
 [76,77] và ch2 §3.8 [49,29] GIỮ trích thuần (ý câu sẵn đã đủ — không name-drop mới).
+
+---
+
+# PHASE 7 — RÀ CHÉO & CHỐT CHƯƠNG TRÌNH (13/12/2026 — cards-r7-*.mjs)
+
+## 4 ô F hoãn đối chiếu → toàn bộ giải K (verify D1-D4 ĐẠT)
+1. ColBERT ô8 Latency → **K**: ~85ms (late-interaction) vs ~450ms (cross-encoder),
+   0.352/0.385 MRR tại §3.6 — ngoài cửa sổ ±700 nhưng trong mục chủ §3.6-§3.7; PLAID
+   "sub-linear query time" §3.7. Nội dung ở vị trí tự nhiên nhất — không chuyển câu.
+2. ColBERT ô11 Scaling → **K**: "multi-vector index runs larger than the bi-encoder's
+   single-point store by the token count of the corpus" + "exact maxsim scan is
+   quadratic" + "memory grows with collection and interaction history" (§3.7) — đúng
+   mức nguồn cho phép, không số bottleneck riêng nào bị bỏ.
+3. RankGPT ô8/9 Latency/Cost → **K**: §3.8 "Latency and energy: large-model reranking
+   is heavy enough that real-time applications still route around it" [3] + cascade
+   "the expensive listwise pass reranks only the survivors" [43, 71].
+4. Context-augmented ô3 2-pha → **K**: §4.6 "The bill arrives first and once" (offline
+   re-embed 30-50% premium, một lần) / "The premium is partially recovered at query
+   time" (online) — 2 phía đã tường minh đúng mức A1 mô tả; dán nhãn Offline/Online
+   thêm sẽ là trang trí vượt nguồn — bỏ, ghi rõ để verify sau không đòi.
+
+## Vá lặp duy nhất — TriRAG ch2 §3.3 (E0/E0b)
+Shingle 10-từ phát hiện chuỗi attribution "Hongzhi Zhang and Omair Shafiq's design
+from the 2025 International Conference on Semantic Computing, with a journal extension
+that October" NGUYÊN VĂN ở cả ch2 §3.3 (định danh) lẫn ch3 §4.2 (card chính) — vi phạm
+nguyên tắc "nói sâu 1 chỗ, chỗ khác tham chiếu". Vá: ch2 nén về "a 2025 Semantic
+Computing design Chapter 4 treats in full" (voice tham chiếu sẵn của sách); tác giả +
+venue + extension GIỮ ở card chính ch3. ch2 11.331 → 11.321 từ (−10). Đúng 1 vá trong
+toàn Phase 7 — band ±0 giữ nguyên tinh thần (vá lặp được phép theo plan).
+
+## Kết quả verify chốt (cards-r7-verify.mjs): 115 PASS / 0 FAIL
+- A khuôn chốt 8/8: refs 96 liên tục · 0 trích treo 4 chương (111/123/212/342 lượt) ·
+  96 chú giải khớp · render sạch 7 section · 0 ký tự Việt/CJK body (preface chỉ chữ ký
+  tác giả — proper noun) · heading 8+9+9+9 mục · số từ 7.184/6.357/11.321/12.346 ·
+  preface sạch thương hiệu.
+- B hồi cứu Phase 3: 11/11 đoạn paragraph-diff (cards-r4-phase3-diff.md) xác còn
+  nguyên trong body ch2 — tư liệu r3 thất lạc được thay bằng chứng cứ hồi cứu trọn.
+- C chống tụt: 78 probes mọi đợt (r1 11 · r2 10 · 7H-1 12 · r4 12 · r5/7H-3 14 ·
+  r6 13 + đếm tên hệ) — 100% đúng 1 lần.
+- E rà lặp: 0 shingle 10-từ lặp nội dung chéo chương (2 refrain cấu trúc sách hợp lệ:
+  heading "The Rest of the Intervention Map" + "The chapter's own ledger" ch1×ch2;
+  công thức mở chương "closes the ledger the way every chapter does…" ch2×ch3 — sách
+  tự loan báo là công thức mỗi chương). STAR-RAG 28%/22% chỉ 1 lần (cụm nguyên) ·
+  bandit ch2 §3.3 chỉ tham chiếu · mmRAG golden 1 lần · Talk2Doc/SkinMind/TriRAG ch3
+  đúng 1 tên tham chiếu.
+- Gap trước/sau (cards-r7-gapdiff.md): 73 cặp đối chiếu, 15 ô marker +→· phân loại
+  15/15 — 7 artifact cửa sổ (nội dung xác còn cấp mục), 8 ô N hợp lệ (dương tính giả
+  marker thô). KHÔNG hệ nào tụt nội dung thật.
