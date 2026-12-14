@@ -98,3 +98,12 @@ Ch2 §3.8 [49,29] quanh đoạn chèn GIỮ nguyên câu sẵn (đúng plan — 
 - Ước: ~80-100 từ.
 
 **TỔNG PHASE 4: 6 mục cũ, +490-620 từ. ĐỢT 7H Rerank: 1 mục — ĐÃ THỰC THI 13/12, thực tế +182 từ.**
+
+✓ ĐÃ THỰC THI PHASE 4 (13/12 — TB lệnh trực tiếp): W1-W6 ghi DB +539 từ (W1 137 + W2
+156 + W3 117 + W4 56 + W5 28 + W6 45) — body ch2 10.792 → 11.331 từ, trích 206 → 212,
+100% tái dùng [71][3][10][79][78], không đụng đánh số. Verify 10/10 ĐẠT
+(cards-r4-verify.mjs): reconstruct byte-identical, CARD-CHECK 6/6 hệ + 6 mảnh đặc thù
+1 lần. Quyết định bỏ vì nguồn (KHÔNG bịa): W1 bỏ con số top-100/10 minh họa; W2 bỏ
+'2 bước filter' (đã có sẵn body đoạn cost); W3 bỏ sliding-window-listwise + output
+format (không trong A7/chú giải); W5 không dùng 'enterprise' (nguồn không ghi). Chi
+tiết: cards-r4-report.md.
