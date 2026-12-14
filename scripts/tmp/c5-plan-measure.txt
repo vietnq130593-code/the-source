@@ -1,0 +1,13 @@
+11 bài ch5: core 21996 / toàn bộ 30054
+body hiện 0 từ
+Hierarchical Retrieval in RAG Systems: Optimizing Knowledge Organization for Complex Queries [core 1971/toàn 2585]
+Beyond Vector Search: How Hippocampal Memory Indexing Enhances Multi-Step Query Processing [core 1858/toàn 3018]
+The Silent Cascade: Understanding and Mitigating Error Propagation in Automated Knowledge Graph Construction for RAG Systems [core 3731/toàn 4831]
+GraphRAG Outperforming Flat Retrieval: The Value of Hierarchical Knowledge Summarization [core 1919/toàn 2420]
+LazyGraphRAG: Efficient On-Demand Community Summarization for Graph Retrieval-Augmented Generation [core 1780/toàn 2481]
+LightRAG: Achieving GraphRAG Quality at a Fraction of the Computational Cost [core 1778/toàn 2096]
+Hierarchical Memory Systems in LLMs: Comparing MemGPT/Letta, Mem0, and Zep/Graphiti with HippoRAG [core 1421/toàn 2255]
+How RAPTOR's Recursive Summarization Tree Enhances RAG's Synthesis Capabilities [core 1173/toàn 1644]
+Graph Neural Networks vs. Personalized PageRank in Knowledge Graph Retrieval: Precision and Computational Trade-offs [core 1369/toàn 2442]
+HippoRAG 2: Integrating PageRank with Model Understanding for Enhanced Non-Parametric Continual Learning [core 1728/toàn 2144]
+SiReRAG: Multi-Resolution Retrieval Beyond Hierarchical Summarization in RAG Systems [core 3268/toàn 4138]
