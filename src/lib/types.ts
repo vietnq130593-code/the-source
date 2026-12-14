@@ -273,6 +273,17 @@ export type ManuscriptSourceRef = {
   sourceKind: string
 }
 
+// MỤC LỤC CON của một mục bản thảo (TB chỉ thị: dời mục lục con từ khung nội
+// dung sang CỘT CHƯƠNG bên trái của trình biên tập). Heading ##/### của mục,
+// kèm số trang theo đúng thuật toán chia trang ≈300 từ của trình đọc (dùng
+// chung splitManuscriptPages — cùng input → cùng ranh giới trang) nên bấm vào
+// heading trong cột chương sẽ nhảy đúng trang trong khung nội dung.
+export type ManuscriptHeading = {
+  level: 2 | 3
+  text: string
+  page: number // 0-based
+}
+
 // Một mục trong mục lục bản thảo (chưa chứa nội dung — tải riêng khi mở mục)
 export type ManuscriptSectionMeta = {
   key: string
@@ -286,6 +297,10 @@ export type ManuscriptSectionMeta = {
   langUsed: "vi" | "en" | null // bài gốc đang dùng bản VI hay EN (edited → null)
   hasVi: boolean
   updatedAt: string | null
+  // mục lục con (heading + trang) — CHỈ có ở mục mà outline đã giữ sẵn nội dung
+  // (chương biên tập trọn body:, lead/custom đã biên tập); bài gốc chưa biên tập
+  // không tải nội dung trong outline → null. [] = có nội dung nhưng không heading.
+  headings: ManuscriptHeading[] | null
 }
 
 export type ManuscriptStats = {
