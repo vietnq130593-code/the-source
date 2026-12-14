@@ -214,3 +214,31 @@ Cụm F band: +2.500–2.900 · 补 dự trữ: b3[2] specialized hardware/graph
 
 *Đợt 1 KHÔNG ghi DB body — sản phẩm: cards-internal.md phần ch5 + file này + dump
 c5-r0-bodies/refs/appendices/structure + a01–a11. Đợt 2 đọc file này làm input.*
+
+---
+
+## 8. ĐỢT 4 BỔ SUNG (15/12/2026 — rà biên tập viên + card-check vòng 1 → ghi đúng cụm)
+
+Kết quả rà: c5-r3-review.md (219 điểm đối chiếu claim 11 bài · numcheck 32/32 probe · 0 số bịa ·
+6 vá trích dẫn P1–P6 đã ghi DB c5-r3-patch.mjs · body 6.374→6.375). Các mục dưới đây là việc
+DÀNH cho đợt mở rộng (KHÔNG phải lỗi body):
+
+- **Cụm A (đợt 5)**:
+  - Khối A2.6 khi giãn thêm câu baseline **RAPTOR ô 11 Scal** từ a08: "RAPTOR's recursive
+    processing introduces computational complexity that may limit scalability for extremely
+    large corpora [1]" → trích [88] (~40–60 từ) — card-check vòng 1 đánh dấu ô mỏng duy nhất
+    của 127 ô F (126/127 đạt baseline).
+  - Khối A1.6 khi giãn xử mệnh đề multi-agent "agents sharing one hierarchy keep consistent
+    domain concepts in collaborative planning" (hiện là văn tổng hợp KHÔNG trích): nguồn thật
+    b1[13] LRPLAN NGOÀI References [1]–[108] — quyết 1 trong 2: (a) giãn khối bằng nội dung đã
+    trích [65, 68] và viết lại mệnh đề theo đúng phạm vi nguồn đã có; (b) softened mệnh đề
+    thành văn kết nối sách. KHÔNG tự ý thêm [109] (key-map đợt 3: đợt mở rộng trích thẳng số,
+    không thêm nguồn mới).
+- **Cụm B (đợt 6)**: B2.5 giãn ô 15 HippoRAG 2 theo a10 dòng "In empirical evaluations,
+  HippoRAG 2 has shown superior performance in maintaining knowledge over time, with reduced
+  degradation… compared to both the original HippoRAG and standard RAG systems [1]" → trích
+  [87] (baseline hiện chỉ mức "empirical evaluations" văn xuôi).
+- **Cụm C (đợt 7)**: tùy TB — financial-domain claim §5.5 hiện trích [3] (a06 [7] treo trong
+  refs b6 — lỗi nguyên liệu, đã ghi sổ review E-P5); nếu muốn trích đúng "use-case" có thể
+  cân nhắc [74] theo a06 dòng 70 ("manufacturing, finance… use cases [4]") khi giãn C2.6 —
+  để TB quyết khi duyệt đợt 7.

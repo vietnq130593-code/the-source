@@ -115,3 +115,31 @@ Tổng 37 lượt — bảo toàn 100% placeholder đợt 2. Phân bổ theo m�
 - Backup rollback: c5-r2-backups/{body-before-map.md, references-96.md, appendix-4chuong.md}.
 - Đợt kế (4): rà biên tập viên toàn văn 11 bài ~60-85 mục theo chuẩn mới bảng đích 2.3 +
   numcheck + card-check vòng 1 — KHÔNG đụng đánh số.
+
+---
+
+# ĐÃ THI HÀNH ĐỢT 4 (15/12/2026) — RÀ BIÊN TẬP VIÊN TOÀN VĂN + VÁ 6 LƯỢT TRÍCH
+
+Kết quả rà: c5-r3-review.md (219 điểm đối chiếu claim × 11 bài · numcheck c5-r3-number-raw.txt:
+70 số dữ liệu, 0 số bịa, 32/32 probe đúng bài nuôi · card-check vòng 1: 126/127 ô F baseline,
+1 ô mỏng RAPTOR Scal → worklist cụm A). Vá DB: c5-r3-patch.mjs (guard idempotent + backup
+c5-r3-backups/body-before-patch.md) — 6 lượt trích dẫn sai vị trí về đúng nguồn, KHÔNG đụng
+đánh số (không thêm/xóa số, refs nguyên vẹn 108, thứ tự xuất hiện đầu [97]→[108] giữ nguyên):
+
+| vá | vị trí | trước → sau | lý do (bài gốc tự trích) |
+|---|---|---|---|
+| P1 | §5.5 workhorse local-tier | [10] → [3] | a06 "…[2]" (Simple Is Effective — chính paper LightRAG); worklist C2.2 ghi [2] |
+| P2 | §5.5 hybrid local-precision | (không trích) → [3] | a06 "…[2]"; câu gộp 3 claim đủ [3]+[10]+[74] |
+| P3 | §5.5 Below 10,000 | [10] → [3] | a06 "…[2]"; worklist C2.4 ghi [2] |
+| P4 | §5.5 manufacturing updates | [10] → [3] | a06 "…[2]" |
+| P5 | §5.5 financial corpora | [41] → [3] | a06 trích [7] nhưng refs b6 KHÔNG có mục [7] (dangling nguyên liệu); cơ chế "maintenance affordable" = [2]→[3]; [41]=KG-Anchored power-systems sai đất |
+| P6 | §5.7 static hierarchy | [88] → [105] | a11 "…[9]" (Zhang); [88] không tự phê phán RAPTOR |
+
+Body 6.374 → 6.375 từ (+1 bracket P2 — trong băng đợt 5.500–6.800). Trích 256 → 257 lượt
+(47 nguồn — [3] thêm 5 lượt, [10] bớt 3, [41] bớt 1, [88] bớt 1, [105] thêm 1; 12 nguồn mới
+[97]–[108] 37 → 38 lượt vì P6 chuyển 1 lượt [88] sang [105] — đếm đo thực: [97]:2 [98]:2 [99]:2
+[100]:2 [101]:3 [102]:10 [103]:1 [104]:1 [105]:3 [106]:6 [107]:1 [108]:5). Verify c5-r3-verify.mjs: 48 PASS / 0 FAIL (cấu trúc 6 ·
+trích 5 · 6 vá nguyên 12 · probe 32 · số 1 · chống lặp 7 · transition + hệ 14 · RAPTOR Scal
+mỏng được ghi nhận đúng quy trình worklist). Deferred (ghi worklist mục 8): RAPTOR ô11 Scal
+(cụm A) · multi-agent b1[13] (cụm A — LRPLAN ngoài References) · HippoRAG 2 ô15 giãn (cụm B) ·
+financial [3]→tùy TB cân [74] (cụm C). Đợt kế (5): mở rộng cụm A §5.1+§5.2 +2.200–2.600.
