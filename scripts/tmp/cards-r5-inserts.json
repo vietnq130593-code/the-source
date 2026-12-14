@@ -1,0 +1,27 @@
+[
+ {
+  "w": "W1",
+  "after": "rather than a fragment of unknown completeness [12].",
+  "text": "The line's architecture splits by phase. Offline, a language model walks the entire corpus and propositionalizes it — one fact per unit — an expensive pass paid once, at index time. Online, the question embeds and matches against the proposition store, the smallest semantically cleanest units the index can hold, and a multi-hop query lands each hop on one complete claim. The ledger runs two-sided, and both sides are structural — the indexing pass is the dearest on the unit spectrum, because a language model reads every document before any query arrives, while the queries that follow are the cheapest and most precise in the same inventory, with nothing to pay but embeddings meeting embeddings over atomic claims. The evaluation prescription follows the architecture: a golden set for this line keeps its multi-hop questions separate and scores each retrieval step in the chain on its own, because an aggregate answer score cannot say which hop the retrieval lost [12]."
+ },
+ {
+  "w": "W2",
+  "after": "the temporal and causal fabric that structured extraction strips away.",
+  "text": "The phases stay as flat as the unit. Offline, nothing is cut — whole documents are embedded and keyword-indexed as they stand, the flattest index a retrieval system can carry. Online, the query matches whole documents and the choosing happens afterwards, on the reading tier, where the generation side digests or sparsely reads its way to the passage inside. Trace one lookup end to end: the question meets the one document that can answer it, and the reply lifts the answer from the very passage that carries it [84]."
+ },
+ {
+  "w": "W3",
+  "after": "chosen blind to everything the embedding was about to learn.",
+  "text": "The two phases inherit the inversion cleanly. Offline, the long-context pass covers the document whole, before any boundary exists, so every token's vector is computed under the full text's context — and the boundaries, applied afterwards, only group vectors that were born already knowing the document they belong to. Online, the query keeps its ordinary shape: it embeds the standard way and matches against those context-carrying chunk vectors, so the question meets fragments that never lived outside their document [74]."
+ },
+ {
+  "w": "W4",
+  "after": "with failure defined precisely as the inability to retrieve at least one relevant chunk [88].",
+  "text": "The two phases divide the work, and the division says who pays. The context generation is an ingestion-time act — one model call per chunk, run once when documents enter the store — so the whole technique lives offline, ahead of traffic. At query time nothing changes for the person asking: the question embeds the ordinary way, against representations that already know where they live. Walk one query through the difference: a question homing in on a particular stretch of a report — the third-quarter results — meets the chunk carrying its location in that structure and matches, while the same chunk stripped of the situating context is an unanchored fragment the question cannot tell from its neighbours [88]."
+ },
+ {
+  "w": "W5",
+  "after": "The repair adds three axes to the vector: domain, time and venue.",
+  "text": "Walk one query through the axes: a question about the 2025 annual plan meets vectors carrying their own coordinates — domain, fiscal year, venue — and the same plan re-issued for 2024 lands elsewhere in the space even where the words overlap [79, 90]."
+ }
+]

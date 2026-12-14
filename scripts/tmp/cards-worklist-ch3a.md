@@ -104,3 +104,18 @@ câu, KHÔNG đè nhau.
 - Ước: ~25-35 từ.
 
 **TỔNG PHASE 5: 5 mục cũ, +405-465 từ. ĐỢT 7H Units: 2 mục — ĐÃ THỰC THI 13/12, thực tế +221 từ (TriRAG card 190 + Talk2Doc 31).**
+
+✓ ĐÃ THỰC THI PHASE 5 (13/12 — TB lệnh trực tiếp): W1-W5 ghi DB +491 từ (W1 159 + W2
+89 + W3 80 + W4 119 + W5 44) — body ch3 11.463 → 11.954 từ (xuất phát worklist 10.984 đã
+gồm 7H-3 +479 trước đó), trích lượt 331 → 337 (+6), nhóm trích 240 → 245, 100% tái dùng
+[12][84][74][88][79][90], không đụng đánh số [1]-[96]. Verify 10/10 ĐẠT
+(cards-r5-verify.mjs): reconstruct byte-identical, CARD-CHECK 5/5 hệ + 7 mảnh đặc thù
+đúng 1 lần + 7H-3 chống đè 4/4 (TriRAG/Talk2Doc/SkinMind/MemFolder vẫn 1 lần — W1 cùng
+cụm fine-end §4.2 với card TriRAG, khác vị trí câu, KHÔNG đè). Quyết định bỏ vì nguồn
+(KHÔNG bịa): W1 bỏ "(PROPS +15-20% đúng nguồn đã ghi)" (rà A7 toàn văn không có con số
+nào — các +15-20% đã ghi trong body đều thuộc document-level [84] ×2 và routing [21])
++ bỏ mảnh "gom proposition về tài liệu gốc" (A7 không nhắc cơ chế link-back) + bỏ
+"batch" (A7 không ghi); W4 trace dùng minh hoạ "third-quarter results" đúng ý "mục thứ
+3 trong báo cáo" thay vì lặp quote sẵn "section 3.2" (đã có 2 câu trước anchor). Band
++405-465 → thực tế +491, lệch +56 so giữa band — nội dung quyết định, tiền lệ 7H-3
++35% band. Chi tiết: cards-r5-report.md.
