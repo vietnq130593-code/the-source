@@ -142,7 +142,31 @@ cards-internal.md để verify sau không đòi lại)
   nhận body nguyên vẹn khớp mọi backup của các Phase trước khi vá).
 - 1 vá ghi DB (TriRAG) — guard 3 lớp (DB==dump trước vá · anchor 1 lần · idempotent)
   + backup riêng + rollback ready + reconstruct byte-identical sau ghi.
-- Không rollback, không lỗi tool nào giữa phiên.
+- Git: recycle revert .git cục bộ về snapshot 06/12 (commit Phase 3-6 mất, remote
+  giữ chuỗi đến Phase 2 @ 8abeb62) → reset --mixed github/main + core.fileMode=false
+  (mode-change 100755 là artifact recycle) → commit khôi phục theo pha: PHỤ TRỢ →
+  Phase 4 (kèm chứng cứ hồi cứu Phase 3 — tư liệu r3 thất lạc không thể commit) →
+  Phase 5 → Phase 6 → Phase 7. Push github main + backup-to-private + xác minh GitHub
+  API cả 2 repo (the-source @ main, the-source-private @ snapshot) đều đạt.
+
+## Self-verification bằng Agent Browser (buộc sau khi dev server lên lại)
+
+- App render đầy đủ: Dashboard (định hướng 9 màn · Blogger đã kết nối · Cổng 1/2/3 ·
+  DOI nguồn) → Dự án (2 sách) → trình biên tập bản thảo — số từ UI khớp DB chốt
+  Phase 7: Preface 929 · ch0 7.184 · ch1 6.357 · ch2 11.321 (đã vá −10) · ch3 12.346.
+- API end-to-end: GET manuscript?key=body ch2 trả đúng body vá — câu "a 2025 Semantic
+  Computing design Chapter 4 treats in full" 1 lần, chuỗi attribution cũ 0 lần.
+- Trình đọc theo trang: câu vá render đúng trang 4 sau §3.3; click TOC nhảy đúng trang.
+- Console sạch (chỉ HMR info) · footer sát đáy viewport (desktop 1280 + mobile 390 —
+  bottom-gap 0) · mobile không tràn ngang (body 390 = viewport 390).
+- Lint: 0 lỗi phát sinh từ phiên này (13 lỗi cũ đều ở scripts/tmp legacy của các phiên
+  trước: 11 .cjs require + 2 warning 7h-verify — không đụng, giữ nguyên giá trị
+  chứng cứ lịch sử của script đợt cũ).
+- Phát hiện + vá 1 lỗi UI (commit riêng e36282c): MỤC LỤC CON TRÌNH ĐỌC THIẾU MỤC —
+  ChapterPager chỉ nhận heading ở DÒNG ĐẦU khối; §3.3/§3.6 dính sát đoạn trước
+  (không dòng trống — ATX hợp lệ CommonMark) → TOC chỉ hiện 7/9 mục. FIX: quét
+  heading trên mọi dòng — TOC đủ 9/9 sau verify. Lỗi là của tầng UI (phiên 10/12 fix
+  chia trang), không phải bản thảo DB (verify A6 xác 9/9 heading từ đầu).
 
 ## Tư liệu phiên (scripts/tmp — tất cả commit)
 
