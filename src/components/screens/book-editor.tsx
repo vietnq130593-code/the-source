@@ -14,6 +14,11 @@
 //
 // XUẤT FILE: PDF (soffice) · EPUB 3 · Leanpub (ZIP manuscript/ Markua) — xuất
 // nguyên trạng các phần ĐÃ CÓ nội dung; các mục trống không nằm trong file.
+//
+// MỤC LỤC CON (TB chỉ thị): các PHẦN (heading ##/###) của mục dài hiển thị ngay
+// DƯỚI dòng mục trong CỘT CHƯƠNG bên trái — nút mở/gập, bấm phần nhảy thẳng
+// trang chứa phần đấy (mục khác chưa mở thì mở mục rồi nhảy; phần đang đọc
+// được tô sáng). Không còn dải chip mục lục đầu khung nội dung như trước.
 import { useEffect, useMemo, useState } from "react"
 import {
   ArrowLeft,
@@ -37,6 +42,7 @@ import { fmtDateTimeVN, relTime } from "@/components/app/format"
 import { ChapterPager } from "@/components/app/chapter-pager"
 import { Reader } from "@/components/app/reader"
 import {
+  type ManuscriptHeading,
   type ManuscriptResponse,
   type ManuscriptSaveResponse,
   type ManuscriptSectionContent,
@@ -45,6 +51,7 @@ import {
   type ManuscriptSourceRef,
   WORDS_PER_PAGE,
 } from "@/lib/types"
+import { splitManuscriptPages } from "@/lib/manuscript-pages"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -57,7 +64,6 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { ScrollArea } from "@/components/ui/scroll-area"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Textarea } from "@/components/ui/textarea"
 import { useToast } from "@/hooks/use-toast"
@@ -139,44 +145,105 @@ function SourcesList({ sources }: { sources: ManuscriptSourceRef[] }) {
 }
 
 // ── Một dòng trong mục lục bản thảo ────────────────────────────────────────
+// MỤC LỤC CON (TB chỉ thị): mỗi mục có ≥2 heading (##/###) có nút mở/gập bên
+// phải; bung ra danh sách PHẦN của mục nằm NGAY DƯỚI dòng mục trong cột chương
+// — bấm phần nhảy thẳng trang chứa nó. Mục đang mở tự bung; PHẦN ĐANG ĐỌC (heading
+// cuối cùng có trang ≤ trang hiện hành) được tô sáng. Danh sách phần hiển thị
+// số trang phía phải để ước lượng vị trí.
 function TocItem({
   s,
   active,
+  expanded,
+  headings,
+  currentPage,
   onSelect,
+  onToggleParts,
+  onJumpPart,
 }: {
   s: ManuscriptSectionMeta
   active: boolean
+  expanded: boolean
+  headings: ManuscriptHeading[] | null
+  currentPage: number | null // trang hiện hành của mục NÀY (khác mục → null)
   onSelect: () => void
+  onToggleParts: () => void
+  onJumpPart: (page: number) => void
 }) {
+  const parts = headings ?? []
+  const hasParts = parts.length >= 2
+  // phần đang đọc: heading cuối cùng có trang ≤ trang hiện hành
+  let activePart = -1
+  if (currentPage != null) parts.forEach((h, i) => { if (h.page <= currentPage) activePart = i })
   return (
-    <button
-      type="button"
-      onClick={onSelect}
-      aria-current={active ? "true" : undefined}
-      className={cn(
-        "flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] leading-snug transition-colors",
-        active ? "bg-accent font-medium" : "hover:bg-accent/60",
-      )}
-    >
-      <StatusDot status={s.status} />
-      <span className="min-w-0 flex-1 truncate">
-        {s.kind === "article" && (
-          <span className="font-mono text-[10px] tabular-nums text-muted-foreground mr-1">
-            {String((s.articleIndex ?? 0) + 1).padStart(2, "0")}
-          </span>
+    <div>
+      <div
+        className={cn(
+          "flex items-center gap-0.5 rounded-lg pr-0.5 transition-colors",
+          active ? "bg-accent" : "hover:bg-accent/60",
         )}
-        {s.label}
-      </span>
-      {s.langUsed === "en" && (
-        <Badge variant="outline" className="h-4 px-1 text-[9px] shrink-0 text-chart-4 border-chart-4/40">EN</Badge>
+      >
+        <button
+          type="button"
+          onClick={onSelect}
+          aria-current={active ? "true" : undefined}
+          className="flex min-w-0 flex-1 items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] leading-snug"
+        >
+          <StatusDot status={s.status} />
+          <span className="min-w-0 flex-1 truncate">
+            {s.kind === "article" && (
+              <span className="font-mono text-[10px] tabular-nums text-muted-foreground mr-1">
+                {String((s.articleIndex ?? 0) + 1).padStart(2, "0")}
+              </span>
+            )}
+            {s.label}
+          </span>
+          {s.langUsed === "en" && (
+            <Badge variant="outline" className="h-4 px-1 text-[9px] shrink-0 text-chart-4 border-chart-4/40">EN</Badge>
+          )}
+          {s.status === "edited" && <CircleCheck className="size-3 shrink-0 text-primary" aria-hidden />}
+          {s.wordCount > 0 && (
+            <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground hidden sm:inline">
+              {nf(s.wordCount)}
+            </span>
+          )}
+        </button>
+        {hasParts && (
+          <button
+            type="button"
+            onClick={onToggleParts}
+            aria-expanded={expanded}
+            aria-label={expanded ? `Gập các phần của "${s.label}"` : `Xem các phần của "${s.label}"`}
+            title={expanded ? "Gập các phần" : "Xem các phần"}
+            className="flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent"
+          >
+            <ChevronDown className={cn("size-3.5 transition-transform", expanded && "rotate-180")} aria-hidden />
+          </button>
+        )}
+      </div>
+      {expanded && hasParts && (
+        <div className="ml-3 mt-0.5 mb-1 space-y-px border-l pl-1.5" role="list" aria-label={`Các phần của "${s.label}"`}>
+          {parts.map((h, i) => (
+            <button
+              key={`${i}-${h.page}`}
+              type="button"
+              role="listitem"
+              onClick={() => onJumpPart(h.page)}
+              title={`${h.text} — trang ${h.page + 1}`}
+              className={cn(
+                "flex w-full items-baseline gap-1.5 rounded-md px-1.5 py-1 text-left text-[12px] leading-snug transition-colors",
+                h.level === 3 && "pl-4",
+                i === activePart
+                  ? "bg-primary/10 font-medium text-foreground"
+                  : "text-muted-foreground hover:bg-accent/60",
+              )}
+            >
+              <span className="min-w-0 flex-1 truncate">{h.text}</span>
+              <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground/70">{h.page + 1}</span>
+            </button>
+          ))}
+        </div>
       )}
-      {s.status === "edited" && <CircleCheck className="size-3 shrink-0 text-primary" aria-hidden />}
-      {s.wordCount > 0 && (
-        <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground hidden sm:inline">
-          {nf(s.wordCount)}
-        </span>
-      )}
-    </button>
+    </div>
   )
 }
 
@@ -184,11 +251,21 @@ function TocItem({
 function TocTree({
   data,
   selectedKey,
+  currentPage,
+  partsManual,
+  headingsOf,
   onSelect,
+  onToggleParts,
+  onJumpPart,
 }: {
   data: ManuscriptResponse
   selectedKey: string | null
+  currentPage: number | null // trang hiện hành nếu mục đang mở đọc theo trang
+  partsManual: Record<string, boolean> // trạng thái mở/gập TB đã bấm (mặc định: mục đang mở = bung)
+  headingsOf: (s: ManuscriptSectionMeta) => ManuscriptHeading[] | null
   onSelect: (key: string) => void
+  onToggleParts: (key: string) => void
+  onJumpPart: (key: string, page: number) => void
 }) {
   const groups = useMemo(() => {
     type Group = { id: string; title: string; badge: string | null; items: ManuscriptSectionMeta[] }
@@ -230,11 +307,21 @@ function TocTree({
             {g.badge && (
               <Badge className="bg-primary/90 text-primary-foreground font-mono text-[10px] tabular-nums">{g.badge}</Badge>
             )}
-            <span className="text-xs font-semibold text-muted-foreground truncate">{g.title || "Chương"}</span>
+            <span className="min-w-0 flex-1 text-xs font-semibold text-muted-foreground truncate">{g.title || "Chương"}</span>
           </div>
           <div className="space-y-0.5">
             {g.items.map((s) => (
-              <TocItem key={s.key} s={s} active={selectedKey === s.key} onSelect={() => onSelect(s.key)} />
+              <TocItem
+                key={s.key}
+                s={s}
+                active={selectedKey === s.key}
+                expanded={partsManual[s.key] ?? selectedKey === s.key}
+                headings={headingsOf(s)}
+                currentPage={selectedKey === s.key ? currentPage : null}
+                onSelect={() => onSelect(s.key)}
+                onToggleParts={() => onToggleParts(s.key)}
+                onJumpPart={(page) => onJumpPart(s.key, page)}
+              />
             ))}
           </div>
         </div>
@@ -262,6 +349,13 @@ export function BookEditor({ bookId, onBack }: { bookId: string; onBack: () => v
   const [saving, setSaving] = useState(false)
   const [resetting, setResetting] = useState(false)
   const [resetConfirm, setResetConfirm] = useState(false)
+
+  // MỤC LỤC CON TRONG CỘT CHƯƠNG (TB chỉ thị): trang hiện hành của mục dài —
+  // ChapterPager điều khiển từ cha để cột chương bấm phần nhảy đúng trang;
+  // pendingJump = nhảy chờ khi bấm phần của mục CHƯA mở; partsManual = mở/gập.
+  const [pagerPage, setPagerPage] = useState(0)
+  const [pendingJump, setPendingJump] = useState<{ key: string; page: number } | null>(null)
+  const [partsManual, setPartsManual] = useState<Record<string, boolean>>({})
 
   const meta = useMemo(
     () => data?.sections.find((s) => s.key === selectedKey) ?? null,
@@ -309,6 +403,9 @@ export function BookEditor({ bookId, onBack }: { bookId: string; onBack: () => v
           setEditing(false)
           setDraft("")
           setResetConfirm(false)
+          // đổi mục → về trang 1; nhảy chờ chỉ giữ lại nếu đúng mục đang tới
+          setPagerPage(0)
+          setPendingJump((j) => (j && j.key === selectedKey ? j : null))
         }
       })
       .then(() => api<ManuscriptSectionContent>(`/api/books/${bookId}/manuscript?key=${encodeURIComponent(selectedKey)}`))
@@ -326,6 +423,13 @@ export function BookEditor({ bookId, onBack }: { bookId: string; onBack: () => v
     }
   }, [bookId, selectedKey, secTick])
 
+  // bấm PHẦN của mục CHƯA mở (trong cột chương): chọn mục → đợi nội dung về
+  // → nhảy thẳng trang chứa phần
+  useEffect(() => {
+    if (!pendingJump || secLoading || !sec || sec.key !== pendingJump.key) return
+    setPagerPage(pendingJump.page)
+    setPendingJump(null)
+  }, [pendingJump, secLoading, sec])
   const reloadOutline = () => setReloadKey((k) => k + 1)
   const reloadSection = () => setSecTick((t) => t + 1)
 
@@ -400,6 +504,40 @@ export function BookEditor({ bookId, onBack }: { bookId: string; onBack: () => v
     const list = data?.sections
     if (!list || i < 0 || i >= list.length) return
     setSelectedKey(list[i].key)
+  }
+
+  // ── Mục lục con trong cột chương (TB chỉ thị) ──
+  // mục đang mở có đọc theo trang không? (đồng bộ điều kiện với khung nội dung)
+  const usePager = !!(
+    sec && meta && sec.key === meta.key && !editing && !secLoading &&
+    sec.contentMd.trim().length > 0 && sec.wordCount > WORDS_PER_PAGE * 2
+  )
+  const currentPage = usePager ? pagerPage : null
+
+  // outline gửi sẵn headings của các mục đã biên tập (chương trọn, lead, custom,
+  // bài có bản đè). Bài GỐC chưa biên tập outline không tải nội dung → khi đang
+  // mở mục đó, tính headings tại chỗ từ contentMd đã tải (cùng thuật toán chia
+  // trang splitManuscriptPages → số trang khớp khung nội dung tuyệt đối).
+  const selectedClientHeadings = useMemo(() => {
+    if (!usePager || !meta || meta.headings !== null) return null
+    return splitManuscriptPages(sec!.contentMd).headings
+  }, [usePager, meta, sec])
+  const headingsOf = (s: ManuscriptSectionMeta): ManuscriptHeading[] | null =>
+    s.key === selectedKey ? (s.headings ?? selectedClientHeadings) : s.headings
+
+  // mở/gập phần của một mục — mặc định: mục đang mở = bung, bấm nút để lật trạng
+  const toggleParts = (key: string) =>
+    setPartsManual((m) => ({ ...m, [key]: !(m[key] ?? key === selectedKey) }))
+
+  // bấm PHẦN trong cột chương: mục đang mở → nhảy thẳng trang; mục khác → mở
+  // mục rồi nhảy (pendingJump áp sau khi nội dung về)
+  function jumpToSectionPart(key: string, page: number) {
+    if (key === selectedKey) {
+      setPagerPage(page)
+    } else {
+      setPendingJump({ key, page })
+      setSelectedKey(key)
+    }
   }
 
   // ── giao diện ──
@@ -514,12 +652,24 @@ export function BookEditor({ bookId, onBack }: { bookId: string; onBack: () => v
 
       <div className="grid lg:grid-cols-[300px_1fr] gap-4 items-start">
         {/* ── Mục lục: sticky desktop · collapsible mobile ── */}
+        {/* KHÔNG dùng Radix ScrollArea cho cột này: wrapper `display:table`
+            của Radix khiến Chromium tính min-content theo full bề rộng chữ
+            nowrap (label dài có truncate) → cột 300px phình ngang ẩn ra
+            phía sau — che mất click, chữ dài cắt không ellipsis. Div cuộn
+            thường cho min-w-0 truncate hoạt động đúng như layout thường. */}
         <div className="hidden lg:block sticky top-0 rounded-xl border p-2 max-h-[calc(100dvh-8rem)] overflow-hidden">
-          <ScrollArea className="h-[calc(100dvh-10rem)] thin-scroll">
-            <div className="pr-1.5">
-              <TocTree data={data} selectedKey={selectedKey} onSelect={setSelectedKey} />
-            </div>
-          </ScrollArea>
+          <div className="h-[calc(100dvh-10rem)] overflow-y-auto thin-scroll pr-1.5">
+            <TocTree
+              data={data}
+              selectedKey={selectedKey}
+              currentPage={currentPage}
+              partsManual={partsManual}
+              headingsOf={headingsOf}
+              onSelect={setSelectedKey}
+              onToggleParts={toggleParts}
+              onJumpPart={jumpToSectionPart}
+            />
+          </div>
         </div>
         <Collapsible className="lg:hidden rounded-xl border p-2">
           <CollapsibleTrigger className="flex w-full items-center justify-between gap-2 px-2 py-1.5 text-left text-sm font-semibold">
@@ -530,7 +680,16 @@ export function BookEditor({ bookId, onBack }: { bookId: string; onBack: () => v
           </CollapsibleTrigger>
           <CollapsibleContent>
             <div className="pt-2">
-              <TocTree data={data} selectedKey={selectedKey} onSelect={setSelectedKey} />
+              <TocTree
+                data={data}
+                selectedKey={selectedKey}
+                currentPage={currentPage}
+                partsManual={partsManual}
+                headingsOf={headingsOf}
+                onSelect={setSelectedKey}
+                onToggleParts={toggleParts}
+                onJumpPart={jumpToSectionPart}
+              />
             </div>
           </CollapsibleContent>
         </Collapsible>
@@ -640,14 +799,19 @@ export function BookEditor({ bookId, onBack }: { bookId: string; onBack: () => v
               </div>
 
               {/* thân mục: đọc hoặc sửa — mục DÀI (>2 trang ước tính) đọc theo
-                  trang ≈300 từ kèm mục lục con theo heading (TB 10/12 — fix 1
-                  chương = 1 khối cuộn vô tận); mục ngắn đọc trọn như cũ */}
+                  trang ≈300 từ; MỤC LỤC CON theo heading nằm ở CỘT CHƯƠNG bên
+                  trái (TB chỉ thị), không còn chip đầu khung nội dung */}
               {!editing ? (
                 <div className="space-y-3">
                   {sec.contentMd ? (
                     <Card className="p-4 md:p-6">
-                      {sec.wordCount > WORDS_PER_PAGE * 2 ? (
-                        <ChapterPager key={sec.key} contentMd={sec.contentMd} />
+                      {usePager ? (
+                        <ChapterPager
+                          key={sec.key}
+                          contentMd={sec.contentMd}
+                          page={pagerPage}
+                          onPageChange={setPagerPage}
+                        />
                       ) : (
                         <Reader contentMd={sec.contentMd} />
                       )}

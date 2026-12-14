@@ -35,12 +35,14 @@ import { stripBannedParts } from "@/lib/article-sanitize"
 import {
   WORDS_PER_PAGE,
   type ManuscriptBookInfo,
+  type ManuscriptHeading,
   type ManuscriptResponse,
   type ManuscriptSectionContent,
   type ManuscriptSectionMeta,
   type ManuscriptSourceRef,
   type ManuscriptStats,
 } from "@/lib/types"
+import { splitManuscriptPages } from "@/lib/manuscript-pages"
 
 // ── Khóa mục bản thảo ──────────────────────────────────────────────────────
 // preface | conclusion | references | appendix | lead:<chapterId> | body:<chapterId> | article:<articleId>
@@ -75,7 +77,8 @@ export function countWords(text: string): number {
 
 // Làm sạch nội dung dùng chung cho bản thảo (giống trình đọc + sanitizer luồng
 // đăng: bỏ caption minh hoạ AI, mục "Tuyên bố AI", comment HTML, thẻ canonical
-// link, khối script). Idempotent — dùng ở cả ba lượt: hiển thị, lưu, xuất file.
+// link, khối script). Idempotent — dùng ở cả bốn lượt: hiển thị, lưu, xuất file,
+// và chia trang tính mục lục con.
 export function cleanForManuscript(raw: string | null | undefined): string {
   const { contentMd } = stripBannedParts((raw ?? "").replace(/\r\n/g, "\n"))
   return contentMd
@@ -83,6 +86,18 @@ export function cleanForManuscript(raw: string | null | undefined): string {
     .replace(/<link\b[^>]*>/gi, "")
     .replace(/<script\b[\s\S]*?<\/script>/gi, "")
     .trim()
+}
+
+// MỤC LỤC CON (TB chỉ thị: dời mục lục con từ khung nội dung sang CỘT CHƯƠNG
+// của trình biên tập): heading ##/### của mục kèm SỐ TRANG theo đúng thuật
+// toán chia trang của trình đọc — splitManuscriptPages dùng CHUNG server/client
+// nên cột chương bấm heading nhảy ĐÚNG trang trong khung nội dung. Nội dung
+// phải clean giống hệt lúc hiển thị (manuscriptSectionContent cũng clean trước
+// khi trả) để ranh giới trang hai phía khớp nhau tuyệt đối.
+function headingsOf(raw: string | null | undefined): ManuscriptHeading[] {
+  const content = cleanForManuscript(raw)
+  if (!content) return []
+  return splitManuscriptPages(content).headings
 }
 
 // ── Giải mã khóa mục → thực thể thuộc sách (chặn key lạ/không thuộc sách) ────
@@ -241,6 +256,7 @@ export async function manuscriptOutline(bookId: string): Promise<ManuscriptRespo
       langUsed: null,
       hasVi: false,
       updatedAt: row?.updatedAt.toISOString() ?? null,
+      headings: headingsOf(content),
     })
   }
 
@@ -265,6 +281,7 @@ export async function manuscriptOutline(bookId: string): Promise<ManuscriptRespo
         langUsed: null,
         hasVi: false,
         updatedAt: bodyRow?.updatedAt.toISOString() ?? null,
+        headings: headingsOf(bodyContent),
       })
       continue
     }
@@ -285,6 +302,7 @@ export async function manuscriptOutline(bookId: string): Promise<ManuscriptRespo
       langUsed: null,
       hasVi: false,
       updatedAt: leadRow?.updatedAt.toISOString() ?? null,
+      headings: headingsOf(leadContent),
     })
     for (const [ai, a] of ch.articles.entries()) {
       const row = overrides.get(`article:${a.id}`)
@@ -303,6 +321,10 @@ export async function manuscriptOutline(bookId: string): Promise<ManuscriptRespo
         langUsed: edited ? null : bookLang === "vi" ? (vi ? "vi" : "en") : null,
         hasVi: vi,
         updatedAt: row?.updatedAt.toISOString() ?? null,
+        // bài CÓ bản đè: outline đã giữ sẵn nội dung đè → tính được mục lục con;
+        // bài GỐC chưa biên tập: outline không tải nội dung (nhẹ) → null, client
+        // sẽ tính từ contentMd khi TB mở mục đó (cùng thuật toán chia trang)
+        headings: edited ? headingsOf(row!.contentMd) : null,
       })
     }
   }
@@ -579,7 +601,9 @@ export async function compileManuscriptFull(bookId: string): Promise<CompiledBoo
   const back = [customOf("conclusion"), customOf("references"), customOf("appendix")].filter(
     (x): x is CompiledCustom => x !== null,
   )
-  for (const c of [front, ...back]) {
+  // (sửa lỗi cũ: front có thể null — lọc cùng kiểu với back trước khi đếm từ)
+  const customs = [front, ...back].filter((x): x is CompiledCustom => x !== null)
+  for (const c of customs) {
     const w = countWords(c.contentMd)
     totalWords += w
     editedWords += w
