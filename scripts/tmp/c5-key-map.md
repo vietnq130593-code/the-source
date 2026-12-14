@@ -1,0 +1,74 @@
+# C5 KEY MAP — ĐỢT 2 (15/12/2026) · {{ch5-n}} → nguồn mới (đợt 3 map [97]+)
+
+Bản thảo: scripts/tmp/c5-r1-draft.md → DB body:ch5 (chapterId 39d8dddf-f073-44fd-b44a-804384e22be1).
+Quy ước đợt 2 (c5-rounds-plan.md): nguồn mới đánh số tạm `{{ch5-n}}` theo thứ tự xuất hiện đầu;
+KHÔNG chạm [97]+; tái dùng [1]–[96] giữ số thật ngay trong body. Đợt 3 gộp trùng → [97]+.
+
+## A. NGUỒN MỚI — 12 placeholder (map MỘT lần ở đợt 3)
+
+| key | nguồn (title — venue — DOI/note) | trích bài gốc | vị trí body |
+|---|---|---|---|
+| {{ch5-1}} | AI-Driven Intelligent Tutoring System Using Multi-LLM Orchestration, Retrieval-Augmented Generation, and Knowledge Graphs — Indian Journal of Computer Science and Technology (2026) — DOI: 10.59256/indjcst.20260501c008 | b1[9] | §5.1 (2 lượt: computational efficiency · latency real-time) |
+| {{ch5-2}} | Unsupervised Multi-Document Abstractive Summarization Using Recursive Neural Network with Attention Mechanism — Journal of Computational and Theoretical Nanoscience (2020) — DOI: 10.1166/jctn.2020.8976 | b1[10] | §5.1 (maintenance/evolution + update machinery) |
+| {{ch5-3}} | Parsed, Plausible, Wrong: Output Format Controls Silent Errors in Small-Model Semantic Parsing — Hugging Face Papers (2026) | b1[12] | §5.1 (multimodal + pre-defined structure bias) |
+| {{ch5-4}} | FlyHash for LLM Agent Memory: An Empirical Validation and a New Application — Hugging Face Papers (2026) | b2[2] | §5.3 (structural relationships · ANN scan) |
+| {{ch5-5}} | Don't Just Trust Your Memory: Evidence-Linked Memory Reduces Memory-Induced Degradation in LLM Agents — Hugging Face Papers (2026) | b2[6] | §5.3 (Eiffel/capital · degradation · 42%) |
+| {{ch5-6}} | HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models — arXiv (2024) | b7[2] = b9[1] | §5.3 (1) · §5.8 (5) · §5.10 (3) |
+| {{ch5-7}} | A Tiki-Taka-Inspired SOT-MRAM In-Memory Computing Architecture for Long-Term Edge Learning — Applied Sciences (2026) — DOI: 10.3390/app16094326 | b2[14] | §5.3 (storage 2–3×) |
+| {{ch5-8}} | MemInStream: Memorizing or Merely Recognizing? Rethinking Streaming Video Memory Evaluation — Hugging Face Papers (2026) | b2[9] | §5.3 (healthcare/research memory) |
+| {{ch5-9}} | A semantically enhanced text retrieval framework with abstractive summarization — Computational Intelligence (2023) — DOI: 10.1111/coin.12603 — (Zhang et al. 2023) | b11[9] | §5.7 (27%/45% · RPI 0.81/0.58) |
+| {{ch5-10}} | SiReRAG: Indexing Similar and Related Information for Multihop Reasoning — arXiv (2024) — arXiv: 2412.06206 | b11[1] | §5.7 (nhiều lượt: collapsing · triples · 3–5 mức · Table 1/2 · +41% · 2.5×/3× · RAG-Fus 23% · Vague Accuracy) |
+| {{ch5-11}} | MeMAT: Multi-agent transformer with deep long-term memory, short-term memory, and persistent memory — Neurocomputing (2026) — DOI: 10.1016/j.neucom.2026.134438 | b7[7] | §5.10 (short/long/working layers) |
+| {{ch5-12}} | Best Practices for Constructing Knowledge Graphs in Retrieval-Augmented Generation (RAG) Systems — 2nd ICCAMS (2025) — DOI: 10.1109/ICCAMS65118.2025.11234485 | b3[4] | §5.11 (relation 70–80% · verification targeting · benchmarks · human-AI residue) |
+
+Ghi chú đợt 3: ước 12 nguồn mới (thấp hơn ước 45–60 của cards-internal vì đợt 1 đã nhận diện
+phần lớn trích bài trùng nguồn sẵn có trong References [1]–[96] — xem bảng B; đợt 3 chỉ cần
+khớp title/DOI từng placeholder + rà lại các trích bài CHƯA dùng sang body).
+
+## B. TÁI DÙNG [1]–[96] có mặt trong body đợt 2 (giữ số thật)
+
+| số | nguồn | bài gốc trích |
+|---|---|---|
+| [1] | A Survey of Knowledge Graph Enhanced RAG (ICEI 2025) | b5[7] |
+| [2] | Graph RAG (JAIMLD 2025) | b3[3] |
+| [3] | Simple Is Effective (ICLR/arXiv 2024) | b6[2] · b9[4] · b9[5] · b10[2] |
+| [5] | CommunityKG-RAG | b4[2] · b5[1] · b8[3] · b9[8] · b11[3] |
+| [6] | STAR-RAG | b1[2] · b2[3] · b5[5] · b8[4] · b9[2] · b10[4] — **KHÔNG dùng 28%** (chỉ 34% kèm [6] 1 lần ở §5.3) |
+| [8] | KG-based RAG on enterprise knowledge graphs | b4[3] · b5[10] · b10[8] |
+| [9] | SimGRAG | b9[3] — trích thuần, KHÔNG name-drop (khuôn Talk2Doc #5) |
+| [10] | TagRAG | b1[1] · b5[4] · b6[1] · b8[2] |
+| [11] | Stepwise Contrastive Reasoning (AAAI 2026) | b8[6] · b10[6] — chưa dùng vào body đợt 2 (nắm cho đợt mở rộng) |
+| [12] | Think-on-Graph 2.0 | b3[5] · b6[3] · b9[6] |
+| [13] | TruthfulRAG | b3[1] · b3[2] · b5[6] · b8[5] · b11[2] |
+| [15] | mKG-RAG | b3[10] · b4[6] · b8[8] · b11[4] |
+| [17] | Domain-Specific RAG (ICMLA 2024) | b4[5] · b10[7] |
+| [18] | mmRAG | b4[4] · b5[8] · b9[10] |
+| [22] | CobbleAI | b1[14] |
+| [23] | MemOnce | b7[4] · b7[5] |
+| [28] | Respecting Temporal-Causal Consistency | b3[6] · b10[3] · b11[7] |
+| [33] | Document Knowledge Graph (ETFA 2024) | b3[9] — nắm cho đợt mở rộng |
+| [37] | FRAG | b9[7] |
+| [38] | Enhancing RAG Systems with KGs (ICECET 2024) | b2[4] |
+| [41] | KG-Anchored RAG | b1[4] · b6[9] |
+| [42] | Research on Graph-RAG Historical Text KG (arXiv 2025) | b4[1] · b5[3] — b5[2] (DSH 2026) cùng title → gộp [42], đợt 3 rà DOI |
+| [43] | HybridRAG | b3[8] · b11[6] |
+| [51] | Personal LLM Agents (Travel Planning) | b2[5] |
+| [64] | KG enhanced RAG for FMEA | b4[7] |
+| [65] | SkinMind | b1[6] |
+| [68] | Integrating graphs, LLMs, and agents (Information Fusion 2027) | b1[7] |
+| [74] | Document GraphRAG | b5[9] · b10[5] · b6[4] |
+| [76] | HiVe-Mem | b2[7] · b7[6] — nhắc tên 1 lần §5.3 |
+| [77] | MemFolder | b7[8] — trích thuần (không name-drop) |
+| [79] | KG-based RAG for Schema Matching | b1[5] |
+| [85] | Improving TCM QA tree-organized | b1[8] |
+| [87] | From RAG to Memory (HippoRAG 2) | b7[1] · b10[1] · b11[10] |
+| [88] | RAPTOR | b8[1] · b11[8] |
+| [90] | KG-Guided RAG (NAACL 2025) | b1[3] |
+| [92] | Intelligent decision support (SciRep 2025) | b3[7] |
+| [94] | MIRIX-2.0 | b2[1] · b7[3] |
+
+## C. N 0 BẮNG CHỨNG — KHÔNG vào body (quyết định đợt 1)
+
+RAG-Star · O1Replicant · KARP · "GRAG" — 0 nhắc trong 11 bài; verify đợt 2 quét lại body: 0 match.
+7H hệ (KG-Anchored · Talk2Doc · TriRAG · SkinMind · MemFolder · PseudoAct · InfraRSI): không name-drop
+SkinMind/MemFolder chỉ trích thuần đúng nguyên liệu (b1[6]/b7[8]).
