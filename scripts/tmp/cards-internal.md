@@ -267,3 +267,138 @@ toàn Phase 7 — band ±0 giữ nguyên tinh thần (vá lặp được phép t
 - Gap trước/sau (cards-r7-gapdiff.md): 73 cặp đối chiếu, 15 ô marker +→· phân loại
   15/15 — 7 artifact cửa sổ (nội dung xác còn cấp mục), 8 ô N hợp lệ (dương tính giả
   marker thô). KHÔNG hệ nào tụt nội dung thật.
+
+---
+
+# CHƯƠNG 5 — SUMMARY TREES & KNOWLEDGE GRAPHS (Round 0 · Đợt 1 · 14/12/2026)
+
+Body ch5 = **0 từ** (chưa viết) nên quy ước ô cho chương này khác Phase 0 hồi cứu:
+- **F** = nguồn hỗ trợ → PHẢI có baseline ≥1 câu đúng mức ở đợt 2 (skeleton viết theo card),
+  giãn chiều sâu đến đích worklist ở đợt 5–10.
+- **N** = nguồn không hỗ trợ (0 bằng chứng trong 11 bài — body/refs/appendix) → KHÔNG bịa.
+- **X** = card chính ở chương khác — ch5 chỉ tham chiếu ngắn, không lặp attribution.
+- KHÔNG dùng K/P (chưa có body để "đã đủ"; ô 7 prompt: quét 11 bài = 0 fenced block, 0
+  "system prompt"/"prompt template" — N cho TẤT CẢ hệ, khuôn quyết định #1 Phase 0 giữ
+  nguyên; chiến lược prompting-thực-bằng-LLM (tóm tắt đệ quy, sinh đa độ phân giải) nằm
+  ở ô 5, không nháng sang ô 7).
+
+Nguyên liệu: 11 bài gốc (body 23.007 từ, 284 lượt trích / 80 nguồn duy nhất-từng-bài —
+`c5-r0-dump.mjs` 14/12). Trích dẫn ghi theo số bài gốc: b1–b11[n] (đợt 3 map [97]+;
+tái dùng sẵn: TagRAG [10] · STAR-RAG [6] · TruthfulRAG [13] · CommunityKG-RAG [5] ·
+mKG-RAG [15] · FRAG [37] · SimGRAG [9] — đều khớp title giữa refs bài và References sách).
+
+## ch5 — 11 HỆ CHÍNH (§5.1–§5.11)
+
+| hệ (§ nhà) | 1|2|3|4|5|6|7|8|9|10|11|12|13|14|15 | nguồn chính |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| RAPTOR (§5.2) | F|F|F|F|F|F*|N|N|F|F|F|F|F|N|N | b8 full (10 lượt) + forward ch0 §1.8 |
+| HippoRAG 1 (§5.3) | F|F|F|F|F|F|N|F|F|F|F|F|F|F*|N | b2 full + b10[1,4] + b9[1] + b7[2] |
+| HippoRAG 2 (§5.9) | F|F|F|F|F|F|N|N|F|F|F|F|F|F*|F* | b10 full (21 lượt) |
+| GraphRAG (§5.4) | F|F|F|F|F|F*|N|N|F|F|F|F|F|N|N | b4 full — CARD CHÍNH (ch0 §1.5 giữ brief) |
+| LightRAG (§5.5) | F|F|F|F|F|F*|N|N|F|F|F|F|F|N|N | b6 full (25 lượt) |
+| LazyGraphRAG (§5.6) | F|F|F|F|F|F|N|F|F|F|F|F|F|N|N | b5 full (24 lượt) — NÂNG từ mức 1 (W10 Phase 1 bỏ vì 0 evidence; nay có bài gốc riêng) |
+| SiReRAG (§5.7) | F|F|F|F|F|F|N|F|F|F|F|F|F|F|F | b11 full (25 lượt) — card đầy nhất chương (14 F) |
+| GNN-subgraph (§5.8: KAPING/GNN-RAG/SubgraphRAG so sánh) | F|F|F|F|F|F|N|F|F|F|F|F|F|N|F* | b9 full (21 lượt) |
+| MemGPT/Letta (§5.10) | F|F|F|F|F|N|N|N|F|F|F|F|F|N|N | b7 full — card chính đầu tiên của bộ 3 hệ memory |
+| Mem0 (§5.10) | F|F|F|F|F|N|N|N|F|F|F|F|F|N|N | b7 (mô tả trong họ hierarchical — đúng mức nguồn) |
+| Zep/Graphiti (§5.10) | F|F|F|F|F|N|N|N|N|F|F|F|F|N|N | b7 — 9 ô N vì b7 chỉ cho Zep đặc trưng temporal anchoring |
+
+Đếm ô: 127 F (trong đó 8 F* = mô tả văn xuôi, không công thức/số) · 38 N · 0 X trong 11 hệ.
+Suy ra band skeleton đợt 2: 127 ô baseline × ~30–45 từ + 12 mục kết nối + phụ hệ tầng đoạn
+→ khớp band 5.500–6.500 từ của kế hoạch.
+
+## ch5 — HỆ PHỤ TẦNG ĐOẠN (có nguồn trong body 11 bài — đủ mục nguồn hỗ trợ)
+
+| hệ | bằng chứng | vị trí xử lý | mức |
+|---|---|---|---|
+| RAG-Fus | b11 × 9 nhắc (đối chứng non-tree) | §5.7 khối so sánh | 1 đoạn: fusion đa chiến lược · không giữ quan hệ · thắng query đơn giản · thua 23% factual trên query quan hệ |
+| KAPING | b9 × 3 nhắc | §5.8 | 2–3 câu: triples+query chung không gian nhúng · chọn top-triples theo tương đồng · training-free · alignment gap |
+| GNN-RAG | b9 × 3 nhắc | §5.8 | 2–3 câu: Mavromatis & Karypis 2024 · GNN huấn luyện chấm node bằng cặp QA · LLM rút path từ vùng điểm cao · phải huấn luyện lại khi KG đổi |
+| SubgraphRAG | b9 × 3 nhắc | §5.8 | 2 câu: graph attention cân theo kết nối cấu trúc + tương đồng ngữ nghĩa |
+| FRAG | b9 × 1 nhắc | §5.8 | 1 câu: hybrid GNN nhận diện → PPR tinh chỉnh, modular — TÁI DÙNG [37] |
+| PPR / PageRank / Leiden / community detection / random walk(-s surfer) | khái niệm xuyên suốt (PPR 16 · PageRank 40 · community detection 9 · Leiden 5) | §5.3 · §5.4 · §5.8 · §5.9 | khái niệm trục — KHÔNG phải hệ, viết trong mạch cơ chế |
+
+## ch5 — X CROSS-CHAPTER (card chính chương cũ — ch5 chỉ tham chiếu ngắn)
+
+| hệ | quy tắc ch5 |
+|---|---|
+| TagRAG | §5.1/§5.5(đối chứng b5)/§5.2(đối chứng b8) 1–2 câu cơ chế đúng bối cảnh — tái dùng [10]; attribution giữ ch2 §3.6 |
+| STAR-RAG | §5.1/§5.3/§5.6 tham chiếu cơ chế structure-aware — tái dùng [6]; **CHỐNG LẶP SỐ: b2[3] có 34% irrelevant-reduction + 28% multi-hop accuracy — 28% ĐÃ là số card chính ch2 §3.2 (28%/22%) → ch5 KHÔNG dùng 28%, tối đa 34% kèm trích riêng, hoặc chỉ voice tham chiếu "of the kind Chapter 3 treats in full"** |
+| TruthfulRAG | §5.6 1 câu (tích hợp conflict resolution với LazyGraphRAG — b5[6]) — tái dùng [13] |
+| CommunityKG-RAG | §5.2 1 câu (b8[3]) — tái dùng [5] |
+| mKG-RAG | §5.2 1 câu hướng multimodal (b8[8]) — tái dùng [15] |
+| HiVe-Mem | §5.3 khối future 1 câu (interleave mở rộng ngang/gộp dọc — b2[7]) — giữ chú giải sẵn của sách |
+| SimGRAG | CHỈ nằm trong refs b9[3] (đã là [9] sách) — giữ trích thuần, KHÔNG name-drop mới (khuôn Talk2Doc #5 Phase 0) |
+
+## ch5 — N 0 BẰNG CHỨNG (sửa giả định kế hoạch v1/v2 — kết quả rà đợt 1)
+
+| tên | kết quả rà | quyết định |
+|---|---|---|
+| RAG-Star | **0 nhắc** trong toàn bộ 11 bài (body + refs + appendix, case-insensitive) | N hợp lệ — KHÔNG vào body. Kế hoạch v1/v2 ghi "3 pipeline SiReRAG" là giả định sai từ đếm mật độ; đối chứng non-tree thực tế của b11 là **RAG-Fus** (9 nhắc) |
+| O1Replicant | 0 nhắc | N hợp lệ — như trên |
+| KARP | 0 nhắc | N hợp lệ — như trên |
+| "GRAG" | 0 nhắc thực; 15 lần trong đếm mật độ = **dương tính giả** (regex case-insensitive khớp substring "gRAG" của Ta**gRAG**) | Không tồn tại như hệ trong nguyên liệu — bỏ khỏi diện card; TagRAG xử lý như hàng X ở trên |
+| 7H hệ (KG-Anchored · Talk2Doc · TriRAG · SkinMind · MemFolder · PseudoAct · InfraRSI) | 0 nhắc trong 11 bài | không đụng — card chính giữ chương nhà (ch1–ch3, PseudoAct ch6) |
+
+## ch5 — CHÚ THÍCH Ô NẮNG (số liệu + vị trí bài — verify đợt 4/8 đối chiếu từng con)
+
+- **RAPTOR**: GMM soft clustering threshold + tree depth + minimum cluster size [b8, §Mechanism];
+  quá nông mất quan hệ bậc/ quá sâu tốn và dư [b8]; phụ thuộc chất lượng LLM nền [b8].
+  NER/factual/latency: b8 không có số → ô 8/14/15 N đúng mức.
+- **HippoRAG 1**: tripartite concepts/relations/instances [b2 §Architecture]; PPR random surfer
+  + starting distribution cá nhân hoá [b2 §PPR]; đồ thị worst-case quadratic vs vector tuyến
+  tính [b2 §Costs]; lưu trữ 2–3× vector [b2[14]]; **42%** giảm memory-induced degradation
+  [b2[6]]; **35%** tốt hơn itinerary đa ràng buộc [b2[5]]; milliseconds-PPR vs GNN [b9[1]];
+  tỷ tỷ node khó [b2[4]]; maintenance index [b7[2]]. Cẩn trọng 34%/28% STAR-RAG — xem X hàng.
+- **HippoRAG 2**: kép PageRank + model understanding [b10 §Mechanism]; 2 điều kiện structural
+  importance + semantic relevance [b10[4]]; sửa unintended degradation của KG-RAG trên factual
+  [b10[1]]; đo lường bằng alignment giữa hiểu mô hình và importance metrics [b10 §Mechanism/§Advantages];
+  overhead tăng theo kích thước KG [b10 §Trade-offs]; phụ thuộc chất lượng KG [b10[8]]; yếu temporal
+  narratives [b10[3]]; novel/out-of-domain khó [b10[4]].
+- **GraphRAG**: Microsoft + enterprise bottleneck [b4 Abstract]; extraction → Leiden (modularity)
+  → community summaries → local/global [b4 §Multi-Stage]; multi-hop market-decline trace [b4
+  §Performance]; dual grounding giảm hallucination [b4[5]]; cost non-linear/quadratic [b4[7]];
+  simpler-partitioning + granularity + barrier debates [b4 §Controversies]; selective/incremental
+  tối ưu [b4[7]]; không số latency/metric → ô 8/14/15 N đúng mức.
+- **LightRAG**: local workhorse + global tối thiểu [b6 §Two-Tier]; hybrid cấu trúc+ngữ nghĩa [b6
+  §Hybrid]; sweet spot 10.000–100.000 tài liệu [b6[4]]; <10K khác biệt nhỏ nhưng update linh hoạt
+  [b6[2]]; >100K vẫn vượt GraphRAG full [b6[1]]; **80–90% chất lượng với 30–40% tài nguyên** [b6[2]];
+  manufacturing/finance [b6[4,7]]; yếu cross-domain + long-range [b6[1,2]].
+- **LazyGraphRAG**: defer đến query-time [b5[5]]; truyến nhẹ + few hops [b5[4]]; cache [b5[8]];
+  relevance scoring = structural proximity + semantic similarity + historical patterns [b5[2]];
+  early termination [b5[5]]; **giảm 60–70% chi phí, giữ 85–90% hiệu quả** [b5[3]]; hụt khi
+  interconnected không cache [b5[7]]; time-sensitive cần cache ngắn [b5[6]]; dense graph ≈ pre-compute
+  [b5[1]]; broad-context query hụt [b5[8]]; vs TagRAG/STAR-RAG/TruthfulRAG [b5 §Comparative].
+- **SiReRAG**: summarization bottleneck; Zhang et al. 2023 mất **27%** trung bình / **45%** quan
+  hệ phức tạp [b11[9]]; collapsing → semantic triples + parallel indexing [b11 §Architecture];
+  3–5 resolution levels · lọc triple rỗng/thừa · 50–100 triple/chunk [b11 §Implementation];
+  **RPI 0.81 vs 0.58** [b11[9]]; **Vague Accuracy 0.79 vs 0.61/0.68** [b11 §Vague]; Table 1:
+  factual 0.83 / 2.4s / completeness 0.89 / RP 0.81 (baselines 0.62/1.8/0.65/0.58 · 0.68/2.1/0.71/0.62
+  · 0.71/1.5/0.68/0.55) [b11 §Comparative]; giảm factual-level conflicts **34%** [b11[4,5]];
+  cross-domain Table 2 historical 0.83 / financial 0.79 / scientific 0.85 / legal 0.78 (5.000/8.000/7.000
+  tài liệu) [b11 §Cross-Domain]; multi-source **+41%** [b11 §Multi-Source]; indexing **2.5×** ·
+  memory **3×** · query 2.4s vs 1.8s [b11 §Computational]; vs RAG-Fus **+23%** query quan hệ
+  (thua query đơn giản) [b11 §Non-Tree]; collapsing đắt ở KG cực lớn [b11[6,10]]; golden: Historical
+  Text KG 10.000 tài liệu + A100 40GB + 50K token [b11 §Comparative] — card 15/15 đầy nhất chương.
+- **GNN-subgraph**: needle-in-haystack Wikidata 100M+ / BioKG [b9[4]]; message passing + node
+  embeddings relational context [b9[3,6]]; KAPING alignment gap [b9[1]]; GNN-RAG retraining khi
+  KG đổi [b9]; ngưỡng **1–5 triệu node** không tối ưu [b9[4]]; memory quadratic theo neighborhood
+  [b9[7]]; milliseconds → PPR thực dụng hơn [b9[1]]; transparent boundaries audit được [b9[1]];
+  FRAG + sampling + transfer/distillation [b9[4,7]].
+- **MemGPT/Letta · Mem0 · Zep/Graphiti**: b7 xử lý 3 hệ gần chung họ hierarchical timestamped —
+  card đúng mức nguồn, KHÔNG phóng tay chi tiết riêng không có: layers short/long/working [b7[3,7]];
+  compression + selective retention [b7[4,8]]; consolidation thresholds + recall layers [b7[4,8]];
+  timestamping → temporal tracking [b7[3]]; GPU memory tuyến tính + compute quadratic hệ sớm [b7[4,5]];
+  editorial-workflow temporal precision [b7[3]; Letta sophisticated [b7[4]; Mem0 minimal overhead
+  [b7[4]; Zep temporal knowledge anchoring [b7[3]]; single-user + predictable production [b7[3,4,8]];
+  personalization cần cấu hình nhiều [b7[3,6]].
+
+## ch5 — QUYẾT ĐỊNH CROSS-CHAPTER (chốt đợt 1, rà lại đợt 8/11)
+
+1. GraphRAG card CHÍNH = ch5 §5.4 — ch0 §1.5 giữ brief "card sâu ch5" đã ghi (không đụng).
+2. RAPTOR/HippoRAG/LazyGraphRAG forward-ref ch0 §1.8 → card chính ch5 (§5.2, §5.3/§5.9, §5.6).
+3. STAR-RAG 28% KHÔNG lặp (ch2 §3.2 sở hữu); 34% của b2[3] được dùng tối đa 1 lần kèm trích.
+4. Hệ X (TagRAG/TruthfulRAG/CommunityKG/mKG-RAG/HiVe-Mem/SimGRAG): tham chiếu ngắn, giữ số cũ.
+5. RAG-Star/O1Replicant/KARP/"GRAG" = N 0 bằng chứng — ai nhắc đến đều vi phạm nguyên tắc TB.
+6. Nguồn mới dồn [97]+ MỘT lần đợt 3 (ước 45–60 nguồn sau gộp trùng — cao hơn ước 25–35 của
+   kế hoạch vì 11 bài có 80 nguồn duy nhất-từng-bài; đợt 3 sẽ xác bằng khớp title/DOI).

@@ -1,0 +1,105 @@
+
+@@@@ [01] Hierarchical Retrieval in RAG Systems: Optimizing Knowledge Organization for Complex Queries — body 2002 từ · 13 nguồn duy nhất (36 lượt)
+  ## The Evolution of RAG Systems — 209 từ
+  ## Hierarchical Retrieval Mechanisms — 268 từ
+  ## Optimal Tree Depth Analysis — 275 từ
+  ## Domain-Specific Hierarchical Implementations — 249 từ
+  ## Multi-Hop Retrieval Challenges — 275 từ
+  ## Integration with Large Language Models — 233 từ
+  ## Privacy and Implementation Considerations — 211 từ
+  ## Future Directions and Limitations — 220 từ
+
+@@@@ [02] Beyond Vector Search: How Hippocampal Memory Indexing Enhances Multi-Step Query Processing — body 1885 từ · 9 nguồn duy nhất (31 lượt)
+  ## Introduction to Memory Indexing in LLM Agents — 242 từ
+  ## Limitations of Vector-Based Memory Retrieval — 246 từ
+  ## Hippocampal Memory Architecture: Tripartite Graph Structures — 238 từ
+  ## Personalized PageRank in Memory Indexing — 227 từ
+  ## Performance Advantages in Multi-Step Query Processing — 224 từ
+  ## Computational Costs in Index Construction — 209 từ
+  ## Controversies and Limitations — 218 từ
+  ## Future Directions and Applications — 213 từ
+
+@@@@ [03] The Silent Cascade: Understanding and Mitigating Error Propagation in Automated Knowledge Graph Construction for RAG Systems — body 4040 từ · 9 nguồn duy nhất (49 lượt)
+  ## The Challenge of Error Propagation in Automated Knowledge Graph Construction — 396 từ
+  ## Mechanisms of Error Propagation in RAG Systems — 548 từ
+  ## Temporal-Causal Consistency as a Mitigation Strategy — 579 từ
+  ## Hybrid Verification Approaches in Future RAG Systems — 681 từ
+  ## Controversies and Limitations in Error Mitigation — 662 từ
+  ## Future Directions and Practical Applications — 824 từ
+
+@@@@ [04] GraphRAG Outperforming Flat Retrieval: The Value of Hierarchical Knowledge Summarization — body 1949 từ · 6 nguồn duy nhất (23 lượt)
+  ## Abstract — 119 từ
+  ## Limitations of Flat Retrieval in Large Knowledge Bases — 268 từ
+  ## GraphRAG's Multi-Stage Processing Architecture — 277 từ
+  ## Performance Advantages in Global Query Processing — 253 từ
+  ## Computational Cost vs. Performance Benefits — 266 từ
+  ## Controversies and Research Debates — 252 từ
+  ## Future Directions and Practical Applications — 256 từ
+  ## Conclusion — 194 từ
+
+@@@@ [05] LazyGraphRAG: Efficient On-Demand Community Summarization for Graph Retrieval-Augmented Generation — body 1805 từ · 10 nguồn duy nhất (24 lượt)
+  ## The Challenge of Community Summarization in GraphRAG — 258 từ
+  ## LazyGraphRAG's On-Demand Summarization Mechanism — 295 từ
+  ## Performance Optimization Through Selective Knowledge Retrieval — 297 từ
+  ## Limitations and Failure Scenarios of Lazy Summarization — 321 từ
+  ## Comparative Analysis with Traditional GraphRAG Variants — 307 từ
+  ## Future Directions and Practical Applications — 267 từ
+
+@@@@ [06] LightRAG: Achieving GraphRAG Quality at a Fraction of the Computational Cost — body 1809 từ · 5 nguồn duy nhất (25 lượt)
+  ## The Cost-Quality Dilemma in Graph-Based RAG Systems — 238 từ
+  ## LightRAG's Two-Tier Architecture: Local-Global Graph Design — 263 từ
+  ## Hybrid Retrieval Mechanism in LightRAG — 283 từ
+  ## Critical Thresholds for the Cost-Quality Trade-Off — 337 từ
+  ## Performance Comparison and Limitations — 299 từ
+  ## Practical Applications and Future Directions — 325 từ
+
+@@@@ [07] Hierarchical Memory Systems in LLMs: Comparing MemGPT/Letta, Mem0, and Zep/Graphiti with HippoRAG — body 1555 từ · 5 nguồn duy nhất (19 lượt)
+  ## The Evolution of LLM Memory Systems — 184 từ
+  ## Hierarchical Memory Organization in Modern Systems — 225 từ
+  ## HippoRAG's Neurobiologically-Inspired Approach — 211 từ
+  ## Key Differences in Memory Organization — 226 từ
+  ## Suitability for Single-User Environments — 297 từ
+  ## Future Directions and Limitations — 250 từ
+
+@@@@ [08] How RAPTOR's Recursive Summarization Tree Enhances RAG's Synthesis Capabilities — body 1287 từ · 3 nguồn duy nhất (10 lượt)
+  ## Limitations of Flat Retrieval in RAG Systems — 164 từ
+  ## RAPTOR's Recursive Abstractive Processing Mechanism — 218 từ
+  ## Advantages for Query-Focused Summarization Tasks — 200 từ
+  ## Comparative Performance Against Flat Retrieval Methods — 170 từ
+  ## Emerging Alternatives and Complementary Approaches — 183 từ
+  ## Future Directions and Potential Limitations — 205 từ
+
+@@@@ [09] Graph Neural Networks vs. Personalized PageRank in Knowledge Graph Retrieval: Precision and Computational Trade-offs — body 1489 từ · 6 nguồn duy nhất (21 lượt)
+  ## The Challenge of Efficient Knowledge Graph Retrieval — 199 từ
+  ## GNN-Based Subgraph Selection Mechanisms — 307 từ
+  ## Advantages Over Personalized PageRank in HippoRAG — 221 từ
+  ## Computational Cost Thresholds for GNN Applicability — 238 từ
+  ## Emerging Hybrid Approaches and Future Directions — 229 từ
+  ## Conclusion — 145 từ
+
+@@@@ [10] HippoRAG 2: Integrating PageRank with Model Understanding for Enhanced Non-Parametric Continual Learning — body 1766 từ · 4 nguồn duy nhất (21 lượt)
+  ## Introduction — 178 từ
+  ## The Evolution from RAG to Non-Parametric Continual Learning — 239 từ
+  ## HippoRAG 2's Mechanism: Integrating PageRank with Model Understanding — 282 từ
+  ## Trade-offs: Sacrifices for Enhanced Performance — 246 từ
+  ## Advantages Over HippoRAG 1: Deeper Understanding and Better Measurement — 232 từ
+  ## Current Limitations and Future Directions — 231 từ
+  ## Conclusion — 283 từ
+
+@@@@ [11] SiReRAG: Multi-Resolution Retrieval Beyond Hierarchical Summarization in RAG Systems — body 3420 từ · 10 nguồn duy nhất (25 lượt)
+  ## The Limitations of One-Dimensional Summarization in RAG — 292 từ
+  ## SiReRAG's Multi-Resolution Architecture — 222 từ
+  ### Collapsing Mechanism vs. RAPTOR — 231 từ
+  ### Implementation Details — 156 từ
+  ### Relationship Preservation Index — 127 từ
+  ### Vague Accuracy Measurement — 124 từ
+  ## Mechanistic Advantages in Global vs. Local Query Processing — 335 từ
+  ## Comparative Performance and Knowledge Integration — 384 từ
+  ### Cross-Domain Evaluation — 182 từ
+  ### Handling Multi-Source Information — 133 từ
+  ### Computational Feasibility and Implementation Cost — 184 từ
+  ## Comparison with Non-Tree RAG Architectures — 282 từ
+  ## Current Limitations and Future Directions — 349 từ
+  ## Conclusion — 204 từ
+
+TỔNG body 11 bài: 23007 từ · trích 284 lượt / 80 duy nhất-từng-bài

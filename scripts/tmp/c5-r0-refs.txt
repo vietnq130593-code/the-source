@@ -1,0 +1,274 @@
+
+
+@@@@ [01] Hierarchical Retrieval in RAG Systems: Optimizing Knowledge Organization for Complex Queries
+## References
+
+[1] TagRAG: Tag-guided Hierarchical Knowledge Graph Retrieval-Augmented Generation — Findings of the Association for Computational Linguistics: ACL (Findings of ACL) (2026) — DOI: 10.18653/v1/2026.findings-acl.321
+
+[2] STAR-RAG: Structure-Aware Graph Retrieval for Retrieval-Augmented Generation on Knowledge Graphs — Electronics (2026) — DOI: 10.3390/electronics15225289
+
+[3] Knowledge Graph-Guided Retrieval Augmented Generation — Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT) (2025) — DOI: 10.18653/v1/2025.naacl-long.449
+
+[4] KG-Anchored RAG: Retrieval-Augmented Generation for Power System Professional Documents Integrating Topic Modeling and Knowledge Graphs — Electronics (2026) — DOI: 10.3390/electronics15112362
+
+[5] Knowledge Graph-based Retrieval-Augmented Generation for Schema Matching — ACM Transactions on Knowledge Discovery from Data (2026) — DOI: 10.1145/3862591
+
+[6] SkinMind: Equipping Agentic RAG with Human-Inspired Graph Probing for Reliable Dermatology AI — Hugging Face Papers (2026)
+
+[7] Integrating graphs, large language models, and agents: Reasoning and retrieval — Information Fusion (2027) — DOI: 10.1016/j.inffus.2026.104586
+
+[8] Improving TCM question answering through tree-organized self-reflective retrieval with LLMs — Frontiers in Medicine (2026) — DOI: 10.3389/fmed.2026.1752778
+
+[9] AI-Driven Intelligent Tutoring System Using Multi-LLM Orchestration, Retrieval-Augmented Generation, and Knowledge Graphs — Indian Journal of Computer Science and Technology (2026) — DOI: 10.59256/indjcst.20260501c008
+
+[10] Unsupervised Multi-Document Abstractive Summarization Using Recursive Neural Network with Attention Mechanism — Journal of Computational and Theoretical Nanoscience (2020) — DOI: 10.1166/jctn.2020.8976
+
+[11] A Recursive tree-structured neural network with goal forgetting and information aggregation for solving math word problems — Information Processing & Management (2023) — DOI: 10.1016/j.ipm.2023.103324
+
+[12] Parsed, Plausible, Wrong: Output Format Controls Silent Errors in Small-Model Semantic Parsing — Hugging Face Papers (2026)
+
+[13] LRPLAN: A Multi-Agent Collaboration of Large Language and Reasoning Models for Planning with Implicit & Explicit Constraints — Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP) (2025) — DOI: 10.18653/v1/2025.findings-emnlp.440
+
+[14] CobbleAI: course-grounded adaptive learning with local LLM inference, retrieval-augmented generation and automatically constructed knowledge graphs — Academia AI and Applications (2026) — DOI: 10.20935/acadai8607
+
+
+@@@@ [02] Beyond Vector Search: How Hippocampal Memory Indexing Enhances Multi-Step Query Processing
+## References
+
+[1] MIRIX-2.0: Multi-Agent Memory System — Hugging Face Papers (2026)
+Long-term memory lets LLM agents personalize, stay consistent, and reuse what worked before. Parametric memories need training, consolidation can lose details for good, and keeping every record leaves a growing store to search. We present MIRIX-2.0, a multi-agent memory system de
+
+[2] FlyHash for LLM Agent Memory: An Empirical Validation and a New Application — Hugging Face Papers (2026)
+Large language model (LLM) agents increasingly rely on external memory stores to retain information across conversations, typically via dense vector embeddings searched with approximate nearest-neighbor methods. The fruit fly's olfactory circuit computes a locality-sensitive hash
+
+[3] STAR-RAG: Structure-Aware Graph Retrieval for Retrieval-Augmented Generation on Knowledge Graphs — Electronics (2026) — DOI: 10.3390/electronics15225289
+Knowledge graph retrieval-augmented generation (KG-RAG) provides structured evidence to support large language models (LLMs) in complex question answering. However, multi-hop graph expansion introduces weakly relevant relations, making it challenging to identify answer candidates
+
+[4] Enhancing Retrieval Augmented Generation Systems with Knowledge Graphs — International Conference on Electrical, Computer and Energy Technologies (ICECET) (2024) — DOI: 10.1109/icecet61485.2024.10698122
+Knowledge graphs play a pivotal role in information retrieval, yet their effectiveness can be further optimized. This paper introduces a comprehensive approach to enriching knowledge graphs, addressing contemporary challenges in answering user queries. Our methodology integrates
+
+[5] Personal Large Language Model Agents: A Case Study on Tailored Travel Planning — Conference on Empirical Methods in Natural Language Processing (2024) — DOI: 10.18653/v1/2024.emnlp-industry.37
+Large Language Models (LLMs) have made significant progress, becoming more autonomous and capable of handling real-world tasks through their access to tools, various planning strategies, and memory, referred to as LLM agents. One emerging area of focus is customizing these models
+
+[6] Don't Just Trust Your Memory: Evidence-Linked Memory Reduces Memory-Induced Degradation in LLM Agents — Hugging Face Papers (2026)
+External memory enables LLM agents to improve from experience by distilling trajectories of past tasks into concise lessons for new tasks. However, memory can also lead to memory-induced degradation, where an agent fails on tasks it would solve without memory, often because it fo
+
+[7] HiVe-Mem: Interleaving Horizontal Memory Expansion and Vertical Evidence Composition for Multimodal Agents — Hugging Face Papers (2026)
+As multimodal agents accumulate increasingly long interaction histories, effectively retrieving and utilizing past information becomes critical for long-term interaction. Existing memory systems typically rely on semantic retrieval over compressed memories and expose predefined r
+
+[8] Monte Carlo Planning with Large Language Model for Text-Based Game Agents — International Conference on Learning Representations (2025) — DOI: 10.48550/arXiv.2504.16855
+Text-based games provide valuable environments for language-based autonomous agents. However, planning-then-learning paradigms, such as those combining Monte Carlo Tree Search (MCTS) and reinforcement learning (RL), are notably time-consuming due to extensive iterations. Addition
+
+[9] MemInStream: Memorizing or Merely Recognizing? Rethinking Streaming Video Memory Evaluation — Hugging Face Papers (2026)
+Streaming video understanding aims to continuously process incoming visual observations, making the retention and retrieval of relevant information increasingly important as the video history grows. Although existing benchmarks include memory-related questions, question-answering
+
+[10] Human Memory‐Inspired MoS 2 /BST Ferroelectric Phototransistor with Synchronous Sensory, Short-Term and Long-Term Memories — Advanced Functional Materials (2024) — DOI: 10.1002/adfm.202414186
+Abstract The collaborative working mode of different memory patterns–sensory, short-term, and long-term memories–in the human brain is significantly efficient and economical. This work reproduces the three memory patterns synchronously with the retention of 60 s, 30 min, and 18 h
+
+[11] Sulfotransferase activity contributes to long-term potentiation and long-term memory — Learning &amp; Memory (2022) — DOI: 10.1101/lm.053538.121
+A critical role of protein modifications such as phosphorylation and acetylation in synaptic plasticity and memory is well documented. Tyrosine sulfation plays important roles in several biological processes. However, its role in synaptic plasticity and memory is not well underst
+
+[12] Disconnection between Rat's Left and Right Hemisphere Impairs Short-Term Memory but Not Long-Term Memory — Symmetry (2021) — DOI: 10.3390/sym13101872
+Split-brain experiments, which have been actively conducted since the twentieth century, have provided a great deal of insight into functional asymmetry and inter-hemispheric interactions. However, how communication between the left and right hemispheres directly contributes to m
+
+[13] Perbandingan Long Short-Term Memory dan Bidirectional Long Short-Term Memory pada Analisis Sentimen Ulasan Wisata — TIN: Terapan Informatika Nusantara (2026) — DOI: 10.47065/tin.v7i1.10120
+Tourism reviews on Google Maps can be used to understand visitors' perceptions of destination quality, including aspects that often become sources of satisfaction or complaints. This study analyzes reviews of Pantai Alam Indah because the destination has a large number of reviews
+
+[14] A Tiki-Taka-Inspired SOT-MRAM In-Memory Computing Architecture for Long-Term Edge Learning — Applied Sciences (2026) — DOI: 10.3390/app16094326
+Spin–Orbit Torque Magnetic Random-Access Memory (SOT-MRAM)-based in-memory computing (IMC) offers a transformative solution for energy-efficient edge intelligence, yet the deployment of robust online learning remains challenging due to memristive non-idealities and the "memory wa
+
+
+@@@@ [03] The Silent Cascade: Understanding and Mitigating Error Propagation in Automated Knowledge Graph Construction for RAG Systems
+## References
+
+[1] TruthfulRAG: Resolving Factual-level Conflicts in Retrieval-Augmented Generation with Knowledge Graphs — Proceedings of the AAAI Conference on Artificial Intelligence (2026) — DOI: 10.1609/aaai.v40i38.40489
+
+[2] TruthfulRAG: Resolving Factual-level Conflicts in Retrieval-Augmented Generation with Knowledge Graphs — AAAI Conference on Artificial Intelligence (2025) — DOI: 10.48550/arXiv.2511.10375
+
+[3] Graph RAG- Enhancing Retrieval-Augmented Generation with Knowledge Graphs — Journal of Artificial Intelligence, Machine Learning and Data Science (2025) — DOI: 10.51219/jaimld/sunil-karthik-kota/664
+
+[4] Best Practices for Constructing Knowledge Graphs in Retrieval-Augmented Generation (RAG) Systems — 2025 2nd International Conference on New Frontiers in Communication, Automation, Management and Security (ICCAMS) (2025) — DOI: 10.1109/ICCAMS65118.2025.11234485
+
+[5] Think-on-Graph 2.0: Deep and Faithful Large Language Model Reasoning with Knowledge-guided Retrieval Augmented Generation — arXiv (Cornell University) (2024) — DOI: 10.48550/arxiv.2407.10805
+
+[6] Respecting Temporal-Causal Consistency: Entity-Event Knowledge Graphs for Retrieval-Augmented Generation — Conference of the European Chapter of the Association for Computational Linguistics (2025) — DOI: 10.48550/arXiv.2506.05939
+
+[7] Construction of intelligent decision support systems through integration of retrieval-augmented generation and knowledge graphs — Scientific Reports (2025) — DOI: 10.1038/s41598-025-19257-3
+
+[8] HybridRAG: Integrating Knowledge Graphs and Vector Retrieval Augmented Generation for Efficient Information Extraction — International Conference on AI in Finance (2024) — DOI: 10.1145/3677052.3698671
+
+[9] Document Knowledge Graph to Enhance Question Answering with Retrieval Augmented Generation — IEEE International Conference on Emerging Technologies and Factory Automation (ETFA) (2024) — DOI: 10.1109/etfa61755.2024.10711054
+
+[10] mKG-RAG: Leveraging Multimodal Knowledge Graphs in Retrieval-Augmented Generation for Knowledge-intensive VQA — Annual International ACM SIGIR Conference on Research and Development in Information Retrieval (2025) — DOI: 10.1145/3805712.3809680
+
+
+@@@@ [04] GraphRAG Outperforming Flat Retrieval: The Value of Hierarchical Knowledge Summarization
+## References
+
+[1] Research on Graph-Retrieval Augmented Generation Based on Historical Text Knowledge Graphs — arXiv.org (2025) — DOI: 10.48550/arXiv.2506.15241
+
+[2] CommunityKG-RAG: Leveraging Community Structures in Knowledge Graphs for Advanced Retrieval-Augmented Generation in Fact-Checking — arXiv.org (2024) — DOI: 10.48550/arXiv.2408.08535
+
+[3] Knowledge graph-based retrieval-augmented generation on enterprise knowledge graphs — ? (2026) — DOI: 10.18419/opus-18226
+
+[4] mmRAG: A Modular Benchmark for Retrieval-Augmented Generation over Text, Tables, and Knowledge Graphs — International Workshop on the Semantic Web (2025) — DOI: 10.48550/arXiv.2505.11180
+
+[5] Domain-Specific Retrieval-Augmented Generation Using Vector Stores, Knowledge Graphs, and Tensor Factorization — International Conference on Machine Learning and Applications (2024) — DOI: 10.1109/ICMLA61862.2024.00258
+
+[6] mKG-RAG: Leveraging Multimodal Knowledge Graphs in Retrieval-Augmented Generation for Knowledge-intensive VQA — Annual International ACM SIGIR Conference on Research and Development in Information Retrieval (2025) — DOI: 10.1145/3805712.3809680
+
+[7] Knowledge graph enhanced retrieval-augmented generation for failure mode and effects analysis — Journal of Industrial Information Integration (2025) — DOI: 10.1016/j.jii.2025.100807
+
+
+@@@@ [05] LazyGraphRAG: Efficient On-Demand Community Summarization for Graph Retrieval-Augmented Generation
+## References
+
+[1] CommunityKG-RAG: Leveraging Community Structures in Knowledge Graphs for Advanced Retrieval-Augmented Generation in Fact-Checking — arXiv.org (2024) — DOI: 10.48550/arXiv.2408.08535
+
+[2] Research on graph-retrieval augmented generation based on historical text knowledge graphs — Digital Scholarship in the Humanities (2026) — DOI: 10.1093/llc/fqag006
+
+[3] Research on Graph-Retrieval Augmented Generation Based on Historical Text Knowledge Graphs — arXiv.org (2025) — DOI: 10.48550/arXiv.2506.15241
+
+[4] TagRAG: Tag-guided Hierarchical Knowledge Graph Retrieval-Augmented Generation — Findings of the Association for Computational Linguistics: ACL (Findings of ACL) (2026) — DOI: 10.18653/v1/2026.findings-acl.321
+
+[5] STAR-RAG: Structure-Aware Graph Retrieval for Retrieval-Augmented Generation on Knowledge Graphs — Electronics (2026) — DOI: 10.3390/electronics15225289
+
+[6] TruthfulRAG: Resolving Factual-level Conflicts in Retrieval-Augmented Generation with Knowledge Graphs — Proceedings of the AAAI Conference on Artificial Intelligence (2026) — DOI: 10.1609/aaai.v40i38.40489
+
+[7] A Survey of Knowledge Graph Enhanced Retrieval-Augmented Generation — IEEE Conference on Engineering Informatics (ICEI) (2025) — DOI: 10.1109/icei68356.2025.11603750
+
+[8] mmRAG: A Modular Benchmark for Retrieval-Augmented Generation over Text, Tables, and Knowledge Graphs — International Workshop on the Semantic Web (2025) — DOI: 10.48550/arXiv.2505.11180
+
+[9] Document GraphRAG: Knowledge Graph Enhanced Retrieval Augmented Generation for Document Question Answering Within the Manufacturing Domain — Electronics (2025) — DOI: 10.3390/electronics14112102
+
+[10] Knowledge graph-based retrieval-augmented generation on enterprise knowledge graphs — ? (2026) — DOI: 10.18419/opus-18226
+
+
+@@@@ [06] LightRAG: Achieving GraphRAG Quality at a Fraction of the Computational Cost
+## References
+
+[1] TagRAG: Tag-guided Hierarchical Knowledge Graph Retrieval-Augmented Generation — Findings of the Association for Computational Linguistics: ACL (Findings of ACL) (2026) — DOI: 10.18653/v1/2026.findings-acl.321
+
+[2] Simple is Effective: The Roles of Graphs and Large Language Models in Knowledge-Graph-Based Retrieval-Augmented Generation — International Conference on Learning Representations (2024) — DOI: 10.48550/arXiv.2410.20724
+
+[3] Think-on-Graph 2.0: Deep and Faithful Large Language Model Reasoning with Knowledge-guided Retrieval Augmented Generation — arXiv (Cornell University) (2024) — DOI: 10.48550/arxiv/2407.10805
+
+[4] Document GraphRAG: Knowledge Graph Enhanced Retrieval Augmented Generation for Document Question Answering Within the Manufacturing Domain — Electronics (2025) — DOI: 10.3390/electronics14112102
+
+[9] KG-Anchored RAG: Retrieval-Augmented Generation for Power System Professional Documents Integrating Topic Modeling and Knowledge Graphs — Electronics (2026) — DOI: 10.3390/electronics15112362
+
+
+@@@@ [07] Hierarchical Memory Systems in LLMs: Comparing MemGPT/Letta, Mem0, and Zep/Graphiti with HippoRAG
+## References
+
+[1] From RAG to Memory: Non-Parametric Continual Learning for Large Language Models — arXiv (2025)
+    Our ability to continuously acquire, organize, and leverage knowledge is a key feature of human intelligence that AI systems must approximate to unlock their full potential. Given the challenges in continual learning with large language models (LLMs), retrieval-augmented generati
+
+[2] HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models — arXiv (2024)
+    In order to thrive in hostile and ever-changing natural environments, mammalian brains evolved to store large amounts of knowledge about the world and continually integrate new information while avoiding catastrophic forgetting. Despite the impressive accomplishments, large langu
+
+[3] MIRIX-2.0: Multi-Agent Memory System — Hugging Face Papers (2026)
+    Long-term memory lets LLM agents personalize, stay consistent, and reuse what worked before. Parametric memories need training, consolidation can lose details for good, and keeping every record leaves a growing store to search. We present MIRIX-2.0, a multi-agent memory system de
+
+[4] MemOnce: A Scalable Memory Architecture for Large Language Models — Hugging Face Papers (2026)
+    Deploying large language models (LLMs) in long-horizon and continual interactions requires maintaining reusable memory states for future inference, posing challenges for existing architectures. Standard Transformers accumulate layer-wise, token-level KV caches, incurring linear G
+
+[5] MemOnce: A Scalable Memory Architecture for Large Language Models — arXiv (2026)
+    Deploying large language models (LLMs) in long-horizon and continual interactions requires maintaining reusable memory states for future inference, posing challenges for existing architectures. Standard Transformers accumulate layer-wise, token-level KV caches, incurring linear G
+
+[6] HiVe-Mem: Interleaving Horizontal Memory Expansion and Vertical Evidence Composition for Multimodal Agents — Hugging Face Papers (2026)
+    As multimodal agents accumulate increasingly long interaction histories, effectively retrieving and utilizing past information becomes critical for long-term interaction. Existing memory systems typically rely on semantic retrieval over compressed memories and expose predefined r
+
+[7] MeMAT: Multi-agent transformer with deep long-term memory, short-term memory, and persistent memory — Neurocomputing (2026) — DOI: 10.1016/j.neucom.2026.134438
+
+[8] MemFolder: Structure-Guided Memory Folding for Efficient Agent Memory Management — arXiv (2026)
+    Long-term agents accumulate large external memory stores as interactions unfold, increasing the costs of storage, retrieval, and response generation. Efficiency is constrained by two coupled factors: a growing record count increases retrieval overhead, while longer retrieved cont
+
+
+@@@@ [08] How RAPTOR's Recursive Summarization Tree Enhances RAG's Synthesis Capabilities
+## References
+
+[1] RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval — arXiv (2024)  
+DOI: https://arxiv.org/abs/2403.01406
+
+[2] TagRAG: Tag-guided Hierarchical Knowledge Graph Retrieval-Augmented Generation — Findings of the Association for Computational Linguistics: ACL (Findings of ACL) (2026)  
+DOI: 10.18653/v1/2026.findings-acl.321
+
+[3] CommunityKG-RAG: Leveraging Community Structures in Knowledge Graphs for Advanced Retrieval-Augmented Generation in Fact-Checking — arXiv.org (2024)  
+DOI: 10.48550/arXiv.2408.08535
+
+[4] STAR-RAG: Structure-Aware Graph Retrieval for Retrieval-Augmented Generation on Knowledge Graphs — Electronics (2026)  
+DOI: 10.3390/electronics15225289
+
+[5] TruthfulRAG: Resolving Factual-level Conflicts in Retrieval-Augmented Generation with Knowledge Graphs — Proceedings of the AAAI Conference on Artificial Intelligence (2026)  
+DOI: 10.1609/aaai.v40i38.40489
+
+[6] Stepwise Contrastive Reasoning for Retrieval-Augmented Generation over Knowledge Graphs — Proceedings of the AAAI Conference on Artificial Intelligence (2026)  
+DOI: 10.1609/aaai.v40i18.38549
+
+[7] A Survey of Knowledge Graph Enhanced Retrieval-Augmented Generation — IEEE Conference on Engineering Informatics (ICEI) (2025)  
+DOI: 10.1109/icei68356.2025.11603750
+
+[8] mKG-RAG: Leveraging Multimodal Knowledge Graphs in Retrieval-Augmented Generation for Knowledge-intensive VQA — Annual International ACM SIGIR Conference on Research and Development in Information Retrieval (2025)  
+DOI: 10.1145/3805712.3809680
+
+
+@@@@ [09] Graph Neural Networks vs. Personalized PageRank in Knowledge Graph Retrieval: Precision and Computational Trade-offs
+## References
+
+[1] HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models — arXiv (2024)
+[2] STAR-RAG: Structure-Aware Graph Retrieval for Retrieval-Augmented Generation on Knowledge Graphs — Electronics (2026) — DOI: 10.3390/electronics15225289
+[3] SimGRAG: Leveraging Similar Subgraphs for Knowledge Graphs Driven Retrieval-Augmented Generation — Findings of the Association for Computational Linguistics: ACL (Findings of ACL) (2025) — DOI: 10.18653/v1/2025.findings-acl.163
+[4] Simple is Effective: The Roles of Graphs and Large Language Models in Knowledge-Graph-Based Retrieval-Augmented Generation — International Conference on Learning Representations (2024) — DOI: 10.48550/arXiv.2410.20724
+[5] Simple Is Effective: The Roles of Graphs and Large Language Models in Knowledge-Graph-Based Retrieval-Augmented Generation — arXiv (Cornell University) (2024) — DOI: 10.48550/arxiv.2410.20724
+[6] Think-on-Graph 2.0: Deep and Faithful Large Language Model Reasoning with Knowledge-guided Retrieval Augmented Generation — arXiv (Cornell University) (2024) — DOI: 10.48550/arxiv.2407.10805
+[7] FRAG: A Flexible Modular Framework for Retrieval-Augmented Generation based on Knowledge Graphs — Annual Meeting of the Association for Computational Linguistics (2025) — DOI: 10.48550/arXiv.2501.09957
+[8] CommunityKG-RAG: Leveraging Community Structures in Knowledge Graphs for Advanced Retrieval-Augmented Generation in Fact-Checking — arXiv.org (2024) — DOI: 10.48550/arXiv.2408.08535
+[9] A Survey of Knowledge Graph Enhanced Retrieval-Augmented Generation — IEEE Conference on Engineering Informatics (ICEI) (2025) — DOI: 10.1109/icei68356.2025.11603750
+[10] mmRAG: A Modular Benchmark for Retrieval-Augmented Generation over Text, Tables, and Knowledge Graphs — International Workshop on the Semantic Web (2025) — DOI: 10.48550/arXiv.2505.11180
+
+
+@@@@ [10] HippoRAG 2: Integrating PageRank with Model Understanding for Enhanced Non-Parametric Continual Learning
+## References
+
+[1] From RAG to Memory: Non-Parametric Continual Learning for Large Language Models — arXiv (2025) — DOI: 10.48550/arXiv.2502.14802
+
+[2] Simple Is Effective: The Roles of Graphs and Large Language Models in Knowledge-Graph-Based Retrieval-Augmented Generation — arXiv (Cornell University) (2024) — DOI: 10.48550/arxiv.2410.20724
+
+[3] Respecting Temporal-Causal Consistency: Entity-Event Knowledge Graphs for Retrieval-Augmented Generation — Conference of the European Chapter of the Association for Computational Linguistics (2025) — DOI: 10.48550/arXiv.2506.05939
+
+[4] STAR-RAG: Structure-Aware Graph Retrieval for Retrieval-Augmented Generation on Knowledge Graphs — Electronics (2026) — DOI: 10.3390/electronics15225289
+
+[5] Document GraphRAG: Knowledge Graph Enhanced Retrieval Augmented Generation for Document Question Answering Within the Manufacturing Domain — Electronics (2025) — DOI: 10.3390/electronics14112102
+
+[6] Stepwise Contrastive Reasoning for Retrieval-Augmented Generation over Knowledge Graphs — Proceedings of the AAAI Conference on Artificial Intelligence (2026) — DOI: 10.1609/aaai.v40i18.38549
+
+[7] Domain-Specific Retrieval-Augmented Generation Using Vector Stores, Knowledge Graphs, and Tensor Factorization — International Conference on Machine Learning and Applications (2024) — DOI: 10.1109/ICMLA61862.2024.00258
+
+[8] Knowledge graph-based retrieval-augmented generation on enterprise knowledge graphs — ? (2026) — DOI: 10.18419/opus-18226
+
+
+@@@@ [11] SiReRAG: Multi-Resolution Retrieval Beyond Hierarchical Summarization in RAG Systems
+## References
+
+[1] SiReRAG: Indexing Similar and Related Information for Multihop Reasoning — arXiv (Cornell University) (2024) — arXiv: 2412.06206
+
+[2] TruthfulRAG: Resolving Factual-level Conflicts in Retrieval-Augmented Generation with Knowledge Graphs — AAAI Conference on Artificial Intelligence (2025) — DOI: 10.48550/arXiv.2511.10375
+
+[3] CommunityKG-RAG: Leveraging Community Structures in Knowledge Graphs for Advanced Retrieval-Augmented Generation in Fact-Checking — arXiv.org (2024) — DOI: 10.48550/arXiv.2408.08535
+
+[4] mKG-RAG: Leveraging Multimodal Knowledge Graphs in Retrieval-Augmented Generation for Knowledge-intensive VQA — Annual International ACM SIGIR Conference on Research and Development in Information Retrieval (2025) — DOI: 10.1145/3805712.3809680
+
+[5] Knowledge graph-based retrieval-augmented generation on enterprise knowledge graphs — ? (2026) — DOI: 10.18419/opus-18226
+
+[6] HybridRAG: Integrating Knowledge Graphs and Vector Retrieval Augmented Generation for Efficient Information Extraction — International Conference on AI in Finance (2024) — DOI: 10.1145/3677052.3698671
+
+[7] Respecting Temporal-Causal Consistency: Entity-Event Knowledge Graphs for Retrieval-Augmented Generation — Conference of the European Chapter of the Association for Computational Linguistics (2025) — DOI: 10.48550/arXiv.2506.05939
+
+[8] RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval — arXiv (2024)
+
+[9] A semantically enhanced text retrieval framework with abstractive summarization — Computational Intelligence (2023) — DOI: 10.1111/coin.12603
+
+[10] From RAG to Memory: Non-Parametric Continual Learning for Large Language Models — arXiv (2025)
+
+[11] Anchors That Move Without Collapsing: Exclusive-Region Anchor Routing for Vision Transformers — arXiv (2026)
