@@ -1,38 +1,49 @@
-# CHƯƠNG 5 — SUMMARY TREES & KNOWLEDGE GRAPHS: KẾ HOẠCH CHIA ĐỢT TRIỂN KHAI ĐẦY ĐỦ 11 BÀI
+# CHƯƠNG 5 — SUMMARY TREES & KNOWLEDGE GRAPHS: KẾ HOẠCH CHIA ĐỢT v2 (KHOÁN 18.000–21.000)
 
-Ngày 14/12/2026 · Chương "Summary Trees & Knowledge Graphs" (chapterId
-`39d8dddf-f073-44fd-b44a-804384e22be1`, hiển thị Chapter 5, heading §5.x) · Yêu cầu TB:
-lên kế hoạch chia đợt triển khai chương tiếp theo — 11 bài gốc, nhiều hệ RAG xuất hiện,
-đảm bảo các hệ đủ card 15 tiêu chí theo `system-cards-checklist.md`; dự kiến TB chương
-này cần **nhiều đợt hơn các chương trước** để nội dung đủ cả số lượng lẫn chiều sâu.
-Toàn bộ con số dưới đây là số đo thực tế từ DB (`c5-plan-measure.mjs` + `c5-plan-extra.mjs`,
-chạy 14/12/2026).
+Ngày 14/12/2026 · **BẢN v2** thay bản v1 cùng ngày (commit 6089824, địch 12.900–14.200)
+sau chỉ thị TB: *"nên review lại — địch 12.900–14.200 rơi rớt hơi nhiều; khoán 18.000–
+21.000 toàn chương, cao hơn mức trần cũng được nhưng thấp hơn mức sàn KHÔNG được; có thể
+tăng số đợt lên; đảm bảo các hệ đủ số lượng lẫn chiều sâu; chương này có một loạt hệ lớn
+nhỏ"*. Chương "Summary Trees & Knowledge Graphs" (chapterId
+`39d8dddf-f073-44fd-b44a-804384e22be1`, hiển thị Chapter 5, heading §5.x), body hiện 0 từ.
+
+Số liệu nguyên liệu GIỮ NGUYÊN từ đo thực tế 14/12 (`c5-plan-measure.mjs` +
+`c5-plan-extra.mjs`): 11 bài gốc core **21.996** / toàn bộ **30.054** — nguyên liệu nặng
+nhất sách; 201 lượt trích (sau gộp ước 25–35 nguồn mới [97]+); 11 hệ chính (nhiều nhất
+sách: ch2/ch3 mỗi chương 9). Mọi con số phân bổ dưới đây là tính lại từ đúng các số đo đó.
 
 ---
 
-## 1. KẾT LUẬN — 9 ĐỢT, BẮT ĐẦU TỪ KHÔNG (body hiện 0 từ)
+## 1. KẾT LUẬN — 12 ĐỢT (+ ĐỢT 11b BẮT BUỘC NẾU CHẠM CỔNG SÀN)
 
-| đợt | tên | sản phẩm chính | ước body sau đợt |
+| đợt | tên | băng đợt (từ) | body sau đợt |
 |---|---|---|---|
-| 1 | Rà nguyên liệu + **card nội bộ 15 ô × 11 hệ chính** + worklist chèn chi tiết | cards-internal phần ch5 · worklist | 0 (chưa ghi DB) |
-| 2 | Biên tập hợp nhất 11 bài → body 12 mục §5.1–§5.12 viết THEO card | body chương 5 + Appendix | ~5.500–6.500 từ |
-| 3 | Chốt đánh số References + Appendix (nguồn mới dồn [97]+, map MỘT lần) | refs liên tục toàn sách | giữ nguyên |
-| 4 | Rà biên tập viên toàn văn (đối chiếu 11 bài, rà con số, card-check vòng 1) | worklist khôi phục + vá nhỏ | +0–300 |
-| 5 | Mở rộng A — summary trees & dòng HippoRAG (bài 1·8·2·10) | body giãn §5.1–§5.3, §5.9 | +2.700–3.200 |
-| 6 | Mở rộng B — họ GraphRAG (bài 4·6·5·11) | body giãn §5.4–§5.7 | +3.200–3.700 |
-| 7 | Mở rộng C — subgraph selection, memory hierarchies, Silent Cascade (bài 9·7·3) | body giãn §5.8, §5.10, §5.11 | +2.400–2.900 |
-| 8 | Card-check 11 hệ + rà lặp chéo chương + probes chống tụt | gap-scan ch5 + đối chiếu card | ±0 (chỉ vá lặp nếu có) |
-| 9 | Chốt chương (verify tổng thể, đo tỷ lệ cuối, commit, push, báo cáo TB) | verify 10/10 ĐẠT | **đích 12.900–14.200** |
+| 1 | Rà nguyên liệu + **card nội bộ 15 ô × 11 hệ chính** + worklist gắn đích từ từng khối | 0 (chưa ghi DB) | 0 |
+| 2 | Biên tập hợp nhất 11 bài → body 12 mục §5.1–§5.12 viết THEO card (baseline mọi ô nguồn hỗ trợ) | 5.500–6.500 | 5.500–6.500 |
+| 3 | Chốt đánh số References + Appendix — nguồn mới dồn [97]+, map MỘT lần | ±0 | 5.500–6.500 |
+| 4 | Rà biên tập viên toàn văn 11 bài (~60–85 mục) + numcheck + card-check vòng 1 | +0–300 | 5.500–6.800 |
+| 5 | **Mở rộng 1 — Cây tóm tắt**: §5.1 (bài 1) + §5.2 RAPTOR (bài 8) — core cụm 3.144 | +2.200–2.600 | 7.700–9.400 |
+| 6 | **Mở rộng 2 — Dòng HippoRAG**: §5.3 (bài 2) + §5.9 HippoRAG 2 (bài 10) — core cụm 3.586 | +2.200–2.600 | 9.900–12.000 |
+| 7 | **Mở rộng 3 — Họ GraphRAG**: §5.4 (bài 4) + §5.5 LightRAG (bài 6) + §5.6 LazyGraphRAG (bài 5) — core cụm 5.477 | +3.100–3.500 | 13.000–15.500 |
+| 8 | **Mở rộng 4 — SiReRAG**: §5.7 (bài 11 + 3 pipeline RAG-Star/O1Replicant/KARP) — core cụm 3.268 | +1.900–2.400 | 14.900–17.900 |
+| 9 | **Mở rộng 5 — Chọn cơ chế query-time + bộ nhớ phân cấp**: §5.8 GNN/PPR (bài 9) + §5.10 MemGPT/Mem0/Zep (bài 7) — core cụm 2.790 | +1.700–2.100 | 16.600–20.000 |
+| 10 | **Mở rộng 6 — Silent Cascade + chốt chương**: §5.11 (bài 3) + §5.12 — core cụm 3.731 | +2.500–2.900 | **19.100–22.900** |
+| 11 | **Cổng sàn** + card-check vòng 2 + gap-scan 11 hệ + rà lặp chéo + probes: ĐO body — <18.000 → **đợt 11b 补 bắt buộc**; 18.000–19.100 → 补 nhẹ về đích thiết kế | +0 (hoặc 补) | **≥ 18.000 (sàn cứng)** |
+| 12 | Chốt chương: verify tổng thể, đo tỷ lệ cuối, commit, push, báo cáo TB kèm bảng đích/đạt từng mục + card 11 hệ | ±0 | 19.100–22.900+ |
 
-So sánh: ch#3 (Retrieval Units) 7 đợt; ch#2 (Fusion & Rerank) trước đó trải các vòng
-r4–r8. Chương này **9 đợt** — đúng dự đoán TB, vì 3 lý do định lượng + cấu trúc ở mục 3.
-KHÔNG có đợt xuất bản thử PDF/EPUB (giữ chỉ thị TB từ đợt 6 ch3).
+So v1: vẫn giữ nguyên khung quy trình đã chứng minh (card trước khi viết body · map-một-
+lần · rà biên tập viên · mở rộng theo cụm · gap-scan · chốt), thay 3 điểm theo khoán:
+**(a)** địch 12.900–14.200 → **18.000–21.000**; **(b)** 3 đợt mở rộng → **6 đợt** (mở
+rộng gần gấp đôi: v1 +8.300–9.800 → v2 +13.600–16.100); **(c)** thêm **cổng sàn cứng** ở
+đợt 11 — điểm khác biệt quản trị: ch1–4 để "nội dung quyết định" tự do trong band, ch5 sàn
+18.000 là ràng buộc tuyệt đối theo chỉ thị TB. KHÔNG đợt xuất bản thử PDF/EPUB (giữ chỉ
+thị TB từ đợt 6 ch3).
 
 ---
 
-## 2. SỐ LIỆU THỰC ĐO (căn cứ chia đợt)
+## 2. KHOÁN MỚI ĐỐI CHIẾU SỐ LIỆU THỰC ĐO
 
-### 2.1 Band giữ nguyên liệu 4 chương đã biên tập (đo lại 14/12, sau chương trình cards + 7H)
+### 2.1 Band chương trước — CHỈ CÒN GIÁ TRỊ THAM CHIẾU (đo lại 14/12)
 
 | chương | body (từ) | bài | core (từ) | toàn bộ (từ) | giữ core | giữ toàn bộ |
 |---|---|---|---|---|---|---|
@@ -41,264 +52,267 @@ KHÔNG có đợt xuất bản thử PDF/EPUB (giữ chỉ thị TB từ đợt 
 | Ch2 Fusion & Rerank | 11.321 | 11 | 19.583 | 24.070 | 57,8% | 47,0% |
 | Ch3 Retrieval Units | 12.346 | 10 | 22.795 | 28.323 | 54,2% | 43,6% |
 
-Band 3 chương chủ đề (bỏ ch0 tổng quan): **42,7–47,0% thước toàn bộ** và **53,9–57,8%
-thước core**. Đây là band "đủ cả số lượng lẫn chiều sâu" các chương trước đã đạt.
+Band 3 chương chủ đề cũ: 42,7–47,0% thước toàn bộ · 53,9–57,8% thước core — v1 đã chốt
+địch theo band này (44–46% toàn bộ = 12.900–14.200). **Khoán 18.000–21.000 chủ đích vượt
+band** (theo đúng chỉ thị TB "rơi rớt hơi nhiều"): ch5 triển khai gần trọn khối đặc thù
+11 bài thay vì chưng cất như ch1–3. Band giữ lại ở đây chỉ để biết ch5 vượt bao nhiêu và
+giải trình cuối chương.
 
-### 2.2 11 bài gốc ch5 → core/toàn bộ (nguyên liệu nặng NHẤT sách)
+### 2.2 Khoán → tỷ lệ giữ nguyên liệu
 
-| # | bài gốc (tên rút) | core | toàn bộ | cụm mở rộng |
+| mốc | body (từ) | % core (21.996) | % toàn bộ (30.054) | tính chất |
 |---|---|---|---|---|
-| 1 | Hierarchical Retrieval in RAG Systems (tổng quan tổ chức tri thức) | 1.971 | 2.585 | **A** |
-| 2 | Beyond Vector Search: Hippocampal Memory Indexing (HippoRAG 1) | 1.858 | 3.018 | **A** |
-| 3 | The Silent Cascade: Error Propagation in KG Construction | **3.731** | 4.831 | **C** |
-| 4 | GraphRAG Outperforming Flat Retrieval (hierarchical summarization) | 1.919 | 2.420 | **B** |
-| 5 | LazyGraphRAG: On-Demand Community Summarization | 1.780 | 2.481 | **B** |
-| 6 | LightRAG: GraphRAG Quality at a Fraction of the Cost | 1.778 | 2.096 | **B** |
-| 7 | Hierarchical Memory Systems: MemGPT/Letta, Mem0, Zep/Graphiti | 1.421 | 2.255 | **C** |
-| 8 | How RAPTOR's Recursive Summarization Tree Enhances Synthesis | 1.173 | 1.644 | **A** |
-| 9 | GNNs vs. Personalized PageRank in KG Retrieval | 1.369 | 2.442 | **C** |
-| 10 | HippoRAG 2: PageRank + Model Understanding (continual learning) | 1.728 | 2.144 | **A** |
-| 11 | SiReRAG: Multi-Resolution Retrieval | **3.268** | 4.138 | **B** |
-| | **TỔNG 11 bài** | **21.996** | **30.054** | A 6.730 · B 8.745 · C 6.521 |
+| **Sàn khoán** | **18.000** | **81,8%** | **59,9%** | CỨNG — không được xuống dưới |
+| Trần khoán | 21.000 | 95,5% | 69,9% | mềm — vượt được |
+| Đích thiết kế (băng 12 đợt) | 19.100–22.900 | 86,8–104,1% | 63,6–76,2% | sàn dư biên +1.100 |
+| Phân bổ 12 mục (mục 2.3) | 20.100–22.500 | 91–102% | 66,9–74,9% | tâm ~21.300 |
 
-So ch4 (Retrieval Units) lúc lên kế hoạch 11/12 (9 bài, core 21.434/26.933 — c4-plan-
-measure): ch5 core hơn +562, toàn bộ hơn +3.121; 2 bài đơn lẻ (Silent Cascade 3.731 ·
-SiReRAG 3.268) lớn hơn mọi bài ch4 từng có. Trong 11 bài có
-**201 lượt trích** (References từng bài) — sau gộp trùng lặp ước 25–35 nguồn mới ([97]+).
+Ghi chú tính khả thi: body > core là bình thường ở mức triển khai trọn — văn body gồm
+nội dung đặc thù chuyển ngữ + văn kết nối của sách (mở mục, so sánh chéo hệ, transition
+Intervention Map), nên mỗi khối nguồn 100 từ thường ra 90–120 từ body. Mức 81,8–95,5%
+core tương ứng triển khai ~75–85% khối đặc thù mỗi bài + ~10–15% văn kết nối — **không
+cần nguồn mới nào ngoài 11 bài đã có**; độ phủ tăng chứ nguyên liệu không đổi.
 
-### 2.3 Mốc khôi phục để vào band
+### 2.3 Phân bổ đích 12 mục (căn cắt theo core từng bài — đây là đích CHIỀU SÂU từng hệ)
 
-- Mốc 44% thước toàn bộ: body ≈ **13.224** từ · mốc 46%: ≈ **13.825**
-- Mốc 54% thước core: body ≈ **11.878** · mốc 58%: ≈ **12.758**
-- Đích kế hoạch: **12.900–14.200 từ** (band hai thang giao nhau, giải trình lệch theo
-  nguyên tắc "nội dung quyết định" như ch4 kết thúc 40,8%).
-- So công suất 1 đợt đã kiểm chứng: mở rộng ch3 đợt 5 khôi phục +4.110; ch4 đợt 5/6 mỗi
-  đợt +3.700-4.100. Từ body v0 ~6.000 cần mở rộng +7.000–8.300 → **3 đợt mở rộng mỗi
-  đợt +2.400–3.700** (nội mỗi đợt ≤ mức đã chạy, dự phòng trượt số không tái diễn sự cố
-  rollback ch3).
+| mục | hệ chủ đạo (bài nuôi) | core | đích cuối (từ) | ~% core |
+|---|---|---|---|---|
+| §5.1 | Tổng quan hierarchical retrieval (bài 1) | 1.971 | 1.900–2.100 | 96–107% |
+| §5.2 | RAPTOR (bài 8) | 1.173 | 1.100–1.300 | 94–111% |
+| §5.3 | HippoRAG 1 (bài 2) | 1.858 | 1.650–1.850 | 89–99% |
+| §5.4 | GraphRAG (bài 4) | 1.919 | 1.650–1.850 | 86–96% |
+| §5.5 | LightRAG (bài 6) | 1.778 | 1.500–1.700 | 84–96% |
+| §5.6 | LazyGraphRAG (bài 5) | 1.780 | 1.500–1.700 | 84–96% |
+| §5.7 | SiReRAG + RAG-Star/O1Replicant/KARP (bài 11) | 3.268 | 2.900–3.100 | 89–95% |
+| §5.8 | GNN vs PPR chọn subgraph (bài 9) | 1.369 | 1.200–1.400 | 88–102% |
+| §5.9 | HippoRAG 2 (bài 10) | 1.728 | 1.550–1.750 | 90–101% |
+| §5.10 | MemGPT/Letta · Mem0 · Zep/Graphiti (bài 7) | 1.421 | 1.250–1.450 | 88–102% |
+| §5.11 | Silent Cascade (bài 3) | 3.731 | 3.400–3.600 | 91–97% |
+| §5.12 | Chốt + transition ch6 | — | 500–700 | — |
+| | **TỔNG** | **21.996** | **20.100–22.500** | ~91–102% |
 
-### 2.4 Mật độ hệ RAG (đếm tên trong 11 bài — thước "nhiều hệ")
+Cơ chế đạt độ sâu: mỗi bài gốc có ~8 heading con → mỗi heading có cụm `###` tương ứng
+trong body **≥150–250 từ khi nguồn hỗ trợ** (ước ~85–95 khối ### toàn chương), mọi con số
+đặc thù + bảng + trace của bài có mặt và đã đối chiếu; các mục §5.7/§5.11 dài nhất chương
+vì 2 bài trục (3.268/3.731) phải triển khai gần trọn — đúng yêu cầu "đủ cả số lượng lẫn
+chiều sâu" cho hệ lớn, hệ nhỏ có mục/đoạn đúng mức nguồn.
 
-GraphRAG 106 · SiReRAG 100 · HippoRAG 57 (bài 10: 32 · bài 7: 14 · bài 9: 11 — bài 2
-dùng khái niệm hippocampal memory indexing, không gọi tên hệ) · RAPTOR 48 · GNN 47 ·
-LightRAG 45 · PageRank 40 · LazyGraphRAG 29 · MemGPT/Letta 7+7 · Mem0 7 ·
-Zep/Graphiti 6+6 · Leiden 5 · community detection 9 · Personalized PageRank 16 ·
-GRAG 15 · Random Walk 3. **11 hệ chính** (mỗi hệ gắn 1 bài chủ đề riêng) + hệ phụ/hiện
-tượng: GRAG, RAG-Star, O1Replicant, KARP (3 pipeline của SiReRAG), Leiden, Letta,
-Graphiti, community detection, PPR. Đây là chương có nhiều hệ chính nhất từ trước đến
-nay (ch2 9 hệ · ch3 9 hệ · ch5 11 hệ) — căn cứ trực tiếp cho 9 đợt.
+### 2.4 Mật độ hệ + phân tầng xử lý (thước "một loạt hệ lớn nhỏ")
+
+Đếm tên trong 11 bài: GraphRAG 106 · SiReRAG 100 · HippoRAG 57 · RAPTOR 48 · GNN 47 ·
+LightRAG 45 · PageRank 40 · LazyGraphRAG 29 · MemGPT/Letta 7+7 · Mem0 7 · Zep/Graphiti
+6+6 · PPR 16 · GRAG 15 · community detection 9 · Leiden 5 · Random Walk 3.
+
+| tầng | hệ | mức xử lý ở ch5 |
+|---|---|---|
+| **Card chính (11 hệ)** | RAPTOR · HippoRAG 1 · HippoRAG 2 · GraphRAG · LightRAG · LazyGraphRAG · SiReRAG · GNN-vs-PPR subgraph · MemGPT/Letta · Mem0 · Zep/Graphiti | mục § riêng + card 15 ô (system-cards-checklist.md) mức **3** hoặc ô N hợp lệ; đích từ theo bảng 2.3 |
+| **Tầng đoạn (hệ phụ có nguồn trong 11 bài)** | GRAG (15 nhắc) · RAG-Star · O1Replicant · KARP (3 pipeline SiReRAG) · Leiden/community detection · PPR · Random Walk · Letta · Graphiti | mức tối đa nguồn cho phép theo checklist ("hệ phụ ít nhất đủ các mục nguồn còn hỗ trợ"): 1–5 câu đến 1 đoạn cơ chế đầy đủ, nằm đúng mục chủ đề (GRAG §5.4/§5.6 · pipeline §5.7 · Leiden §5.4–5.6 · PPR/Random Walk §5.8/§5.9 · Letta/Graphiti §5.10) |
+| **Tầng tham chiếu (không lặp chương khác)** | STAR-RAG [6] · TriRAG · KG-Anchored · Talk2Doc · ToG 2.0 · Document GraphRAG · HybridRAG · CommunityKG-RAG · mmRAG · GraphRAG-ch0-brief | giữ nguyên tham chiếu ngắn hiện có; card chính nằm chương cũ/ch0 — rà lặp chéo đợt 11 |
 
 ---
 
-## 3. VÌ SAO 9 ĐỢT — 3 LUẬN ĐIỂM
+## 3. VÌ SAO 12 ĐỢT — 4 LUẬN ĐIỂM
 
-1. **Định lượng:** cần viết mới 12.900–14.200 từ (bắt đầu từ 0). Chia 2 giai đoạn tự
-   nhiên: biên tập hợp nhất (đợt 2, ~6.000 từ — công suất đợt 1 của ch3/ch4 đã chạy thực
-   tế) + mở rộng +7.000–8.300. Phần mở rộng lớn hơn ch4 (+8.300) đã phải tách 2 đợt → ch5
-   tách **3** đợt, mỗi đợt ≤3.700 từ — dưới mức +4.110 đã chứng minh, giữ khối verify +
-   đánh số mỗi đợt trong tầm soát.
-2. **Cấu trúc chất liệu tách 3 cụm tự nhiên gần độc lập:** cụm A = summary trees + dòng
-   HippoRAG (bài 1+8+2+10, core 6.730 — cây tóm tắt · memory indexing · PPR · HippoRAG 2);
-   cụm B = họ GraphRAG (bài 4+6+5+11, core 8.745 — community detection · cost-quality ·
-   on-demand · multi-resolution); cụm C = chọn subgraph + memory hierarchies + error
-   propagation (bài 9+7+3, core 6.521). Ba cụm không đè chất liệu lên nhau; mỗi cụm
-   có "bài trục" đủ lớn (B có SiReRAG 3.268; C có Silent Cascade 3.731).
-3. **Chuẩn card 15 điểm tăng khối việc có hệ thống:** 11 hệ chính cần card nội bộ 15 ô
-   TRƯỚC khi viết body (quy trình chương 5+, cards-program-plan mục 7) — thêm đợt 1
-   riêng (khuôn Phase 0: 45 hệ × 26 bài đã mất trọn 1 phiên; ch5 11 hệ × 11 bài vừa
-   khớp 1 phiên) và đợt 8 card-check + rà lặp chéo riêng (khuôn Phase 7 thu nhỏ).
-   Không phát minh quy trình mới — mọi bước theo khuôn đã chạy (Phase 0 · c4 đợt 4-6 ·
-   Phase 7 · 7H).
+1. **Định lượng buộc tách 6 đợt mở rộng.** Khoán đòi mở rộng +13.600–16.100 trên nền
+   skeleton ~6.000 (v1 chỉ +8.300–9.800). Công suất 1 đợt đã kiểm chứng: ch3 từng +4.110
+   nhưng tái diễn sự cố rollback; ch4 đợt 5/6 chạy +3.700–4.100; kế hoạch an toàn đặt
+   trần **≤3.500/đợt**. 13.600 / 3.500 = 3,9 → tối thiểu 4; chốt **6 đợt** (+1.700 đến
+   +3.500, trung bình ~2.300–2.700) để mỗi cụm chất liệu gói trọn 1 phiên, có biên thở
+   cho verify + đánh số + commit, không đè 3 bài trục vào cùng đợt (rủi ro "quá tải ngữ
+   cảnh dẫn thiếu sót" — bài học Phase 0).
+2. **6 cụm tách theo cặp bài tự nhiên, không đè chất liệu:** (1) bài 1+8 — cây tổ chức &
+   đệ quy; (2) bài 2+10 — dòng HippoRAG v1→v2 (viết 2 mục §5.3/§5.9 chung 1 phiên để so
+   sánh 2 thế hệ trọn vẹn); (3) bài 4+6+5 — họ GraphRAG theo trục giá-trị/hoá đơn, 3 bài
+   cỡ trung chia đều +1.000–1.200/mục; (4) bài 11 — SiReRAG + 3 pipeline con; (5) bài 9+7
+   — hai bài "so sánh chọn cơ chế" (GNN vs PPR · MemGPT vs Mem0 vs Zep) đúng tính chất
+   cặp; (6) bài 3 — Silent Cascade, bài lớn nhất chương, viết mục dài nhất kèm §5.12 chốt.
+   Tổng 6 cụm = đúng 21.996 core, không bài nào bị xẻ giữa.
+3. **Chuẩn card 15 điểm giữ khuôn v1:** card nội bộ TRƯỚC khi viết body (đợt 1 — quy trình
+   chương 5+, cards-program-plan mục 7); viết theo card ngay vòng đầu (đợt 2); mở rộng
+   theo ô F của từng cụm (đợt 5–10); gap-scan + card-check vòng 2 (đợt 11). Không phát
+   minh quy trình mới — mọi bước theo khuôn đã chạy (Phase 0 · c4 đợt 4-6 · Phase 7 · 7H).
+4. **Cổng sàn là điểm kiểm soát mới buộc phải có:** vì sàn 18.000 cứng, đợt 11 đo body
+   trước khi chốt — thiếu là 衜 (đợt 11b, 1 phiên riêng từ worklist còn lại) chứ không
+   để hụt sàn rồi giải trình. Đây là khác biệt quản trị so với ch1–4 ("nội dung quyết
+   định" tự do trong band).
 
 **Phương án đã cân nhắc và loại:**
-- *7 đợt (khuôn ch4, mở rộng 2 đợt ~+4.100 mỗi đợt):* phải ghép 2 trong 3 cụm mỗi đợt
-  (ví dụ B 8.745 + A 6.730 chôn chung), mỗi đợt chạm 7–8 hệ card — quá tải ngữ cảnh 1
-  phiên, đúng rủi ro TB đã cảnh báo từ Phase 0 ("Phase nào vượt band >1,5 lần → tách tiếp").
-- *11 đợt (mở rộng 5 đợt ~+1.700):* mỗi đợt quá nhỏ, chi phí verify trung gian + commit
-  + báo cáo tăng không tương xứng; cụm chất liệu không tách được 5.
-- *Gộp đợt 4 vào đợt 2 (rà biên tập viên ngay khi viết):* rà phải đối chiếu body HOÀN
-  TẤT với nguyên liệu — viết + rà cùng phiên là đúng nguyên nhân gây lối "quá tải ngữ
-  cảnh dẫn thiếu sót" TB đã chốt từ Phase 0.
+- *9 đợt (v1):* địch 12.900–14.200 < sàn khoán 18.000 → loại trực tiếp theo chỉ thị.
+- *10 đợt (mở rộng 5 đợt ~+2.700–3.200):* buộc ghép 2 cụm có bài trục — hoặc họ GraphRAG
+  5.477 core + SiReRAG 3.268 core chạm ~8.700 core/phiên, hoặc HippoRAG + Silent Cascade
+  ~7.300 — đúng rủi ro quá tải Phase 0 đã cảnh báo.
+- *14+ đợt (mở rộng 8 đợt ~+1.700):* mỗi đợt lép, chi phí verify + commit + báo cáo tăng
+  không tương xứng; v1 từng loại phương án 11 đợt vì lý do này — v2 khác ở chỗ TỔNG khối
+  mở rộng tăng 1,64× nên 6 đợt vẫn đày phiên (trung bình +2.300–2.700 ≈ bằng đợt mở rộng
+  của chính v1), số đợt tăng vì khối việc tăng, không phải cắt nhỏ cho có.
+- *Nâng skeleton đợt 2 lên 7.500–8.500 để bớt đợt mở rộng:* đợt 1 các chương cũ đã chạy
+  ~5.500–6.500 là trần ổn định của 1 phiên viết mới + verify; cố viết dày hơn vòng đầu
+  đúng lối "viết mỏi rồi vá" mà chương 5 đang bỏ đi.
 
 ---
 
-## 4. CẤU TRÚC 12 MỤC ĐỀ XUẤT (bài → mục, chuẩn giọng heading sách)
+## 4. CẤU TRÚC 12 MỤC (giữ nguyên v1 — chuẩn giọng heading sách)
 
-Mọi chương cũ mở bằng mục "The X Problem", khép bằng "The Rest of the Intervention Map";
-mục hệ theo khuôn "Tên hệ: phụ đề cơ chế". 11 bài → 12 mục (bài 3 Silent Cascade tách
-thành mục riêng trước chốt; §5.12 là mục chốt):
-
-| mục | heading đề xuất | bài nuôi | core |
-|---|---|---|---|
-| §5.1 | The Structure Problem: When Flat Retrieval Runs Out of Organisation | 1 | 1.971 |
-| §5.2 | Summary Trees: RAPTOR and Recursive Abstraction | 8 | 1.173 |
-| §5.3 | HippoRAG: Memory Indexing for Multi-Step Queries | 2 | 1.858 |
-| §5.4 | GraphRAG: Communities and Global Sensemaking | 4 | 1.919 |
-| §5.5 | LightRAG: Graph Quality Without the Indexing Bill | 6 | 1.778 |
-| §5.6 | LazyGraphRAG: Community Summarisation on Demand | 5 | 1.780 |
-| §5.7 | SiReRAG: Multi-Resolution Retrieval | 11 | 3.268 |
-| §5.8 | Choosing the Subgraph: GNNs or Personalized PageRank | 9 | 1.369 |
-| §5.9 | HippoRAG 2: PageRank Meets Model Understanding | 10 | 1.728 |
-| §5.10 | Memory Hierarchies: MemGPT, Mem0, Zep and the Long Conversation | 7 | 1.421 |
-| §5.11 | The Silent Cascade: Error Propagation in Automatic Graph Construction | 3 | 3.731 |
-| §5.12 | The Rest of the Intervention Map | (chốt + transition sang ch6) | — |
-
-Thứ tự logic: vấn đề tổ chức (§5.1) → cây (§5.2) → đồ thị + PPR (§5.3) → họ GraphRAG
-(§5.4–5.7) → so sánh cơ chế chọn subgraph (§5.8) → nâng cấp HippoRAG 2 (§5.9) → ứng
-dụng phân cấp vào bộ nhớ (§5.10) → giới hạn chung của tự động hoá đồ thị (§5.11) →
-chốt mở sang ch6 "khi cấu trúc sai, sửa ở đâu" (Self-Reflection & Error Correction —
-transition tự nhiên đã được ch0 §1.8 hứa: "Chapter 5 organises knowledge into summary
-trees and graphs; Chapter 6 lets the system reflect").
+Mở "The Structure Problem", khép "The Rest of the Intervention Map"; thứ tự: vấn đề tổ
+chức (§5.1) → cây (§5.2) → đồ thị + PPR (§5.3) → họ GraphRAG (§5.4–5.7) → chọn subgraph
+(§5.8) → HippoRAG 2 (§5.9) → bộ nhớ phân cấp (§5.10) → giới hạn tự động hoá đồ thị
+(§5.11) → chốt mở sang ch6 Self-Reflection (transition ch0 §1.8 đã hứa). Bảng bài→mục,
+heading đề xuất và đích từ từng mục: xem bảng 2.3 ở trên (v1 §4 nay gộp vào 2.3).
 
 ---
 
-## 5. CHI TIẾT 9 ĐỢT
+## 5. CHI TIẾT 12 ĐỢT
 
-### ĐỢT 1 — Rà nguyên liệu + card nội bộ + worklist (khuôn Phase 0 thu nhỏ)
-- Đọc đủ **11 bài gốc** (core 21.996 — dump `c5-r0-dump.mjs` khuôn c4-dump-articles.ts,
-  backup trước mọi ghi DB).
-- Lập **card nội bộ 15 ô × 11 hệ chính** (khuôn cards-internal.md phần ch5, quy ước
-  F/K/P/N/X): RAPTOR · HippoRAG 1 · HippoRAG 2 · GraphRAG · LightRAG · LazyGraphRAG ·
-  SiReRAG · GNN-subgraph-selection · MemGPT/Letta · Mem0 · Zep/Graphiti. Mỗi ô: trích
-  nguyên văn + vị trí bài, hoặc "nguồn không hỗ trợ" (không bịa — nguyên tắc TB).
-- **Hệ phụ/hiện tượng** mức tối đa nguồn: GRAG · RAG-Star · O1Replicant · KARP (3
-  pipeline SiReRAG) · Leiden/community detection · Random Walk · PPR.
-- **Cross-chapter quyết định trước** (tránh lặp khi viết): GraphRAG card CHÍNH ch5
-  (ch0 giữ brief + tham chiếu — đã ghi sẵn trong cards-internal); LazyGraphRAG nâng từ
-  mức 1 (W10 Phase 1 bỏ vì 0 evidence — nay CÓ bài gốc riêng 1.780 từ: 29 nhắc); RAPTOR/
-  HippoRAG forward-ref ch0 → card chính ch5; STAR-RAG · ToG 2.0 · CommunityKG-RAG ·
-  HybridRAG · Document GraphRAG · KG-Anchored · Talk2Doc · TriRAG chỉ tham chiếu ngắn
-  (card chính chương cũ đã có); SiReRAG-RAG-Star/O1Replicant/KARP chỉ trong §5.7.
-- Sinh **worklist chèn chi tiết** (khuôn c4-r4-restore-candidates.md): từng mục — vị
-  trí (§ + câu mốc), nội dung bổ sung (tiêu chí card nào), nguồn (bài/refs), ước từ —
-  tách sẵn theo 3 cụm A/B/C cho đợt 5/6/7.
-- Sản phẩm: `cards-internal.md` phần ch5 + `c5-r0-worklist.md` + band chốt từng đợt.
-  KHÔNG đụng DB body.
+### ĐỢT 1 — Rà nguyên liệu + card nội bộ + worklist gắn đích (khuôn Phase 0 thu nhỏ)
+- Đọc đủ 11 bài gốc (core 21.996 — dump `c5-r0-dump.mjs` khuôn c4-dump-articles.ts, backup
+  trước mọi ghi DB).
+- Lập **card nội bộ 15 ô × 11 hệ chính** (khuôn cards-internal.md, quy ước F/K/P/N/X):
+  RAPTOR · HippoRAG 1 · HippoRAG 2 · GraphRAG · LightRAG · LazyGraphRAG · SiReRAG ·
+  GNN-subgraph-selection · MemGPT/Letta · Mem0 · Zep/Graphiti. Mỗi ô: trích nguyên văn +
+  vị trí bài, hoặc "nguồn không hỗ trợ" (không bịa).
+- Hệ phụ tầng đoạn (mục 2.4): GRAG · RAG-Star · O1Replicant · KARP · Leiden/community
+  detection · PPR · Random Walk — ghi mức tối đa nguồn.
+- Cross-chapter quyết định trước: GraphRAG card CHÍNH ch5 (ch0 giữ brief); LazyGraphRAG
+  nâng từ mức 1 (nay có bài gốc riêng 1.780 từ); RAPTOR/HippoRAG forward-ref ch0 → card
+  chính ch5; STAR-RAG/TriRAG/KG-Anchored/Talk2Doc/ToG 2.0/Document GraphRAG giữ card
+  chương cũ; RAG-Star/O1Replicant/KARP chỉ trong §5.7.
+- Sinh worklist `c5-r0-worklist.md` khuôn c4-r4-restore-candidates.md nhưng **gắn đích từ
+  từng khối** (mỗi heading con 11 bài → cụm ### đích + ước từ, tổng khớp bảng 2.3), tách
+  sẵn 6 cụm cho đợt 5–10; chừa mục "dự trữ 补" cho đợt 11b (khối đặc thù nguồn còn dư
+  sau khi phân bổ — ưu tiên con số/bảng/trace chưa dùng).
+- Sản phẩm: cards-internal phần ch5 + worklist. KHÔNG đụng DB body.
 
 ### ĐỢT 2 — Biên tập hợp nhất 11 bài → body 12 mục (khuôn ch3/ch4 đợt 1)
-- Viết body §5.1–§5.12 **theo card** (khác ch3/ch4: viết mỏi rồi mở rộng — ch5 viết đủ
-  mọi tiêu chí nguồn hỗ trợ NGAY vòng đầu, hệ phụ tối thiểu 1–2 câu cơ chế).
-- 100% trích từ nguyên liệu 11 bài + tái dùng nguồn sẵn [1]–[96] khi trùng (RAPTOR
-  [kèm ref sẵn], GraphRAG forward-ref ch0, STAR-RAG [6]…); nguồn mới đánh số tạm
-  `{{ch5-n}}` — **chưa** chạm [97]+ (tránh xung đột, map một lần đợt 3).
-- Ghi DB: `c5-r1-finalize.mjs` guard idempotent + backup + rollback (khuôn ch3-r5).
-- Văn phong: khuôn mục 6 cards-program-plan (đọc 2 câu trước/sau, câu mở nối ngữ nghĩa,
-  không mở bằng nhãn, English toàn văn, 0 ký tự Việt/CJK).
-- Đích: body ~5.500–6.500 từ · 12 mục liền mạch · Appendix ch5 dựng chú giải nguồn mới.
+- Viết §5.1–§5.12 **theo card**: mọi ô nguồn hỗ trợ có baseline ≥1 câu đúng mức ngay vòng
+  đầu; hệ phụ tầng đoạn đạt mức câu cơ chế; 12 mục liền mạch.
+- Đích 5.500–6.500 từ. 100% trích từ nguyên liệu 11 bài + tái dùng [1]–[96] khi trùng;
+  nguồn mới đánh số tạm `{{ch5-n}}` — chưa chạm [97]+.
+- Ghi DB: `c5-r1-finalize.mjs` guard idempotent + backup + rollback (khuôn c3-r5).
+  Văn phong mục 6 cards-program-plan; English toàn văn; 0 ký tự Việt/CJK.
 
-### ĐỢT 3 — Chốt đánh số References + Appendix (khuôn ch4 đợt 2)
-- Gộp trùng 201 lượt trích → ước 25–35 nguồn mới → đánh **[97]+ liên tục**, đồng bộ
-  References + chú giải Appendix + body trong MỘT lần ghi (khuôn map-một-lần
-  `c3-r5-finalize.ts` — bài học rollback ch3).
-- Verify: đánh số liên tục toàn sách không trùng thiếu · 0 trích treo · mọi chú giải
-  khớp mục (khuôn cards-r7-verify A mở rộng số lượng).
+### ĐỢT 3 — Chốt đánh số [97]+ map MỘT lần (khuôn ch4 đợt 2 · c3-r5-finalize)
+- Gộp trùng 201 lượt trích → 25–35 nguồn mới → đánh [97]+ liên tục, đồng bộ References +
+  Appendix + body trong MỘT lần ghi. Verify: đánh số liên tục toàn sách, 0 trích treo,
+  chú giải khớp.
 
 ### ĐỢT 4 — Rà biên tập viên toàn văn (khuôn ch4 đợt 4)
-- Đối chiếu body với TỪNG bài trong 11 bài (worklist theo bài, ưu tiên C/V/T — content
-  đặc thù / con số / table); dự kiến **~45–65 mục** (ch4: 42 mục/9 bài).
-- Rà mọi con số (khuôn c3-r4-numcheck.mjs) — có lỗi số học → vá DB kèm guard.
-- Card-check vòng 1: 11 hệ chính — ô F của card đợt 1 nào thiếu trong body → ghi vào
-  worklist mở rộng đúng cụm.
-- Soát chuyển tiếp ch4→ch5 (đã có "…from RAPTOR's recursive abstraction upward") và
-  ch5→ch6 trong §5.12.
+- Đối chiếu body HOÀN TẤT với TỪNG bài trong 11 bài — nay chuẩn đối chiếu là **đích bảng
+  2.3**, không phải band cũ; dự kiến ~60–85 mục (v1: 45–65).
+- Rà mọi con số (c3-r4-numcheck.mjs khuôn); card-check vòng 1: ô F nào thiếu → ghi
+  worklist đúng cụm mở rộng; soát transition ch4→ch5 và §5.12→ch6.
 
-### ĐỢT 5 — Mở rộng A: summary trees & dòng HippoRAG (cụm core 6.730)
-- Bài 1 (1.971) → giãn §5.1: cơ chế hierarchical retrieval, tree depth, domain, multi-
-  hop, privacy/implementation, future · bài 8 (1.173) → §5.2: cây đệ quy RAPTOR,
-  query-focused synthesis, so sánh flat, emerging alternatives · bài 2 (1.858) → §5.3:
-  hippocampal indexing, PPR trong memory, multi-step perf, index construction cost,
-  controversies · bài 10 (1.728) → §5.9: cơ chế PageRank + model understanding,
-  trade-offs, so HippoRAG 1, non-parametric continual learning, limitations.
-- Kèm các cụm ### con theo heading bài gốc (bài 1 có 8 heading, bài 2 có 8…).
-- Đích: +2.700–3.200 từ (cụm A = 30,6% core).
+### ĐỢT 5 — Mở rộng 1: cây tóm tắt (§5.1 + §5.2 · core 3.144)
+- Bài 1 → §5.1: cơ chế hierarchical retrieval, tree depth, domain, multi-hop, privacy/
+  implementation, future — đủ 8 heading gốc. Bài 8 → §5.2: cây đệ quy RAPTOR, query-
+  focused synthesis, so sánh flat, emerging alternatives.
+- Đích +2.200–2.600 (§5.1 lên ~1.900–2.100 · §5.2 lên ~1.100–1.300).
 
-### ĐỢT 6 — Mở rộng B: họ GraphRAG (cụm core 8.745 — nặng nhất)
-- Bài 4 (1.919) → §5.4: giới hạn flat, multi-stage process, global sensemaking, cost vs
-  performance, debates · bài 6 (1.778) → §5.5: two-tier (low/high level), hybrid
-  retrieval, critical thresholds, cost-quality · bài 5 (1.780) → §5.6: on-demand
-  community summarization, performance optimization, failure scenarios, so sánh truyền
-  thống · bài 11 (3.268) → §5.7: multi-resolution architecture, mechanistic advantages,
-  comparative knowledge, so sánh non-tree RAG (kèm RAG-Star/O1Replicant/KARP mức nguồn).
-- Đích: +3.200–3.700 từ (cụm B = 39,8% core — 2 bài trục lớn).
+### ĐỢT 6 — Mở rộng 2: dòng HippoRAG (§5.3 + §5.9 · core 3.586)
+- Bài 2 → §5.3: hippocampal indexing, PPR trong memory, multi-step perf, index
+  construction cost, controversies. Bài 10 → §5.9: PageRank + model understanding,
+  trade-offs, so HippoRAG 1 (viết chung phiên để so 2 thế hệ trọn), non-parametric
+  continual learning, limitations.
+- Đích +2.200–2.600 (§5.3 ~1.650–1.850 · §5.9 ~1.550–1.750).
 
-### ĐỢT 7 — Mở rộng C: subgraph, memory, Silent Cascade (cụm core 6.521)
-- Bài 9 (1.369) → §5.8: GNN subgraph selection, ưu thế so PPR, cost thresholds, hybrid ·
-  bài 7 (1.421) → §5.10: evolution LLM memory, hierarchical organization, khác nhau
-  MemGPT/Letta · Mem0 · Zep/Graphiti, single-user suitability · bài 3 (3.731) → §5.11:
-  challenge error propagation, mechanisms, temporal-causal consistency, hybrid
-  verification, controversies, future — bài lớn nhất chương, mục §5.11 sẽ dài nhất.
-- Đích: +2.400–2.900 từ (cụm C = 29,6% core).
+### ĐỢT 7 — Mở rộng 3: họ GraphRAG (§5.4 + §5.5 + §5.6 · core 5.477 — nặng nhất)
+- Bài 4 → §5.4: giới hạn flat, multi-stage process, global sensemaking, cost vs
+  performance, debates. Bài 6 → §5.5: two-tier, hybrid retrieval, critical thresholds,
+  cost-quality. Bài 5 → §5.6: on-demand community summarization, performance
+  optimization, failure scenarios, so sánh truyền thống. Kèm GRAG + Leiden/community
+  detection mức tầng đoạn đúng vị trí.
+- Đích +3.100–3.500 (mỗi mục +1.000–1.200 — 3 bài cỡ trung, không quá trần 3.500).
 
-### ĐỢT 8 — Card-check + rà lặp chéo + probes chống tụt (khuôn Phase 7 thu nhỏ)
-- Rerun gap-scan ch5 (±700 + cấp mục §): 11 hệ chính mức **3** hoặc ô N hợp lệ — không
-  hệ nào tụt sau giãn; đối chiếu trước/sau card nội bộ (khuôn cards-r7-gapdiff).
-- Rà lặp chéo: shingle 10-từ ch5 × ch0–ch3 (GraphRAG xuất hiện cả ch0 — ch0 giữ brief,
-  cụm nguyên văn chỉ 1 lần ở card chính ch5; STAR-RAG 28%/22% tiền lệ Phase 7; TriRAG/
-  KG-Anchored/Talk2Doc tham chiếu không lặp attribution).
-- Probes chống tụt: mọi mảnh chèn đợt 2–7 còn đúng 1 lần (khuôn cards-r7-verify C).
-- Vá lặp nếu có (guard idempotent + backup + rollback, khuôn cards-r7-patch).
+### ĐỢT 8 — Mở rộng 4: SiReRAG (§5.7 · core 3.268)
+- Bài 11 → §5.7: multi-resolution architecture, mechanistic advantages, comparative
+  knowledge, so sánh non-tree RAG; 3 pipeline RAG-Star/O1Replicant/KARP mỗi pipeline 1
+  đoạn cơ chế (mục 2.4 tầng đoạn).
+- Đích +1.900–2.400 (§5.7 lên ~2.900–3.100 — mục dài thứ nhì chương).
 
-### ĐỢT 9 — Chốt chương
-- Verify tổng thể khuôn chốt 8 bước (refs liên tục · 0 trích treo toàn chương · chú
-  giải khớp · render marked sạch · 0 ký tự Việt/CJK · 12 mục §5.1–5.12 nguyên vẹn · số
-  từ cuối · preface/thương hiệu không đụng).
-- Đo lại tỷ lệ giữ nguyên liệu (đích 43–47% toàn bộ; lệch → giải trình theo nguyên tắc
-  "nội dung quyết định" như ch4).
-- KHÔNG xuất bản thử PDF/EPUB (giữ chỉ thị TB). Commit tư liệu toàn chương + push
-  origin + xác minh GitHub API + báo cáo TB kèm bảng card 11 hệ trước/sau.
+### ĐỢT 9 — Mở rộng 5: chọn cơ chế + bộ nhớ phân cấp (§5.8 + §5.10 · core 2.790)
+- Bài 9 → §5.8: GNN subgraph selection vs PPR, precision-computational trade-offs, cost
+  thresholds, hybrid. Bài 7 → §5.10: evolution LLM memory, hierarchical organization,
+  khác nhau MemGPT/Letta · Mem0 · Zep/Graphiti, single-user suitability (bài 7 vốn so
+  sánh với HippoRAG — bắt cầu §5.3/§5.9).
+- Đích +1.700–2.100 (§5.8 ~1.200–1.400 · §5.10 ~1.250–1.450).
 
----
+### ĐỢT 10 — Mở rộng 6: Silent Cascade + chốt (§5.11 + §5.12 · core 3.731)
+- Bài 3 → §5.11: challenge error propagation, mechanisms, temporal-causal consistency,
+  hybrid verification, controversies, future — bài lớn nhất chương, mục dài nhất
+  (3.400–3.600). §5.12 → chốt Intervention Map + transition ch6, mở rộng lên 500–700.
+- Đích +2.500–2.900. **Sau đợt này body phải ≥ 19.100** (băng kế hoạch; sàn khoán 18.000
+  vẫn được cổng đợt 11 bảo hộ).
 
-## 6. CÁCH ĐẢM BẢO "ĐỦ 15 CARD MỌI HỆ" (chuẩn system-cards-checklist.md)
+### ĐỢT 11 — CỔNG SÀN + card-check vòng 2 + rà lặp chéo + probes (khuôn Phase 7 thu nhỏ)
+- **Cổng sàn:** đo body — <18.000 → **đợt 11b 补 bắt buộc** (1 phiên riêng, chèn khối dự
+  trữ worklist theo đúng quy trình guard + verify, đích đưa về ≥19.000); 18.000–19.100 →
+  衜 nhẹ về đích thiết kế. Không đóng chương khi dưới sàn — ràng buộc tuyệt đối.
+- Gap-scan 11 hệ (±700 + cấp mục §): mức 3 hoặc N hợp lệ, không hệ tụt sau giãn.
+- Rà lặp chéo ch0–ch3 (shingle 10-từ; GraphRAG ch0 giữ brief; STAR-RAG [6] tiền lệ
+  Phase 7; TriRAG/KG-Anchored/Talk2Doc tham chiếu không lặp attribution).
+- Probes chống tụt: mọi mảnh đợt 2–10 còn đúng 1 lần. Vá lặp nếu có (guard + backup +
+  rollback, khuôn cards-r7-patch).
 
-1. **Lập trước**: đợt 1 dựng card nội bộ 15 ô × 11 hệ chính từ nguyên liệu 11 bài — ô
-   rỗng vì nguồn → ghi "nguồn không hỗ trợ" để verify sau không đòi (bài học Phase 0:
-   LazyGraphRAG bị bỏ W10 vì 0 evidence ở 26 bài CŨ — nay có bài gốc riêng nên chính
-   thức vào diện card chính).
-2. **Viết theo card**: đợt 2 mọi tiêu chí nguồn còn hỗ trợ có nội dung tương xứng tại
-   mục chủ đề ngay vòng đầu (mục 7 quy trình chương 5+ — ch5 là chương đầu áp dụng đầy
-   đủ "viết theo card từ đầu" thay vì "viết mỏi rồi vá card" như ch0–3).
-3. **Kiểm 3 lớp**: card-check vòng 1 (đợt 4) → đối chiếu worklist 3 cụm khi mở rộng
-   (đợt 5–7) → gap-scan chốt + phân loại ô N (đợt 8). Mức đích: 11 hệ chính mức 3;
-   hệ phụ (GRAG, RAG-Star, O1Replicant, KARP, Leiden, Letta, Graphiti) mức 1–2 câu
-   cơ chế đúng mức nguồn.
-4. **Cross-chapter không lặp**: mỗi mảng card viết đúng 1 lần tại mục chủ đề ch5; mọi
-   lần nhắc ở chương khác giữ nguyên tham chiếu ngắn hiện có (GraphRAG ch0 brief —
-   đã ghi "card sâu ch5"; STAR-RAG, TriRAG, KG-Anchored, Talk2Doc, ToG 2.0, Document
-   GraphRAG giữ card chính chương cũ).
-5. **Không đụng đánh số cũ**: 100% tái dùng [1]–[96]; nguồn mới chỉ vào khi nguyên
-   liệu 11 bài thực sự cần → dồn [97]+ một lần duy nhất (đợt 3).
+### ĐỢT 12 — Chốt chương
+- Verify tổng thể khuôn chốt 8 bước (refs liên tục · 0 trích treo · chú giải khớp ·
+  render marked sạch · 0 ký tự Việt/CJK · 12 mục nguyên vẹn · số từ cuối · preface/
+  thương hiệu không đụng).
+- Đo tỷ lệ cuối: % core/toàn bộ, đối chiếu bảng đích 2.3 từng mục (đạt/hụt/vượt), giải
+  trình theo khoán — sàn đạt ở mức nào, trần vượt bao nhiêu.
+- KHÔNG xuất bản thử PDF/EPUB. Commit tư liệu toàn chương + push origin + xác minh
+  GitHub API + báo cáo TB kèm bảng card 11 hệ trước/sau + bảng đích/đạt 12 mục.
 
 ---
 
-## 7. NGUYÊN TẮC CHỐT (theo chỉ thị TB ch3/ch4)
+## 6. ĐẢM BẢO "ĐỦ 15 CARD MỌI HỆ LỚN NHỎ" (chuẩn system-cards-checklist.md)
 
-1. Không chẩn độ dài theo chương khác — mốc 43–47% là tham chiếu kỹ thuật band
-   chương trước, độ dài cuối do nội dung quyết định.
-2. Chiều sâu khai thác là trọng tâm: khối đặc thù mỗi bài (cơ chế / chi phí / domain /
-   tranh cãi / hướng tương lai) triển khai thật, không điểm danh 1 câu; mọi con số đặc
-   thù có mặt và đã đối chiếu nguồn.
+1. **Lập trước** (đợt 1): card 15 ô × 11 hệ chính; ô thiếu nguồn ghi "nguồn không hỗ
+   trợ" — verify sau không đòi (bài học LazyGraphRAG Phase 0).
+2. **Viết theo card** (đợt 2): mọi ô nguồn hỗ trợ có baseline ngay vòng đầu.
+3. **Mở rộng theo ô** (đợt 5–10): mỗi cụm triển khai trọn các ô F của các hệ trong cụm
+   đến đích bảng 2.3; hệ lớn (SiReRAG, Silent Cascade) có đợt riêng.
+4. **Hệ nhỏ — tầng đoạn đúng mức tối đa nguồn** (GRAG, RAG-Star, O1Replicant, KARP,
+   Leiden, community detection, PPR, Random Walk, Letta, Graphiti): theo checklist
+   "hệ phụ ít nhất đủ các mục nguồn còn hỗ trợ" — không bịa, không điểm danh suông.
+5. **Kiểm 3 lớp:** card-check vòng 1 (đợt 4) → mở rộng đối chiếu worklist (đợt 5–10) →
+   gap-scan + card-check vòng 2 + cổng sàn (đợt 11).
+6. **Cross-chapter không lặp, không đụng đánh số:** mỗi mảng card viết đúng 1 lần ở ch5;
+   [1]–[96] tái dùng 100%; nguồn mới chỉ [97]+ một lần (đợt 3).
+
+---
+
+## 7. NGUYÊN TẮC CHỐT (theo chỉ thị TB ch3/ch4 + khoán mới)
+
+1. **Khoán quản độ dài ch5:** sàn 18.000 cứng (cổng đợt 11), trần 21.000 mềm (vượt được);
+   băng từng đợt là ước vận hành — điểm rơi cuối do nội dung quyết định NHƯNG không được
+   xuống dưới sàn. Khác ch1–4: band chương trước chỉ còn tham chiếu kỹ thuật.
+2. Chiều sâu là trọng tâm: mọi heading con bài gốc có cụm ### tương ứng khi nguồn hỗ
+   trợ; mọi con số đặc thù có mặt và đã đối chiếu; không điểm danh 1 câu cho hệ chính.
 3. Không nhồi nguồn ngoài phạm vi; không bịa ô card thiếu nguồn (ghi N hợp lệ).
 4. Mỗi đợt độc lập trọn 1 phiên (dump → draft → finalize guard idempotent → verify →
    key-map → commit → push → báo cáo TB trước khi sang đợt kế) — không gộp đợt.
-5. Script ghi DB đều có guard idempotent + backup + rollback (khuôn c3-r5/c4-r5);
-  tư liệu + key-map ghi đợt + ngày; key-map ch5 lập `c5-key-map.md`.
+5. Script ghi DB đều có guard idempotent + backup + rollback (khuôn c3-r5/c4-r5); tư
+   liệu + key-map ghi đợt + ngày (`c5-key-map.md`).
+6. Mỗi đợt mở rộng đo body ngay trong verify và báo cáo số đạt/băng — phát hiện trượt
+   sớm, không dồn về cuối.
 
 ---
 
 ## 8. CHECKLIST THEO DÕI
 
-- [ ] Đợt 1 — rà nguyên liệu + card nội bộ 11 hệ + worklist 3 cụm (chưa ghi DB)
-- [ ] Đợt 2 — body 12 mục §5.1–§5.12 theo card, ~5.500–6.500 từ
-- [ ] Đợt 3 — dồn số [97]+ một lần, verify đánh số
-- [ ] Đợt 4 — rà biên tập viên ~45–65 mục + numcheck + card-check vòng 1
-- [ ] Đợt 5 — mở rộng A +2.700–3.200 (summary trees & HippoRAG)
-- [ ] Đợt 6 — mở rộng B +3.200–3.700 (họ GraphRAG)
-- [ ] Đợt 7 — mở rộng C +2.400–2.900 (subgraph, memory, Silent Cascade)
-- [ ] Đợt 8 — gap-scan 11 hệ + rà lặp chéo + probes chống tụt
-- [ ] Đợt 9 — verify tổng thể 10/10 · đo tỷ lệ cuối · commit · push · báo cáo TB
+- [ ] Đợt 1 — rà nguyên liệu + card 11 hệ + worklist gắn đích từ (chưa ghi DB)
+- [ ] Đợt 2 — body 12 mục theo card, 5.500–6.500
+- [ ] Đợt 3 — dồn [97]+ một lần, verify đánh số
+- [ ] Đợt 4 — rà biên tập viên 60–85 mục + numcheck + card-check vòng 1
+- [ ] Đợt 5 — mở rộng 1: cây tóm tắt +2.200–2.600 (sau đợt 7.700–9.400)
+- [ ] Đợt 6 — mở rộng 2: dòng HippoRAG +2.200–2.600 (sau đợt 9.900–12.000)
+- [ ] Đợt 7 — mở rộng 3: họ GraphRAG +3.100–3.500 (sau đợt 13.000–15.500)
+- [ ] Đợt 8 — mở rộng 4: SiReRAG +1.900–2.400 (sau đợt 14.900–17.900)
+- [ ] Đợt 9 — mở rộng 5: GNN/PPR + Mem hierarchies +1.700–2.100 (sau đợt 16.600–20.000)
+- [ ] Đợt 10 — mở rộng 6: Silent Cascade + chốt +2.500–2.900 (sau đợt 19.100–22.900)
+- [ ] Đợt 11 — cổng sàn ≥18.000 (+11b nếu thiếu) + gap-scan 11 hệ + rà lặp chéo + probes
+- [ ] Đợt 12 — verify tổng thể · đo tỷ lệ + bảng đích/đạt 12 mục · commit · push · báo cáo TB
 
-*Tiếp theo: TB duyệt kế hoạch → ra lệnh "Tiến hành đợt 1". Khuôn 9 đợt này cũng là
-mặc định cho 4 chương còn lại (ch6 Self-Reflection 9 bài · ch7 Routers 12 bài · ch8
-Measuring 6 bài · ch9 Security 3 bài — chỉ tách/ghép mở rộng theo đo đạc thực tế
-tương tự `c5-plan-measure.mjs`).*
+*Tiếp theo: TB duyệt kế hoạch v2 → ra lệnh "Tiến hành đợt 1". Khuôn 12 đợt + cổng sàn
+nay là mặc định cho 4 chương còn lại (ch6 Self-Reflection 9 bài · ch7 Routers 12 bài ·
+ch8 Measuring 6 bài · ch9 Security 3 bài — mỗi chương vẫn đo đạc trước để đặt băng
+khoán riêng theo cùng phương pháp `c5-plan-measure.mjs`).*
