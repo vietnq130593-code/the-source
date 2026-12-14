@@ -72,3 +72,46 @@ khớp title/DOI từng placeholder + rà lại các trích bài CHƯA dùng san
 RAG-Star · O1Replicant · KARP · "GRAG" — 0 nhắc trong 11 bài; verify đợt 2 quét lại body: 0 match.
 7H hệ (KG-Anchored · Talk2Doc · TriRAG · SkinMind · MemFolder · PseudoAct · InfraRSI): không name-drop
 SkinMind/MemFolder chỉ trích thuần đúng nguyên liệu (b1[6]/b7[8]).
+
+---
+
+# ĐÃ THI HÀNH ĐỢT 3 (15/12/2026) — MAP MỘT LẦN {{ch5-n}} → [96+n]
+
+Đã ghi DB MỘT lần 3 section (c5-r2-finalize.mjs, khuôn c3-r5-finalize): body:ch5 (map 37 lượt)
++ references (96 → 108 mục, thêm khối "## Chapter 5 — Summary Trees & Knowledge Graphs")
++ appendix (thêm khối ch5: 12 chú giải Annotated sources + 6 đoạn Datasets and evaluation metrics).
+Body 6.374 từ ±0. Verify c5-r2-verify.mjs: 49 PASS / 0 FAIL.
+
+## Bảng map cuối (bảo lưu làm bằng chứng — đợt mở rộng 5-10 trích thẳng số, KHÔNG thêm nguồn mới)
+
+| placeholder | số | lượt | vị trí đo thực |
+|---|---|---|---|
+| {{ch5-1}} | [97] | 2 | §5.1 (2 lượt trần đã补 bracket) |
+| {{ch5-2}} | [98] | 2 | §5.1 |
+| {{ch5-3}} | [99] | 2 | §5.1 |
+| {{ch5-4}} | [100] | 2 | §5.3 |
+| {{ch5-5}} | [101] | 3 | §5.3 |
+| {{ch5-6}} | [102] | **10** | §5.3 (1) · §5.8 (5) · §5.10 (4) — bảng A trên ghi 9 do sót lượt "[87, {{ch5-6}}]" cuối §5.10; đo thực 10 |
+| {{ch5-7}} | [103] | 1 | §5.3 (nhóm [94, 103]) |
+| {{ch5-8}} | [104] | 1 | §5.3 |
+| {{ch5-9}} | [105] | 2 | §5.7 |
+| {{ch5-10}} | [106] | 6 | §5.7 (2+1+1+2 theo dòng 71/73/75/77) |
+| {{ch5-11}} | [107] | 1 | §5.10 (nhóm [94, 107]) |
+| {{ch5-12}} | [108] | 5 | §5.11 |
+
+Tổng 37 lượt — bảo toàn 100% placeholder đợt 2. Phân bổ theo mục (đo thực):
+§5.1: 6 · §5.3: 8 · §5.7: 8 · §5.8: 5 · §5.10: 5 · §5.11: 5 (các mục còn lại 0).
+
+## Ghi chú kỹ thuật đợt 3
+
+- Placeholder đợt 2 có 3 dạng: "[n, {{ch5-n}}]" cuối nhóm (5) · "[{{ch5-n}}, n]" đầu nhóm (1)
+  · "[{{ch5-n}}]" bracket thuần (25) — map thay SỐ TRẦN giữ bracket; và 6 lượt TRẦN không
+  bracket ở §5.1 ("grow {{ch5-1}}." v.v.) — map补 bracket "[97]". Re-apply 4 pass lên backup
+  khớp byte body DB (verify §2).
+- Nguồn mới chỉ 12 (thấp hơn ước 45-60 của đợt 1 và 25-35 của plan v2 — phần lớn trích bài
+  gốc trùng References sẵn; key-map bảng B) → đánh số [97]-[108] liên tục, [1]-[96] giữ nguyên
+  100% (khác ch3 từng phải remap dồn số).
+- 3 nguồn Hugging Face Papers ([99] [100] [101] [104]) không DOI trong nguyên liệu — không bịa.
+- Backup rollback: c5-r2-backups/{body-before-map.md, references-96.md, appendix-4chuong.md}.
+- Đợt kế (4): rà biên tập viên toàn văn 11 bài ~60-85 mục theo chuẩn mới bảng đích 2.3 +
+  numcheck + card-check vòng 1 — KHÔNG đụng đánh số.
