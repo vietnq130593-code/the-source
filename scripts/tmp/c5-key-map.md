@@ -331,3 +331,65 @@ must choose a piece of it") · mảnh worklist cụm D 55/55.
 Đợt kế (9): mở rộng cụm E §5.8 GNNs/PPR (b9 → 1.200–1.400) + §5.10 MemGPT/Mem0/Zep
 (b7 → 1.250–1.450), +1.700–2.100 — input c5-r0-worklist.md cụm E + a09/a07 · đối
 chứng b9[7] FRAG TÁI DÙNG [37] · E2.3 HippoRAG counterpoint bắt cầu §5.3/§5.9.
+
+---
+
+# ĐÃ THI HÀNH ĐỢT 9 (15/12/2026) — MỞ RỘNG CỤM E: §5.8 GNN/PPR + §5.10 MEMORY HIERARCHIES
+
+Mở rộng theo worklist cụm E (b9 → §5.8 6 khối E1.1–E1.6 · b7 → §5.10 6 khối E2.1–E2.6):
+§5.8 429 → 1.304 từ (đích bảng 2.3 1.200–1.400 ✓) · §5.10 484 → 1.365 từ (đích
+1.250–1.450 ✓). Body toàn chương 16.332 → 18.088 từ (+1.756 — cụm E band ước
++1.700–2.100 ✓) — VƯỢT SÀN KHOÁN 18.000 sớm 2 đợt (băng kế hoạch sau đợt 9
+16.600–20.000 ✓; cổng sàn đợt 11 nay chỉ còn chức chốt, đợt 10 +2.500–2.900 đưa
+về ~20.600–21.000 trong băng đích 19.100–22.900). KHÔNG ĐỤNG ĐÁNH SỐ: refs
+nguyên vẹn 108, 0 nguồn mới, trích thẳng pool đã map (b9: [1]→[102] HippoRAG ·
+[2]→[6] STAR-RAG · [3]→[9] SimGRAG thuần · [4]→[3] LightRAG · [6]→[12] ToG 2.0 ·
+[7]→[37] FRAG đối chứng TÁI DÙNG ch2 · b7: [1]→[87] HippoRAG 2 · [2]→[102] ·
+[3]→[94] MIRIX-2.0 · [4]/[5]→[23] MemOnce · [6]→[76] HiVe-Mem SỐ-ONLY (name 1
+lượt giữ @§5.3) · [7]→[107] MeMAT · [8]→[77] MemFolder thuần). Ràng buộc riêng
+đợt 9 giữ nguyên vẹn: [107] first vẫn @§5.10 (E2.2 [94, 107] — MeMAT short/long/
+working) · [108] first vẫn @§5.11, 0 lượt ở cả 2 vùng · thứ tự first-appearance
+[97]→[108] nguyên vẹn.
+
+Trích 393 → 422 lượt (+29, vẫn 47 nguồn). Cụm E sau mở rộng: 75 lượt/12 nguồn —
+§5.8 26 lượt ([102]:8 [3]:5 [37]:5 [12]:4 [9]:3 [6]:1) · §5.10 49 lượt ([102]:12
+[94]:11 [87]:9 [23]:7 [77]:5 [76]:4 [107]:1). Nguồn [97]+ 71 → 82 lượt: [102]
+9 → 20 (+11) — toàn phần thêm là trích lại nguồn ch5 đã map, first vẫn đúng chỗ.
+
+HỒI QUY trong vùng thay thế: câu mở §5.8 "Once the graph is built, retrieval
+must choose a piece of it" (đối âm §5.7 kết road [87] — probe đợt 8) + câu nền
+đợt 2 (KAPING/GNN-RAG/SubgraphRAG 3 designs · 1–5 triệu node · quadratic ·
+milliseconds · FRAG coarsening/distillation/web-scale · skeleton §5.10: non-
+parametric [87,94] · GPU linear/quadratic [23] · importance-recency-context ·
+short/long/working [94,107] · timestamping · HippoRAG counterpoint · editorial
+single-user · Mem0/Letta/Zep fit · exponential + configuration · hybrid kết)
+lồng đúng khối E1.1–E1.6/E2.1–E2.6.
+
+Phiên ghi 1 BƯỚC: c5-r9-finalize.mjs (guard idempotent 'the portfolio beats the
+bet' + backup c5-r9-backups/body-before-expand.md — re-run exit idempotent OK)
+splice 2 VÙNG §5.8→trước §5.9 + §5.10→trước §5.11, head 86.181 + mid §5.9
+10.790 + tail §5.11 7.606 chars byte-identical, band kiểm đủ, byte-khớp DB
+sau ghi. Verify c5-r9-verify.mjs: 80 PASS / 0 FAIL — cấu trúc/band 12 (12
+heading · 0 ### · 0 Việt/CJK · band 18.088 · §5.8 1.304 · §5.10 1.365 · head/
+mid/tail byte-identical · 10 mục ngoài cụm nguyên vẹn) · trích 13 (refs 108 ·
+0 treo toàn sách · thứ tự [97]→[108] · [100]–[104] first @§5.3 hồi quy đợt 6 ·
+[105]/[106] first @§5.7 đúng thứ tự · [107]@§5.10/[108]@§5.11 không dịch · pool
+§5.8 sạch 6 nguồn b9 + 0 [97]+ ngoài [102] · pool §5.10 sạch 7 nguồn b7 + 0
+[97]+ ngoài [102]/[107]) · hồi quy 15 (P1–P6 + Scal [88] + joint support +
+B2.5 + deferred [74] + câu mở §5.7 + §5.7 kết [87] + bridge §5.6→§5.7 + MỚI câu
+mở §5.8 đợt 8 + bridge §5.9→§5.10 đợt 6) · numcheck 2 (probe cụm E 3/3: 100
+million/1–5 million/2024 + 0 số ngoài nguyên liệu toàn body) · chống lặp 19
+(28% cấm + 34% đúng 2 lượt §5.3+§5.7 + 42%/35% đúng 1 lượt §5.3 + 4 N-cấm +
+HiVe-Mem 1 @§5.3 + TagRAG §5.1/§5.5/§5.6 hồi quy + SimGRAG thuần §5.8 +
+MemFolder thuần §5.10 + RAG-Fus 1 @§5.7 + 0 '3 pipeline' + 0 shingle 8-từ) ·
+transition 8 (ch4 hứa ch5 · intro mở từ ch4 · §5.12 hứa ch6 · §5.9→§5.10 +
+MỚI §5.10 mở nguyên văn + §5.10 kết 'bill attached' khớp §5.11 mở 'graph is
+worth reading' + §5.8 kết khối hybrid-choice + FRAG/Letta/Graphiti đúng mục) ·
+mảnh worklist cụm E 81/81.
+
+Đợt kế (10): mở rộng cụm F §5.11 Silent Cascade (b3 → 3.400–3.600, mục dài
+nhất chương) + §5.12 chốt + transition ch6 (500–700), +2.500–2.900 — input
+c5-r0-worklist.md cụm F + a03 · [108] ICCAMS first-appear @§5.11 (5 lượt có
+sẵn, pool b3 đã map key-map bảng B: [2]/[3]/[6]/[9]/[12]/[15]/[28]/[33]/[43]/
+[87]/[92]/[108]) · §5.12 kết nối §5.11 verification loop → self-correcting =
+mầm ch6 Self-Reflection (hứa ch0 §1.8).
