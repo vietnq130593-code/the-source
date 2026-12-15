@@ -393,3 +393,76 @@ c5-r0-worklist.md cụm F + a03 · [108] ICCAMS first-appear @§5.11 (5 lượt 
 sẵn, pool b3 đã map key-map bảng B: [2]/[3]/[6]/[9]/[12]/[15]/[28]/[33]/[43]/
 [87]/[92]/[108]) · §5.12 kết nối §5.11 verification loop → self-correcting =
 mầm ch6 Self-Reflection (hứa ch0 §1.8).
+
+---
+
+# ĐÃ THI HÀNH ĐỢT 10 (15/12/2026) — MỞ RỘNG CỤM F: §5.11 SILENT CASCADE + §5.12 CHỐT + TRANSITION CH6
+
+Mở rộng theo worklist cụm F (b3 → §5.11 6 khối F1.1–F1.6 · §5.12 chốt ledger +
+transition ch6): §5.11 706 → 3.514 từ (đích bảng 2.3 3.400–3.600 ✓ — 6 khối
+584/584/600/591/585/559) · §5.12 416 → 540 từ (đích 500–700 ✓). Body toàn
+chương 18.088 → **21.020 từ (+2.932** — cụm F band worklist +2.500–2.900, trần
+mềm theo khoán: "cao hơn mức trần cũng được"). **12/12 MỤC ĐẠT BAND BẢNG 2.3**
+(§5.1 1.930 · §5.2 1.117 · §5.3 1.743 · §5.4 1.695 · §5.5 1.519 · §5.6 1.533 ·
+§5.7 2.945 · §5.8 1.304 · §5.9 1.579 · §5.10 1.365 · §5.11 3.514 · §5.12 540) —
+kế hoạch v2 hoàn thành sớm: băng đích thiết kế 19.100–22.900 ĐẠT, sàn khoán
+18.000 vượt 3.020 từ, trần 21.000 vượt 20 từ (mềm). KHÔNG ĐỤNG ĐÁNH SỐ: refs
+nguyên vẹn 108, 0 nguồn mới, trích thẳng pool b3 đã map bảng B (b3[1]→[13]
+TruthfulRAG · b3[2]→[13] bản arXiv cùng paper · b3[3]→[2] Graph RAG JAIMLD ·
+b3[4]→[108] ICCAMS · b3[5]→[12] ToG 2.0 · b3[6]→[28] Temporal-Causal ·
+b3[7]→[92] SciRep · b3[8]→[43] HybridRAG · b3[10]→[15] mKG-RAG; b3[9]→[33]
+Document KG KHÔNG vào body — bài gốc chỉ có [33] trong refs, không trích trong
+body → cấm trích treo). Ràng buộc riêng đợt 10 giữ nguyên vẹn: [108] ICCAMS
+first-appear @§5.11 (5 lượt → 14 lượt, toàn bộ trong vùng §5.11 mới) · §5.12
+KHÔNG trích gì ngoài [2] (mầm self-correcting b3[3]) · thứ tự first-appearance
+[97]→[108] nguyên vẹn.
+
+Trích 422 → 494 lượt (+72, vẫn 47 nguồn). Cụm F sau mở rộng: 109 lượt/8 nguồn —
+§5.11 108 lượt ([13]:34 [28]:23 [108]:14 [43]:11 [12]:8 [2]:7 [15]:6 [92]:5) ·
+§5.12 1 lượt ([2]). Nguồn [97]+ 82 → 93 lượt: [108] 5 → 14 (+9) — toàn phần
+thêm là trích lại nguồn ch5 đã map, first vẫn @§5.11 đúng chỗ.
+
+HỒI QUY trong vùng thay thế: câu mở §5.11 "Every system in this chapter
+assumes the graph is worth reading" (khớp §5.10 kết "bill attached" — probe
+đợt 9) + toàn bộ câu nền đợt 2 lồng đúng khối F1.1–F1.6 (numbers ordinary and
+damning · retrieval launders · machinery is concrete · oversight back in ·
+mitigation bills 300–500% · where the field goes from here) + §5.12 mở "The
+chapter's ledger closes on structure itself" · hứa ch6 "self-reflection, the
+intervention Chapter 1 promised as the book's next stop" · câu kết "The graph
+taught the system what it knows; reflection is what teaches it what it does
+not".
+
+Phiên ghi 1 BƯỚC: c5-r10-finalize.mjs (guard idempotent 'Embracing the
+complexity of knowledge representation instead of denying it' + backup
+c5-r10-backups/body-before-expand.md — re-run exit idempotent OK) splice 1
+VÙNG ĐUÔI §5.11+§5.12 (2 mục cuối chương — head 115.311 chars byte-identical,
+đuôi mới 27.908 chars thay 7.606 chars cũ), band kiểm đủ, byte-khớp DB sau
+ghi. Tiền kiểm c5-r10-precheck.mjs ĐẠT trước ghi (pool · shingle · numcheck ·
+probe 25/25). Verify c5-r10-verify.mjs: **82 PASS / 0 FAIL** — cấu trúc/band
+(băng 21.020 · §5.11 3.514 · §5.12 540 · head byte-identical · 10 mục ngoài
+cụm nguyên vẹn · SÀN KHOÁN ≥18.000 đạt 21.020) · trích 12 (refs 108 · 0 treo
+toàn sách · thứ tự [97]→[108] · [105]/[106] @§5.7 · [107] @§5.10 · [108]
+@§5.11 · pool §5.11 = 8 nguồn b3 · §5.12 chỉ [2]) · hồi quy 21 (P1–P6 đợt 4 +
+Scal/joint đợt 5 + B2.5 đợt 6 + deferred [74] đợt 7 + §5.7 open/kết + bridge
+§5.6→§5.7 đợt 8 + open §5.8 + bridge §5.9→§5.10 + §5.10 open/kết + §5.8 kết
+đợt 9 + MỚI đợt 10: §5.11 mở + §5.12 mở + §5.12 kết) · numcheck 2 (probe cụm
+F 6/6: 85–90% · 60–75% · 70–80% · 300–500% · 2020 · 2024 + 0 số ngoài nguyên
+liệu toàn body) · chống lặp 18 (28% cấm + 34% đúng 2 lượt §5.3+§5.7 + 42%/35%
+1 lượt §5.3 + 4 N-cấm + HiVe-Mem 1 @§5.3 + TagRAG 3 quy tắc + SimGRAG thuần
+§5.8 + MemFolder thuần §5.10 + RAG-Fus 1 @§5.7 + 0 '3 pipeline' + 0 shingle
+8-từ — strip heading cấu trúc, va chạm giả heading §5.12 'The Rest of the
+Intervention Map' + 'The chapter's ledger' với ch0–ch4 là có sẵn từ đợt 2,
+không phải prose mới) · transition 7 (ch4 hứa ch5 · intro mở từ ch4 · §5.12
+hứa ch6 + mầm self-correcting [2] · LightRAG/LazyGraphRAG vào ledger đúng
+mục · FRAG/Letta/Graphiti hồi quy) · mảnh worklist cụm F 78/78 · bảng đích/
+đạt 12 mục **12/12 ĐẠT**.
+
+Đợt kế (11): CỔNG SÀN + card-check vòng 2 + gap-scan 11 hệ + rà lặp chéo +
+probes — đo body (21.020 ≥ 18.000 → SÀN ĐẠT, KHÔNG cần đợt 11b 补; 18.000–
+19.100 → 补 nhẹ — thực tế vượt 19.100 luôn nên chỉ chốt chức năng) · gap-scan
+11 hệ (±700 + cấp mục §) · rà lặp chéo ch0–ch3 shingle 10-từ (GraphRAG ch0
+giữ brief; STAR-RAG [6] 34% tiền lệ; TriRAG/KG-Anchored/Talk2Doc tham chiếu
+không lặp) · probes chống tụt mảnh đợt 2–10 · 补 dự trữ worklist CỤM F chưa
+tiêu (b3[2] hardware chi tiết 80–100 · b3[5] standardized eval metrics +
+ethics + accessibility 100–140 · b3[7] domain protocols chi tiết 60–80) —
+chỉ giãn nếu gap-scan phát hiện thiếu, không tiêu trước.

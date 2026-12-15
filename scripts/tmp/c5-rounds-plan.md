@@ -299,17 +299,17 @@ heading đề xuất và đích từ từng mục: xem bảng 2.3 ở trên (v1 
 
 ## 8. CHECKLIST THEO DÕI
 
-- [ ] Đợt 1 — rà nguyên liệu + card 11 hệ + worklist gắn đích từ (chưa ghi DB)
-- [ ] Đợt 2 — body 12 mục theo card, 5.500–6.500
-- [ ] Đợt 3 — dồn [97]+ một lần, verify đánh số
-- [ ] Đợt 4 — rà biên tập viên 60–85 mục + numcheck + card-check vòng 1
-- [ ] Đợt 5 — mở rộng 1: cây tóm tắt +2.200–2.600 (sau đợt 7.700–9.400)
-- [ ] Đợt 6 — mở rộng 2: dòng HippoRAG +2.200–2.600 (sau đợt 9.900–12.000)
-- [ ] Đợt 7 — mở rộng 3: họ GraphRAG +3.100–3.500 (sau đợt 13.000–15.500)
-- [ ] Đợt 8 — mở rộng 4: SiReRAG +1.900–2.400 (sau đợt 14.900–17.900)
-- [ ] Đợt 9 — mở rộng 5: GNN/PPR + Mem hierarchies +1.700–2.100 (sau đợt 16.600–20.000)
-- [ ] Đợt 10 — mở rộng 6: Silent Cascade + chốt +2.500–2.900 (sau đợt 19.100–22.900)
-- [ ] Đợt 11 — cổng sàn ≥18.000 (+11b nếu thiếu) + gap-scan 11 hệ + rà lặp chéo + probes
+- [x] Đợt 1 — rà nguyên liệu + card 11 hệ + worklist gắn đích từ (chưa ghi DB)
+- [x] Đợt 2 — body 12 mục theo card, 5.500–6.500 (thực 6.375)
+- [x] Đợt 3 — dồn [97]+ một lần (12 nguồn mới [97]–[108] · 37 lượt map), verify đánh số 49 PASS
+- [x] Đợt 4 — rà biên tập viên 219 điểm + numcheck 70 số (0 bịa) + vá P1–P6 + card-check vòng 1 126/127
+- [x] Đợt 5 — mở rộng 1: cây tóm tắt +2.200–2.600 (thực +2.231 → 8.606)
+- [x] Đợt 6 — mở rộng 2: dòng HippoRAG +2.200–2.600 (thực +2.326 → 10.932)
+- [x] Đợt 7 — mở rộng 3: họ GraphRAG +3.100–3.500 (thực +2.928 → 13.860)
+- [x] Đợt 8 — mở rộng 4: SiReRAG +1.900–2.400 (thực +2.472 → 16.332)
+- [x] Đợt 9 — mở rộng 5: GNN/PPR + Mem hierarchies +1.700–2.100 (thực +1.756 → 18.088 — VƯỢT SÀN 18.000 sớm 2 đợt)
+- [x] Đợt 10 — mở rộng 6: Silent Cascade + chốt +2.500–2.900 (thực +2.932 → **21.020** — 12/12 mục đạt band bảng 2.3; băng đích 19.100–22.900 ĐẠT; sàn khoán vượt +3.020; trần 21.000 vượt +20 — mềm)
+- [ ] Đợt 11 — cổng sàn ≥18.000 (ĐẠT SỚM 21.020 — không cần 11b 补) + gap-scan 11 hệ + rà lặp chéo + probes + card-check vòng 2
 - [ ] Đợt 12 — verify tổng thể · đo tỷ lệ + bảng đích/đạt 12 mục · commit · push · báo cáo TB
 
 *Tiếp theo: TB duyệt kế hoạch v2 → ra lệnh "Tiến hành đợt 1". Khuôn 12 đợt + cổng sàn
