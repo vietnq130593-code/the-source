@@ -279,3 +279,55 @@ measurement is its indictment") · mảnh worklist cụm C 52/52.
 Đợt kế (8): mở rộng cụm D §5.7 SiReRAG (+1.900–2.400, đích 2.900–3.100) — input c5-r0-worklist.md
 cụm D + bài b11 (a11) · đối chứng non-tree là RAG-Fus (không phải "3 pipeline") · STAR-RAG 28%
 cấm lặp (tối đa 34% kèm trích 1 lần đã dùng @§5.3).
+
+---
+
+# ĐÃ THI HÀNH ĐỢT 8 (15/12/2026) — MỞ RỘNG CỤM D: §5.7 SIRERAG
+
+Mở rộng theo worklist cụm D (bài 11 → §5.7 12 khối D.1–D.12): §5.7 641 → 2.945 từ
+(đích bảng 2.3 2.900–3.100 ✓). Body toàn chương 14.028 → 16.332 từ (+2.304 — cụm D
+band ước +1.900–2.400 ✓; dự phóng sau đợt 10 ~19.600–20.700 > sàn khoán 18.000 +
+cổng sàn đợt 11 + 14 mục 补 dự trữ). KHÔNG ĐỤNG ĐÁNH SỐ: refs nguyên vẹn 108, 0
+nguồn mới, trích thẳng pool b11 đã map ([1]→[106] SiReRAG · [2]→[13] TruthfulRAG ·
+[3]→[5] CommunityKG-RAG · [4]→[15] mKG-RAG · [5]→[8] KG-RAG enterprise · [6]→[43]
+HybridRAG · [7]→[28] Temporal-Causal · [8]→[88] RAPTOR · [9]→[105] Zhang 2023 ·
+[10]→[87] HippoRAG 2). Ràng buộc riêng đợt 8: §5.7 là nơi [105]/[106] first-appear
+→ [105] TRƯỚC [106] giữ đúng; 0 lượt [97]–[104] (first @§5.3) và [107]/[108] (first
+@§5.10/§5.11) trong vùng; thứ tự first-appearance [97]→[108] nguyên vẹn. RAG-Fus =
+đối chứng non-tree đúng 1 name toàn chương @§5.7 (KHÔNG "3 pipeline" — quy tắc
+worklist dòng 12).
+
+Trích 343 → 393 lượt (+50, vẫn 47 nguồn). Cụm D sau mở rộng: 69 lượt/10 nguồn —
+[106]:32 [105]:9 [5]:7 [88]:6 [8]:3 [13]:3 [15]:3 [28]:2 [43]:2 [87]:2.
+Nguồn mới [97]–[108] 39 → 71 lượt: [105] 3→9 (+6) · [106] 6→32 (+26) — phần thêm
+toàn trích lại 2 nguồn ch5 đã map, first vẫn @§5.7 đúng thứ tự.
+
+HỒI QUY P6 ĐỢT 4 (nằm TRONG vùng §5.7 bị thay): draft GIỮ NGUYÊN VĂN byte câu P6
+"The static hierarchy compounds the loss by forcing one predetermined structure onto
+every query, mismatching broad questions and specific ones alike [105]." + câu mở
+"The summary tree's own measurement is its indictment." (khớp transition §5.6 đợt 7)
++ 8 câu nền đợt 2 (RAPTOR contrast · implementation 3–5 mức/50–100 triple · RPI
+0.81/0.58 · Vague 0.79/0.61/0.68 · 34% conflicts [15, 8] · Table 1 · Table 2 · bill
+2.5×/3×/2.4s/1.8s · RAG-Fus 23%) lồng đúng khối D.3–D.12.
+
+Phiên ghi 1 BƯỚC (không cần patch): c5-r8-finalize.mjs (guard idempotent + backup
+c5-r8-backups/body-before-expand.md — re-run exit idempotent OK) splice 1 VÙNG
+§5.7→trước §5.8, đầu 66.456 + đuôi 24.812 chars byte-identical, band kiểm đủ,
+byte-khớp DB sau ghi. Verify c5-r8-verify.mjs: 68 PASS / 0 FAIL — cấu trúc/band 10
+(12 heading · 0 ### · 0 Việt/CJK · band 16.332 · §5.7 2.945 · intro + 11 mục
+nguyên vẹn · head/tail byte-identical) · trích 12 (refs 108 · 0 treo toàn sách ·
+thứ tự [97]→[108] · [100]–[104] first @§5.3 hồi quy đợt 6 · [105]/[106] first
+@§5.7 đúng thứ tự [105]<[106] · [107]@§5.10/[108]@§5.11 không dịch · pool §5.7
+sạch 10 nguồn b11) · hồi quy 11 (P1–P6 + Scal [88] + joint support + B2.5 +
+deferred [74] + câu mở §5.7) · numcheck 2 (probe cụm D 23/23: 27%/45%/0.81/0.58/
+0.79/0.61/0.68/0.83/0.89/0.62/0.71/0.85/0.78/10,000/5,000/8,000/7,000/41%/2.5/23%/
+50–100/2.4/1.8 + 0 số ngoài nguyên liệu toàn body) · chống lặp 15 (28% cấm + 34%
+đúng 2 lượt §5.3+§5.7 + 42%/35% đúng 1 lượt §5.3 + 4 N-cấm + HiVe-Mem 1 + TagRAG
+§5.1/§5.5/§5.6 hồi quy + RAG-Fus 1 name + 0 "3 pipeline" + 0 shingle 8-từ) ·
+transition 7 (ch4 hứa ch5 · intro mở từ ch4 · §5.12 hứa ch6 · §5.9→§5.10 + §5.6→§5.7
+hồi quy + MỚI §5.7 kết road [87] khớp §5.8 mở "Once the graph is built, retrieval
+must choose a piece of it") · mảnh worklist cụm D 55/55.
+
+Đợt kế (9): mở rộng cụm E §5.8 GNNs/PPR (b9 → 1.200–1.400) + §5.10 MemGPT/Mem0/Zep
+(b7 → 1.250–1.450), +1.700–2.100 — input c5-r0-worklist.md cụm E + a09/a07 · đối
+chứng b9[7] FRAG TÁI DÙNG [37] · E2.3 HippoRAG counterpoint bắt cầu §5.3/§5.9.
