@@ -521,3 +521,42 @@ c5-r11-verify.mjs · c5-r11-gapscan.md (bảng quét + adjudication) · c5-r11-b
 Đợt kế (12): chốt chương — verify tổng thể khuôn chốt 8 bước, đo tỷ lệ % core/toàn bộ,
 bảng đích/đạt từng mục, commit + push + xác minh GitHub API + báo cáo TB kèm bảng card
 11 hệ trước/sau + giải trình sàn/trần theo khoán. KHÔNG xuất bản thử PDF/EPUB.
+
+---
+
+# ĐÃ THI HÀNH ĐỢT 12 (15/12/2026) — CHỐT CHƯƠNG CH5: VERIFY TỔNG THỂ + ĐO TỶ LỆ CUỐI
+
+Verify chốt c5-r12-final-verify.mjs (khuôn c4-r7-final-verify.mjs mở rộng 12 mục +
+khóa hồi quy đợt 11): **50 PASS / 0 FAIL** — 12 nhóm kiểm:
+
+1. refs toàn sách 108 mục liên tục [1]–[108] không trùng/thiếu.
+2. 0 trích treo toàn sách (5 body 111·123·212·342·494 lượt + appendix).
+3. appendix 108 chú giải khớp References 0 lệch · 12 chú giải mới [97]–[108] nguyên vẹn.
+4. render marked sạch 8 section (5 body + refs + appendix + preface).
+5. 0 ký tự Việt/CJK 5 body + refs + appendix (preface chỉ 3 ký tự chữ ký tác giả).
+6. 12 heading §5.1–§5.12 liền mạch · 0 ### · 0 trùng · outline chương cũ nguyên vẹn
+   (ch0 §1.1–1.8 · ch1–ch3 §x.1–§x.9).
+7. số từ cuối: body ch5 **21.020** = 236 intro + 12 mục khớp đợt 10/11 từng con
+   (1.930·1.117·1.743·1.695·1.519·1.533·2.945·1.304·1.579·1.365·3.514·540) · ch0–ch3
+   nguyên vẹn 7.184/6.357/11.321/12.346.
+8. preface nguyên vẹn 929 từ · sạch The Source · 5 chương biên tập sạch The Source.
+9. 0 placeholder/TODO · 52 nhóm gộp [n, n] đúng format.
+10. chuyển tiếp ch4→ch5→ch6: mở "Chapter 4 ended with the widest units" · ch4 kết hứa
+    ch5 · §5.12 hứa ch6 self-reflection (Intervention Map) + mầm self-correcting [2].
+11. KHÓA HỒI QUY ĐỢT 11 trước khi chốt: CARD probe đích 38/38 · N-artifact 8/8 ·
+    P1–P6 @ đúng mục · 4 deferred (Scal [88] §5.2 · joint support §5.1 · B2.5 [87] §5.9
+    · financial [74] §5.5) · 12 hồi quy câu mở/kết/bridge đợt 5–10 · 12 hệ chính có tên.
+12. ĐO TỶ LỆ CUỐI (khoán TB 18.000–21.000): body **21.020 từ = 95,6% thước core
+    (21.996) · 69,9% thước toàn bộ (30.054)** · sàn cứng 18.000 đạt vượt +3.020 · trần
+    mềm 21.000 vượt +20 (được phép) · băng đích thiết kế 19.100–22.900 ĐẠT ·
+    **bảng đích/đạt 12 mục: 12/12 ĐẠT, 0 hụt, 0 vượt** (§5.1 98% · §5.2 95% · §5.3 94%
+    · §5.4 88% · §5.5 85% · §5.6 86% · §5.7 90% · §5.8 95% · §5.9 91% · §5.10 96%
+    · §5.11 94% core) · phân bổ trích 494 lượt/47 nguồn khớp đợt 11
+    (58·42·39·24·25·24·69·26·29·49·108·1).
+
+CHƯƠNG 5 CHỐT: 5/5 chương biên tập xong — body tổng 58.228 từ (7.184+6.357+11.321+
+12.346+21.020) · toàn bản thảo 69.101 từ (thêm preface 929 + refs 2.195 + appendix
+7.749) · ch6 Self-Reflection (9 bài) là chương kế theo cùng khuôn 12 đợt + cổng sàn
+(đo trước bằng c5-plan-measure.mjs để đặt băng khoán riêng). 0 ghi DB toàn đợt 12 —
+thuần kiểm chứng + tư liệu. KHÔNG xuất bản thử PDF/EPUB (giữ chỉ thị TB). Tư liệu đợt:
+c5-r12-final-verify.mjs (script chốt chạy lại được bất cứ lúc nào).

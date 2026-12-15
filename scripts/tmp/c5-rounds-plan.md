@@ -310,7 +310,7 @@ heading đề xuất và đích từ từng mục: xem bảng 2.3 ở trên (v1 
 - [x] Đợt 9 — mở rộng 5: GNN/PPR + Mem hierarchies +1.700–2.100 (thực +1.756 → 18.088 — VƯỢT SÀN 18.000 sớm 2 đợt)
 - [x] Đợt 10 — mở rộng 6: Silent Cascade + chốt +2.500–2.900 (thực +2.932 → **21.020** — 12/12 mục đạt band bảng 2.3; băng đích 19.100–22.900 ĐẠT; sàn khoán vượt +3.020; trần 21.000 vượt +20 — mềm)
 - [x] Đợt 11 — cổng sàn ≥18.000 (ĐẠT SỚM 21.020 — không cần 11b 补) + gap-scan 11 hệ + rà lặp chéo + probes + card-check vòng 2 (15/12: 93 PASS / 0 FAIL — gap-scan 50 ô F flag adjudication đạt + 15 ô N hợp lệ · 0 shingle 10-từ chéo ch0–ch3 · mảnh A–F 312/312 + mảnh dài đúng 1 lần 212/212 · ch0–ch3 nguyên vẹn · 0 vá DB · khoán dự trữ cụm F giữ nguyên)
-- [ ] Đợt 12 — verify tổng thể · đo tỷ lệ + bảng đích/đạt 12 mục · commit · push · báo cáo TB
+- [x] Đợt 12 — chốt chương (15/12: c5-r12-final-verify.mjs 50 PASS / 0 FAIL — khuôn chốt 8 bước đủ: refs 108 liên tục · 0 trích treo toàn sách · 108 chú giải khớp · render marked 8 section · 0 Việt/CJK · 12 mục nguyên vẹn · 21.020 từ · preface 929 nguyên vẹn · sạch The Source · khóa hồi quy đợt 11 đủ (CARD 38/38 + N-artifact 8/8 + P1–P6 + 4 deferred + 12 REG + 12 hệ có tên) · tỷ lệ cuối 95,6% core / 69,9% toàn bộ · sàn +3.020 · trần mềm +20 · bảng đích/đạt 12/12 ĐẠT 0 hụt 0 vượt · KHÔNG xuất bản thử PDF/EPUB · commit + push + xác minh GitHub API + báo cáo TB bảng card 11 hệ trước/sau)
 
 *Tiếp theo: TB duyệt kế hoạch v2 → ra lệnh "Tiến hành đợt 1". Khuôn 12 đợt + cổng sàn
 nay là mặc định cho 4 chương còn lại (ch6 Self-Reflection 9 bài · ch7 Routers 12 bài ·
