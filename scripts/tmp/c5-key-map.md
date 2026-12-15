@@ -230,3 +230,52 @@ phục, 0 mất dữ liệu.
 
 Đợt kế (7): mở rộng cụm C §5.4 GraphRAG + §5.5 LightRAG + §5.6 LazyGraphRAG (+3.100–3.500) —
 deferred tùy TB: financial use-case §5.5 cân [74] theo a06 dòng 70 khi giãn C2.6.
+
+---
+
+# ĐÃ THI HÀNH ĐỢT 7 (15/12/2026) — MỞ RỘNG CỤM C: §5.4 GRAPHRAG + §5.5 LIGHTRAG + §5.6 LAZYGRAPHRAG
+
+Mở rộng theo worklist cụm C (bài 4 → §5.4 7 khối C1.1–C1.7 · bài 6 → §5.5 6 khối C2.1–C2.6 ·
+bài 5 → §5.6 6 khối C3.1–C3.6): §5.4 533 → 1.695 từ (đích bảng 2.3 1.650–1.850 ✓) · §5.5 471 → 1.519
+(đích 1.500–1.700 ✓) · §5.6 475 → 1.533 (đích 1.500–1.700 ✓). Body toàn chương 10.760 → 14.028 từ
+(+3.268 — cụm C band ước +3.100–3.500 ✓; band đợt 7 13.860–14.260 ✓; dự phóng sau đợt 10
+~19.700 > sàn khoán 18.000 + cổng sàn đợt 11 + 14 mục 补 dự trữ). KHÔNG ĐỤNG ĐÁNH SỐ: refs nguyên
+vẹn 108, 0 nguồn mới, cụm C trích TOÀN [1]–[96] đúng pool key-map bảng B (0 lượt [97]+ trong
+§5.4–§5.6 — first-appearance [97]→[108] nguyên vẹn, [100]–[104] first vẫn @§5.3); intro + §5.1–§5.3
++ §5.7–§5.12 byte-identical (splice 1 VÙNG §5.4→trước §5.7; đầu 34.470 + đuôi 29.456 chars giữ nguyên).
+
+Trích 340 → 343 lượt (+3, vẫn 47 nguồn — cụm C 70 → 73 lượt). Cụm C sau mở rộng: 73 lượt —
+§5.4 24 lượt/6 nguồn ([8]:7 [42]:5 [64]:5 [5]:4 [17]:2 [15]:1) · §5.5 25 lượt/4 nguồn ([10]:9
+[3]:8 [74]:7 [41]:1) · §5.6 24 lượt/9 nguồn ([1]:3 [6]:3 [10]:3 [13]:3 [18]:3 [42]:3 [74]:3 [5]:2
+[8]:1). DEFERRED ĐỢT 4 xử trong cụm C (worklist mục 8, TB duyệt qua lệnh đợt 7): financial use-case
+§5.5 cân [74] theo a06 dòng 70 — câu "finance sits with manufacturing and technical documentation
+among the ideal use cases precisely because these domains accumulate knowledge bases squarely in
+the 10,000–100,000 band where the design's advantages are most pronounced [74]" (a06 dòng 70 trích
+[4]→[74]; câu earnings-call/research/regulatory giữ [3] đúng vá P5 đợt 4).
+
+HỒI QUY P1–P5 ĐỢT 4 BẢO TOÀN (điểm mấu chốt phiên): P1–P5 nằm trong vùng §5.5 bị thay thế — draft
+mới GIỮ NGUYÊN VĂN byte 5 câu/cụm P1–P5 ("and updates as documents arrive or change [3]." ·
+"relationship-aware precision that pure vector search cannot match [3], while" · "incremental
+updates without graph rebuilds remain a practical edge [3]." · "and quality procedures update
+frequently instead of opportunistically [3]," · "stay queryable precisely because maintenance is
+affordable [3].") lồng vào khối C2.2/C2.3/C2.4/C2.6 tương ứng — verify đo từng câu đúng vị trí
+@§5.5. P6 @§5.7 không đụng (ngoài vùng).
+
+Phiên ghi 1 BƯỚC (không cần patch): c5-r7-finalize.mjs (guard idempotent + backup
+c5-r7-backups/body-before-expand.md — test re-run exit idempotent OK) splice 1 vùng, head + tail
+byte-identical, band kiểm đủ, byte-khớp DB sau ghi. TagRAG §5.5 giữ trích thuần không name-drop
+(đúng quy ước key-map bảng B b6[1]→[10]); TagRAG/STAR-RAG/TruthfulRAG §5.6 mỗi tên đúng 1 lượt
+đúng đối chứng C3.5; N-cấm 0 match. Verify c5-r7-verify.mjs (sửa 2 probe script khớp văn
+nguyên liệu — "broader context" + "types of failures"): 63 PASS / 0 FAIL — cấu trúc/band 12 ·
+trích 7 (không đụng đánh số + 0 lượt [97]+ cụm C + 0 treo toàn sách) · hồi quy 11 (P1–P6 + Scal
+[88] + joint support + B2.5 + deferred [74] + P4/P5 gộp) · numcheck 2 (probe cụm C 7/7:
+10,000/100,000/80–90%/30–40%/60–70%/85–90%/a few hops + 0 số ngoài nguyên liệu toàn body) ·
+chống lặp 13 (28% cấm + 34% đúng 2 lượt §5.3+§5.7 + 42%/35% đúng 1 lượt §5.3 + 4 N-cấm +
+HiVe-Mem 1 + TagRAG §5.1/§5.6 hồi quy + §5.5 trích thuần + 0 shingle 8-từ) · transition 5
+(ch4 hứa ch5 · intro mở từ ch4 · §5.12 hứa ch6 · §5.9→§5.10 hồi quy đợt 6 + MỚI §5.6 kết nối
+§5.7 "which is exactly where the next system starts" khớp §5.7 mở "The summary tree's own
+measurement is its indictment") · mảnh worklist cụm C 52/52.
+
+Đợt kế (8): mở rộng cụm D §5.7 SiReRAG (+1.900–2.400, đích 2.900–3.100) — input c5-r0-worklist.md
+cụm D + bài b11 (a11) · đối chứng non-tree là RAG-Fus (không phải "3 pipeline") · STAR-RAG 28%
+cấm lặp (tối đa 34% kèm trích 1 lần đã dùng @§5.3).
