@@ -185,3 +185,48 @@ luôn false + probe A2.2 sai hoa/thường): 52 PASS / 0 FAIL — cấu trúc/ba
 HiVe-Mem 1 + TagRAG §5.1 1 + 0 shingle 8-từ) · transition 3 + mảnh worklist 18/18.
 Đợt kế (6): mở rộng cụm B §5.3 HippoRAG 1 + §5.9 HippoRAG 2 (+2.200–2.600) — deferred
 B2.5 ô15 giãn theo a10 "maintaining knowledge over time, with reduced degradation" trích [87].
+
+---
+
+# ĐÃ THI HÀNH ĐỢT 6 (15/12/2026) — MỞ RỘNG CỤM B: §5.3 HIPPORAG 1 + §5.9 HIPPORAG 2
+
+Mở rộng theo worklist cụm B (bài 2 → §5.3 8 khối B1.1–B1.8 · bài 10 → §5.9 6 khối B2.1–B2.6):
+§5.3 555 → 1.743 từ (đích bảng 2.3 1.650–1.850 ✓) · §5.9 474 → 1.579 từ (đích 1.550–1.750 ✓).
+Body toàn chương 8.467 → 10.760 từ (+2.293 — cụm B band ước +2.200–2.600 ✓; band đợt 6
+10.600–11.100 ✓). KHÔNG ĐỤNG ĐÁNH SỐ: refs nguyên vẹn 108, 0 nguồn mới, nguồn mới
+[97]–[108] GIỮ NGUYÊN 39 lượt (đợt 6 chỉ trích lại đúng số lượt cũ [100]:2 [101]:3 [102]:1
+[103]:1 [104]:1 trong §5.3 — phần trích thêm toàn dùng nguồn cũ [1]–[96]); thứ tự xuất hiện
+đầu [97]→[108] giữ nguyên với [100]–[104] first đều ở §5.3 đúng thứ tự; intro + §5.1–§5.2 +
+§5.4–§5.8 + §5.10–§5.12 byte-identical (splice 2 VÙNG §5.3 + §5.9; đầu 22.674 + giữa
+18.451 + đuôi 10.991 chars giữ nguyên).
+
+Trích 314 → 340 lượt (+26, vẫn 47 nguồn). Cụm B sau mở rộng: 68 lượt — §5.3 39 lượt/10 nguồn
+([94]:14 [6]:5 [76]:5 [38]:4 [51]:3 [101]:3 [100]:2 [102]:1 [103]:1 [104]:1) · §5.9 29 lượt/4
+nguồn ([87]:17 [6]:5 [28]:4 [8]:3). DEFERRED ĐỢT 4 xử trong cụm B: B2.5 ô15 — câu baseline
+"In empirical evaluations, HippoRAG 2 has shown superior performance in maintaining knowledge
+over time, with reduced degradation... compared to both the original HippoRAG and standard RAG
+systems" trích [87] theo a10 (đúng dòng nguyên liệu, khối B2.4).
+
+Phiên ghi 2 bước: (1) c5-r6-finalize.mjs (guard idempotent + backup
+c5-r6-backups/body-before-expand.md) ghi draft 10.755 từ; (2) c5-r6-patch.mjs (backup
+body-before-p6patch.md, guard idempotent) vá 1 shingle 8-gram trùng ch4 — cụm HiVe-Mem
+"interleaving horizontal memory expansion with vertical evidence composition" (ch4 card cũ
+dùng nguyên văn a02) → paraphrase "pairing the addition of new material with the integration
+of evidence across modalities" (giữ ý a02[7]→[76], giữ tên HiVe-Mem đúng 1 lượt + [76]).
+Verify c5-r6-verify.mjs: 57 PASS / 0 FAIL — cấu trúc/band 12 · trích 8 (không đụng đánh số +
+[100]–[104] first @§5.3 đúng thứ tự + 0 treo toàn sách) · deferred B2.5 + hồi quy đợt 5 Scal/
+joint + đợt 4 P1–P6 9 · numcheck 2 (probe cụm B 5/5: 34%/42%/35%/2–3×/1,536 + 0 số ngoài
+nguyên liệu) · chống lặp 12 (28% cấm + 34% đúng 2 lượt §5.3+§5.7 + 42%/35% đúng 1 lượt §5.3
++ 4 N-cấm + HiVe-Mem 1 + TagRAG §5.1 hồi quy + 0 shingle sau vá) · transition 4 (ch4 hứa ch5
+· intro mở từ ch4 · §5.12 hứa ch6 + MỚI §5.9 kết nối §5.10 "memory hierarchies of the next
+section") · mảnh bắt buộc worklist cụm B 28/28.
+
+SỰ CỐ HẠ TẦNG giữa đợt 5–6 (ghi sổ): sandbox recycle toàn diện SAU commit fa0d450 — .env bị
+viết lại thành file: SQLite (custom.db không tồn tại), postgres ngoài sandbox mất URL, dev
+server chết (dev.log bị xoá). Khôi phục đúng tiền lệ 7975566 'Khôi phục sau sandbox reset':
+git show dcb9488^:.env > .env (URL postgres Supabase còn sống, toàn bộ manuscript nguyên vẹn
+10.755→10.760 từ đúng trạng thái đợt 5) + khởi động lại bun run dev. Đợt 6 chạy trọn sau khôi
+phục, 0 mất dữ liệu.
+
+Đợt kế (7): mở rộng cụm C §5.4 GraphRAG + §5.5 LightRAG + §5.6 LazyGraphRAG (+3.100–3.500) —
+deferred tùy TB: financial use-case §5.5 cân [74] theo a06 dòng 70 khi giãn C2.6.
