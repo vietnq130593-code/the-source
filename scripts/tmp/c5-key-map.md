@@ -466,3 +466,58 @@ không lặp) · probes chống tụt mảnh đợt 2–10 · 补 dự trữ wor
 tiêu (b3[2] hardware chi tiết 80–100 · b3[5] standardized eval metrics +
 ethics + accessibility 100–140 · b3[7] domain protocols chi tiết 60–80) —
 chỉ giãn nếu gap-scan phát hiện thiếu, không tiêu trước.
+
+---
+
+# ĐÃ THI HÀNH ĐỢT 11 (15/12/2026) — CỔNG SÀN + GAP-SCAN + CARD-CHECK VÒNG 2 + RÀ LẶP CHÉO + PROBES
+
+Cổng sàn (c5-r11-gate.mjs): body:ch5 đo từ DB **21.020 từ ≥ SÀN 18.000 (+3.020)** · băng
+đích thiết kế 19.100–22.900 ĐẠT · trần mềm 21.000 vượt +20 — **KHÔNG cần đợt 11b 衜**,
+khoán dự trữ cụm F (b3[2] hardware 80–100 · b3[5] eval/ethics/accessibility 100–140 ·
+b3[7] domain protocols 60–80) GIỮ NGUYÊN không tiêu (gap-scan không phát hiện thiếu).
+12/12 mục bảng 2.3 đo lại độc lập: 1.930 · 1.117 · 1.743 · 1.695 · 1.519 · 1.533 · 2.945 ·
+1.304 · 1.579 · 1.365 · 3.514 · 540 — khớp đợt 10 từng con.
+
+Gap-scan 11 hệ (c5-r11-gapscan.mjs khuôn cards-r7-gapscan.mjs Phase 7: ±700 ký tự +
+CẤP MỤC §, adjudication ĐÚNG MỤC NHÀ từng card; cặp bug mã hoá card phát hiện + vá ngay:
+ký hiệu F* làm lệch cột 15 ô + chuỗi GNN-subgraph 16 ký tự → 15): bảng quét
+c5-r11-gapscan.md (phần A 11 hệ chính 13 hàng tên · B tầng đoạn + X · C tổng kết ·
+D adjudication). Regex Phase 7 flag 50 ô F + 15 ô N — adjudication tay toàn bộ:
+**50/50 ô F ĐẠT** (regex hụt từ vựng ch5 — sách diễn đạt lineage/2-pha/trace/sweet-spot
+bằng văn riêng: "family line" · "before any query arrives" · "steps stack in that
+order" · "wins outright"; machine-check verify mục 3 CARD 38/38 probe đích PASS) ·
+**15/15 ô N HỢP LỆ** (dương tính giả: "second stage" giai đoạn pipeline · "LLM prompting"
+kỹ năng · "datasets/benchmark/semantic similarity/responsiveness" định tính — 0 bịa
+số do numcheck khóa toàn body). KẾT LUẬN: **11/11 hệ mức 3 hoặc ô N hợp lệ, không hệ
+tụt sau giãn.**
+
+Verify tổng c5-r11-verify.mjs (khuôn Phase 7 thu nhỏ — 9 mục): **93 PASS / 0 FAIL**:
+(1) cổng sàn 3 · (2) khuôn chốt 11 (12 heading · 0 ### · 0 Việt/CJK · 0 placeholder ·
+refs 108 liên tục · 0 trích treo toàn sách · appendix [97]–[108] · render marked sạch
+3 section · The Source sạch · **ch0–ch3 nguyên vẹn 7.184/6.357/11.321/12.346** — bảo
+chứng không đợt nào đụng chương cũ) · (3) card-check vòng 2 38/38 + N-artifact 8/8 ·
+(4) probes chống tụt: P1–P6 + 3 deferred (Scal [88] · joint support · B2.5 [87] ·
+financial [74]) + 13 hồi quy câu mở/kết/bridge đợt 5–10 + 12 hệ chính có tên +
+baseline 111 probes đợt 2 (3 probe adjudicated khớp văn mới: "the quietest limitation
+is epistemic" đợt 5 · "Domain ontologies" hoa đợt 7 · "chronological information" đúng
+mảnh B2.6 — khuôn r7-verify sửa probe khớp văn) + **mảnh worklist cụm A–F 312/312 đủ**
+(A18+B28+C52+D55+E81+F78) + **mảnh dài ≥30 ký tự đúng 1 lần 212/212** (1 trùng chuỗi
+con B1.7×C3.5 "conflict-resolution mechanisms" — 2 mảnh hợp lệ §5.3+§5.6, tách probe
+"sophisticated conflict-resolution mechanisms" riêng) · (5) numcheck 0 con số ngoài
+nguyên liệu · (6) chống lặp + N-cấm 21 (28% cấm ch2 + 34% đúng 2 lượt §5.3+§5.7 +
+42%/35% 1 lượt §5.3 + 4 N-cấm 0 match + 7 hệ 7H 0 nhắc ch5 + HiVe-Mem 1 + TagRAG 3 quy
+tắc + SimGRAG/MemFolder thuần + RAG-Fus 1 @§5.7 + 0 "3 pipeline") · (7) **rà lặp chéo
+ch0–ch3: 0 shingle 10-từ lặp nội dung** (strip heading khuôn r9/r10 + REFRAIN Phase 7;
+GraphRAG ch0 brief nguyên vẹn — card chính dồn ch5; STAR-RAG 28%/22% toàn sách 1 lần)
+· (8) trích/pool 8 (first [97]→[108] thứ tự giữ · [100]–[104] @§5.3 · [105]/[106] @§5.7
+· [107] @§5.10 · [108] @§5.11 · pool §5.11 = 8 nguồn b3 · §5.12 chỉ [2]) · (9) bảng
+đích/đạt 12/12 + phân bố trích 494 lượt (58·42·39·24·25·24·69·26·29·49·108·1).
+
+0 vá DB — đợt 11 thuần kiểm chứng (không mảnh nào thiếu, không lặp nào cần vá, khác
+Phase 7 từng vá TriRAG −10 từ). Tư liệu đợt: c5-r11-gate.mjs · c5-r11-gapscan.mjs ·
+c5-r11-verify.mjs · c5-r11-gapscan.md (bảng quét + adjudication) · c5-r11-body-dump.md
+(dump phục vụ soi tay).
+
+Đợt kế (12): chốt chương — verify tổng thể khuôn chốt 8 bước, đo tỷ lệ % core/toàn bộ,
+bảng đích/đạt từng mục, commit + push + xác minh GitHub API + báo cáo TB kèm bảng card
+11 hệ trước/sau + giải trình sàn/trần theo khoán. KHÔNG xuất bản thử PDF/EPUB.

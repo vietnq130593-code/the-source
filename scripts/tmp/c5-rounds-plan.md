@@ -309,7 +309,7 @@ heading đề xuất và đích từ từng mục: xem bảng 2.3 ở trên (v1 
 - [x] Đợt 8 — mở rộng 4: SiReRAG +1.900–2.400 (thực +2.472 → 16.332)
 - [x] Đợt 9 — mở rộng 5: GNN/PPR + Mem hierarchies +1.700–2.100 (thực +1.756 → 18.088 — VƯỢT SÀN 18.000 sớm 2 đợt)
 - [x] Đợt 10 — mở rộng 6: Silent Cascade + chốt +2.500–2.900 (thực +2.932 → **21.020** — 12/12 mục đạt band bảng 2.3; băng đích 19.100–22.900 ĐẠT; sàn khoán vượt +3.020; trần 21.000 vượt +20 — mềm)
-- [ ] Đợt 11 — cổng sàn ≥18.000 (ĐẠT SỚM 21.020 — không cần 11b 补) + gap-scan 11 hệ + rà lặp chéo + probes + card-check vòng 2
+- [x] Đợt 11 — cổng sàn ≥18.000 (ĐẠT SỚM 21.020 — không cần 11b 补) + gap-scan 11 hệ + rà lặp chéo + probes + card-check vòng 2 (15/12: 93 PASS / 0 FAIL — gap-scan 50 ô F flag adjudication đạt + 15 ô N hợp lệ · 0 shingle 10-từ chéo ch0–ch3 · mảnh A–F 312/312 + mảnh dài đúng 1 lần 212/212 · ch0–ch3 nguyên vẹn · 0 vá DB · khoán dự trữ cụm F giữ nguyên)
 - [ ] Đợt 12 — verify tổng thể · đo tỷ lệ + bảng đích/đạt 12 mục · commit · push · báo cáo TB
 
 *Tiếp theo: TB duyệt kế hoạch v2 → ra lệnh "Tiến hành đợt 1". Khuôn 12 đợt + cổng sàn
