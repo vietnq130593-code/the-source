@@ -143,3 +143,45 @@ trích 5 · 6 vá nguyên 12 · probe 32 · số 1 · chống lặp 7 · transit
 mỏng được ghi nhận đúng quy trình worklist). Deferred (ghi worklist mục 8): RAPTOR ô11 Scal
 (cụm A) · multi-agent b1[13] (cụm A — LRPLAN ngoài References) · HippoRAG 2 ô15 giãn (cụm B) ·
 financial [3]→tùy TB cân [74] (cụm C). Đợt kế (5): mở rộng cụm A §5.1+§5.2 +2.200–2.600.
+
+---
+
+# ĐÃ THI HÀNH ĐỢT 5 (15/12/2026) — MỞ RỘNG CỤM A: §5.1 STRUCTURE PROBLEM + §5.2 RAPTOR
+
+Mở rộng theo worklist cụm A (bài 1 → §5.1 8 khối A1.1–A1.8 · bài 8 → §5.2 6 khối A2.1–A2.6):
+§5.1 538 → 1.930 từ (đích bảng 2.3 1.900–2.100 ✓) · §5.2 417 → 1.117 từ (đích 1.100–1.300 ✓).
+Body toàn chương 6.375 → 8.467 từ (+2.092 — band đợt 5 7.700–9.400 ✓; ước worklist cụm
++2.200–2.600 đậu thấp hơn ~110 từ vì cả 2 mục đậu sát sàn band bảng 2.3 — sàn chương 18.000
+vẫn an toàn: dự phóng sau đợt 10 ~19.400 nếu các cụm sau đậu tương tự, cộng cổng sàn đợt 11
+và 14 mục 补 dự trữ ~1.000–1.300 từ). KHÔNG ĐỤNG ĐÁNH SỐ: refs nguyên vẹn 108, 0 nguồn mới
+(đúng nguyên tắc key-map đợt 3: đợt mở rộng trích thẳng số đã map), intro + §5.3–§5.12
+byte-identical (splice vùng §5.1→trước §5.3; đầu 1.563 chars + đuôi 36.752 chars giữ nguyên).
+
+Trích 257 → 314 lượt (+57, vẫn 47 nguồn). Cụm A sau mở rộng: 100 lượt/16 nguồn —
+[88]:27 [10]:16 [6]:11 [68]:11 [5]:6 [85]:5 [79]:4 [41]:3 [65]:3 [90]:3 [99]:3 [22]:2
+[97]:2 [98]:2 [1]:1 [15]:1. Nguồn mới [97]–[108] 38 → 39 lượt: chỉ [99] +1 (câu exit
+A1.8 "flexibility is precisely what hierarchies trade away" — epistemic limitation);
+[97]:2 [98]:2 giữ nguyên. 2 MỤC DEFERRED ĐỢT 4 xử trong cụm A:
+- RAPTOR ô11 Scal (ô mỏng duy nhất 126/127 vòng 1): câu baseline "RAPTOR's recursive
+  processing introduces computational complexity that may limit scalability for extremely
+  large corpora [88]" — trích [88] NGAY SAU CÂU đúng placement a08 ("…corpora [1]"), tách
+  khỏi câu chi tiết theo sau.
+- A1.6 multi-agent b1[13] LRPLAN ngoài References: chọn phương án (a) — viết lại mệnh đề
+  theo scope nguồn đã có ("when agents reason over graphs rather than raw text, the
+  structure supplies the relations their reasoning steps draw on" trích [68]), KHÔNG tự
+  thêm [109].
+
+Phiên ghi 2 bước (hết context phiên trước giữa chừng — đợt này vá trọn):
+(1) c5-r5-finalize.mjs (guard idempotent + backup c5-r5-backups/body-before-expand.md) ghi
+bản draft v1; (2) c5-r5-patch.mjs (backup body-before-p5patch.md) áp 2 đoạn draft v2 (Scal
+tách câu + [88] ngay sau theo worklist mục 8 cụm A · câu multi-hop "joint support — an
+answer candidate backed by both the question's semantics and the knowledge structure —"
+appositive = nguyên văn claim b1 "answer candidates supported by both question semantics
+and knowledge structure") — đối chiếu từng đoạn: đúng 2 đoạn khác, đầu/đuôi byte-identical,
+byte-khớp DB sau ghi. Verify c5-r5-verify.mjs (sửa 2 lỗi script: check Scal ternary-boolean
+luôn false + probe A2.2 sai hoa/thường): 52 PASS / 0 FAIL — cấu trúc/band 10 · trích 7
+(không đụng đánh số + [99]×3 + 0 treo toàn sách) · deferred 3 · hồi quy P1–P6 6 · numcheck 2
+(3/3 probe cụm A + 0 số ngoài nguyên liệu) · chống lặp 9 (28% cấm + 34% 2 lượt + 4 N-cấm +
+HiVe-Mem 1 + TagRAG §5.1 1 + 0 shingle 8-từ) · transition 3 + mảnh worklist 18/18.
+Đợt kế (6): mở rộng cụm B §5.3 HippoRAG 1 + §5.9 HippoRAG 2 (+2.200–2.600) — deferred
+B2.5 ô15 giãn theo a10 "maintaining knowledge over time, with reduced degradation" trích [87].

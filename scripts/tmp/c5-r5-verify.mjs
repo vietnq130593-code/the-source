@@ -100,7 +100,8 @@ ok(`0 trích treo TOÀN SÁCH (${cnt} body khác + appendix)`, treoAll === 0 && 
 console.log("════ 3. 2 MỤC DEFERRED ĐỢT 4 → ĐÃ XỬ ════");
 const scal = body.match(/may limit scalability for extremely large corpora/g) || [];
 const scalPos = body.indexOf("may limit scalability for extremely large corpora");
-ok(`RAPTOR ô11 Scal: câu baseline có mặt đúng 1 lần, trong §5.2, trích [88]`, scal.length === 1 && secOf(body, scalPos) === "2" && /\[88\]\s*$/.test(body.slice(scalPos, body.indexOf(".", scalPos) + 400).split(/(?<=\.)\s/)[0].trim().replace(/\.$/, "") ? body.slice(scalPos).match(/may limit scalability for extremely large corpora[\s\S]{0,400}?\[88\]/) !== null : body.slice(scalPos).match(/may limit scalability for extremely large corpora[\s\S]{0,400}?\[88\]/) !== null));
+const scalSent = body.slice(scalPos, scalPos + 120); // câu baseline + vài từ kế (v2: [88] ngay sau câu, đúng a08)
+ok(`RAPTOR ô11 Scal: câu baseline đúng 1 lần, trong §5.2, trích [88] ngay sau câu`, scal.length === 1 && secOf(body, scalPos) === "2" && /\[88\]/.test(scalSent));
 ok("mệnh đề multi-agent CŨ (LRPLAN, không trích) đã mất", !body.includes("agents sharing one hierarchy keep consistent domain concepts in collaborative planning"));
 const maPos = body.indexOf("the structure supplies the relations their reasoning steps draw on");
 ok("A1.6 mệnh đề multi-agent mới theo phương án (a) — scope [68], nằm §5.1", maPos > 0 && secOf(body, maPos) === "1" && /\[68\]/.test(body.slice(maPos, maPos + 300)));
@@ -191,7 +192,7 @@ const frag = [
   ["§5.1 A1.7 automated KG", "automated methods generate viable hierarchies"],
   ["§5.1 A1.8 adaptive depth", "adaptive hierarchy"],
   ["§5.1 A1.8 bias cấu trúc tiền định", "hard-codes one view of the domain"],
-  ["§5.2 A2.2 cây đệ quy", "Chunks are summarized individually"],
+  ["§5.2 A2.2 cây đệ quy", "the chunks are summarized individually"],
   ["§5.2 A2.3 GMM threshold", "Gaussian-mixture-model soft-clustering threshold"],
   ["§5.2 A2.3 minimum cluster size", "minimum cluster size"],
   ["§5.2 A2.4 mức tối ưu theo câu hỏi", "optimal level of abstraction"],
