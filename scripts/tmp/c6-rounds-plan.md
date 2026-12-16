@@ -1,0 +1,384 @@
+# CHƯƠNG 6 — SELF-REFLECTION & RETRIEVAL ERROR CORRECTION: KẾ HOẠCH CHIA ĐỢT (KHOÁN 18.000–21.000)
+
+Ngày 16/12/2026 · Theo yêu cầu TB: *"Chương 6 có 9 bài, số từ tôi muốn là 18.000–21.000;
+trước tiên tiến hành chia đợt để có thể triển khai toàn bộ nội dung với số lượng và
+chất lượng hoàn chỉnh"*. Khuôn kế hoạch: **v2 ch5** (`c5-rounds-plan.md` — đã chạy trọn
+12/12 đợt, body 21.020 từ, sàn vượt +3.020); footer chốt đợt 12 ch5 ghi sẵn: *"ch6
+Self-Reflection (9 bài) kế tiếp cùng khuôn 12 đợt + cổng sàn, đo trước đặt băng khoán
+riêng"*. Chương "Self-Reflection & Retrieval Error Correction" (chapterId
+`996c7448-a809-4365-b4aa-c0bce340a06a`, order 5 — hiển thị Chapter 6, heading §6.x),
+body hiện 0 từ.
+
+Số liệu nguyên liệu đo thực tế 16/12 (`c6-plan-measure.mjs` → `c6-plan-measure.txt`):
+9 bài gốc core **22.256** / toàn bộ **29.133** — cỡ nguyên liệu ch5 (21.996/30.054),
+hơi nặng hơn về core; **103 lượt trích duy nhất** chưa gộp (sau gộp ước 20–30 nguồn mới
+[109]+ — ch5 đã dùng hết [1]–[108]); **9 hệ chính** (mỗi bài 1 card — ít bài hơn ch5
+nhưng 3 bài trục cỡ lớn 3.999 · 3.538 · 3.157 = 48% chương) + **1 cặp bài cùng taxonomy
+lỗi (b2+b9 — 4.840 core)**: rủi ro lặp nội bộ cao nhất sách, có quy tắc riêng mục 2.5.
+Mọi con số phân bổ dưới đây là tính từ đúng các số đo đó.
+
+---
+
+## 1. KẾT LUẬN — 12 ĐỢT (+ ĐỢT 11b BẮT BUỘC NẾU CHẠM CỔNG SÀN)
+
+| đợt | tên | băng đợt (từ) | body sau đợt |
+|---|---|---|---|
+| 1 | Rà nguyên liệu + **card nội bộ 15 ô × 9 hệ chính** + worklist gắn đích từ từng khối + ownership cặp b2/b9 | 0 (chưa ghi DB) | 0 |
+| 2 | Biên tập hợp nhất 9 bài → body 10 mục §6.1–§6.10 viết THEO card (baseline mọi ô nguồn hỗ trợ) | 5.500–6.500 | 5.500–6.500 |
+| 3 | Chốt đánh số References + Appendix — nguồn mới dồn [109]+, map MỘT lần | ±0 | 5.500–6.500 |
+| 4 | Rà biên tập viên toàn văn 9 bài (~50–75 mục) + numcheck + card-check vòng 1 + rà ownership b2/b9 | +0–300 | 5.500–6.800 |
+| 5 | **Mở rộng 1 — cụm A Reflection Tokens**: §6.1 (bài 1) — core 3.999, mục dài nhất chương | +2.700–3.000 | 8.200–9.800 |
+| 6 | **Mở rộng 2 — cụm B vòng lặp sửa lỗi**: §6.2 CRAG (bài 5) + §6.5 Speculative RAG (bài 6) — core cụm 3.184 | +1.600–2.000 | 9.800–11.800 |
+| 7 | **Mở rộng 3 — cụm C cặp taxonomy lỗi**: §6.3 Error Mitigation (bài 2) + §6.4 Optimal Sequence (bài 9) — core cụm 4.840 | +2.800–3.300 | 12.600–15.100 |
+| 8 | **Mở rộng 4 — cụm D Calibration + Abstention**: §6.6 (bài 7) — core 3.538, trục thứ nhì, đợt riêng | +2.400–2.700 | 15.000–17.800 |
+| 9 | **Mở rộng 5 — cụm E phòng ngừa hai tầng**: §6.7 Rerank giảm ảo giác (bài 8) + §6.8 RAFT (bài 4) — core cụm 4.060 | +2.200–2.600 | 17.200–20.400 |
+| 10 | **Mở rộng 6 — cụm F TruthfulRAG + chốt chương**: §6.9 (bài 3) + §6.10 — core cụm 2.635 | +1.700–2.100 | 18.900–22.500 |
+| 11 | **Cổng sàn** + card-check vòng 2 + gap-scan 9 hệ + rà lặp chéo (kể cả NỘI chương) + probes: ĐO body — <18.000 → **đợt 11b 补 bắt buộc**; 18.000–18.900 → 衜 nhẹ về đích thiết kế | +0 (hoặc 补) | **≥ 18.000 (sàn cứng)** |
+| 12 | Chốt chương: verify tổng thể, đo tỷ lệ cuối, commit, push, báo cáo TB kèm bảng đích/đạt từng mục + card 9 hệ | ±0 | 18.900–22.500+ |
+
+So ch5: giữ nguyên khung quy trình đã chứng minh (card trước khi viết body · map-một-
+lần · rà biên tập viên · mở rộng theo cụm · gap-scan · cổng sàn · chốt). Khác biệt theo
+nguyên liệu riêng của ch6: **(a)** 9 bài → **10 mục** (9 hệ + chốt) thay vì 12 mục;
+**(b)** 6 cụm mở rộng tách theo cặp bài ch6 — cụm A là bài lớn nhất từng mở rộng trong
+1 đợt của cả sách (3.999 core; ch5 lớn nhất Silent Cascade 3.731 → +2.932 đạt) nhưng
+vẫn nằm trong trần 3.500 với biên; **(c)** thêm **quy tắc ownership cho cặp b2+b9**
+(mục 2.5) và đợt 11 rà shingle NỘI chương — 2 lớp chống lặp riêng của cặp taxonomy.
+KHÔNG đợt xuất bản thử PDF/EPUB (giữ chỉ thị TB từ đợt 6 ch3).
+
+---
+
+## 2. KHOÁN ĐỐI CHIẾU SỐ LIỆU THỰC ĐO
+
+### 2.1 Band 5 chương đã biên tập — CHỈ CÒN GIÁ TRỊ THAM CHIẾU (đo lại 16/12)
+
+| chương | body (từ) | bài | core (từ) | toàn bộ (từ) | giữ core | giữ toàn bộ |
+|---|---|---|---|---|---|---|
+| Ch0 The RAG Evolution Map | 7.184 | 5 | 8.377 | 11.975 | 85,8% | 60,0% |
+| Ch1 Query Transformation | 6.357 | 7 | 11.794 | 14.875 | 53,9% | 42,7% |
+| Ch2 Fusion & Rerank | 11.321 | 11 | 19.583 | 24.070 | 57,8% | 47,0% |
+| Ch3 Retrieval Units | 12.346 | 10 | 22.795 | 28.323 | 54,2% | 43,6% |
+| Ch5 Summary Trees & KG | 21.020 | 11 | 21.996 | 30.054 | 95,6% | 69,9% |
+
+Band 4 chương ch1–ch3: 42,7–47,0% thước toàn bộ · 53,9–57,8% thước core — mô hình
+"chưng cất". Khoán 18.000–21.000 đi lối ch5: **triển khai gần trọn khối đặc thù 9 bài**
+thay vì chưng cất. Band giữ ở đây chỉ để biết ch6 vượt bao nhiêu và giải trình cuối chương.
+
+### 2.2 Khoán → tỷ lệ giữ nguyên liệu
+
+| mốc | body (từ) | % core (22.256) | % toàn bộ (29.133) | tính chất |
+|---|---|---|---|---|
+| **Sàn khoán** | **18.000** | **80,9%** | **61,8%** | CỨNG — không được xuống dưới |
+| Trần khoán | 21.000 | 94,4% | 72,1% | mềm — vượt được |
+| Đích thiết kế (băng 12 đợt) | 19.450–21.350 | 87–96% | 67–73% | sàn dư biên +1.450 |
+| Phân bổ 10 mục (mục 2.3) | 19.450–21.350 | 87–96% | tâm ~20.400 | tâm ~70% toàn bộ |
+
+Ghi chú tính khả thi (khớp thực nghiệm ch5): body > 80% core là bình thường ở mức triển
+khai trọn — văn body gồm nội dung đặc thù chuyển ngữ + văn kết nối của sách (mở mục,
+so sánh chéo hệ, transition Intervention Map); mức 81–94% core tương ứng triển khai
+~75–85% khối đặc thù mỗi bài + ~10–15% văn kết nối — **không cần nguồn mới nào ngoài
+9 bài đã có**; độ phủ tăng chứ nguyên liệu không đổi.
+
+### 2.3 Phân bổ đích 10 mục (căn cắt theo core từng bài — đích CHIỀU SÂU từng hệ)
+
+| mục | hệ chủ đạo (bài nuôi) | core | đích cuối (từ) | ~% core |
+|---|---|---|---|---|
+| §6.1 | Reflection tokens — tự đánh giá thay kiểm chứng ngoài (bài 1) | 3.999 | 3.400–3.600 | 85–90% |
+| §6.2 | CRAG — vòng tự sửa rewrite + web search (bài 5) | 1.832 | 1.550–1.750 | 85–96% |
+| §6.3 | Bản đồ 3 loại lỗi truy xuất + chi phí từng lớp (bài 2) | 3.157 | 2.700–2.900 | 86–92% |
+| §6.4 | Trình tự tối ưu can thiệp + biến thể domain (bài 9) | 1.683 | 1.450–1.650 | 86–98% |
+| §6.5 | Speculative RAG — kinh tế vòng lặp + điểm dừng (bài 6) | 1.352 | 1.150–1.350 | 85–100% |
+| §6.6 | Hiệu chuẩn độ tin cậy + abstention (bài 7) | 3.538 | 3.000–3.200 | 85–90% |
+| §6.7 | Rerank hybrid search giảm ảo giác — góc ch6 (bài 8) | 2.631 | 2.200–2.400 | 84–91% |
+| §6.8 | RAFT — huấn luyện chịu nhiễu distractor (bài 4) | 1.429 | 1.250–1.400 | 88–98% |
+| §6.9 | TruthfulRAG — xung đột cross-modality (bài 3) | 2.635 | 2.250–2.450 | 85–93% |
+| §6.10 | Chốt + transition ch7 | — | 500–650 | — |
+| | **TỔNG** | **22.256** | **19.450–21.350** | **87–96%** |
+
+Cơ chế đạt độ sâu: 9 bài có **59 heading con gốc** (b1:8 · b2:8 · b3:5 · b4:5 · b5:6 ·
+b6:6 · b7:6 · b8:6 · b9:9) → mỗi heading có cụm `###` tương ứng trong body **≥150–250
+từ khi nguồn hỗ trợ** (ước ~60–75 khối ### toàn chương), mọi con số đặc thù + bảng +
+trace của bài có mặt và đã đối chiếu; §6.1/§6.6 dài nhất chương vì 2 bài trục (3.999/
+3.538) phải triển khai gần trọn; §6.3 kế tiếp (3.157); §6.4 gọn nhưng b9 có 9 heading
+nên mật độ khối cao nhất chương (6 heading/1 mục ~240 từ/khối).
+
+### 2.4 Mật độ hệ + phân tầng xử lý (thước hệ RAG chương này)
+
+Đếm tên/khái niệm trong 9 bài: confidence 172 · Reflection 121 · verification 57 ·
+critic 51 · hallucination 47 · web search 45 · reflection token 43 · query rewriting
+43 · sequence 42 · uncertainty 39 · calibration 30 · adaptive 29 · CRAG 24 ·
+speculative 17 · abstention 17 · retrieval failure 15 · self-reflection 11 · entropy 11.
+
+| tầng | hệ | mức xử lý ở ch6 |
+|---|---|---|
+| **Card chính (9 hệ)** | Reflection Tokens (b1) · Error-Mitigation Framework (b2) · TruthfulRAG (b3) · RAFT (b4) · CRAG (b5) · Speculative RAG (b6) · Confidence Calibration + Abstention (b7) · Rerank-for-Hallucination (b8) · Optimal Sequence (b9) | mục § riêng + card 15 ô (system-cards-checklist.md) mức **3** hoặc ô N hợp lệ; đích từ theo bảng 2.3 |
+| **Tầng đoạn (hệ phụ có nguồn trong 9 bài)** | Self-RAG · CoVe/Chain-of-Verification · FLARE · DRAGIN · Search-o1 · semantic cache/GPTCache… (tùy bài gốc nhắc — đợt 1 dump đếm chính xác từng cái) | mức tối đa nguồn cho phép theo checklist ("hệ phụ ít nhất đủ các mục nguồn còn hỗ trợ"): 1–5 câu đến 1 đoạn cơ chế đầy đủ, nằm đúng mục chủ đề (hệ self-reflection §6.1 · vòng sửa §6.2/§6.5 · calibration §6.6 · v.v.) |
+| **Tầng tham chiếu (không lặp chương khác)** | reranker/hybrid search (card chính ch2 — §6.7 chỉ góc giảm ảo giác) · embedding/contextual (ch3 brief) · adaptive depth/Self-Route/Router (card ch7 — §6.5 chỉ nhận forward-ref) · GPTCache (bài a2 ch7 nếu liên quan) | giữ nguyên tham chiếu ngắn hiện có; card chính nằm chương khác — rà lặp chéo đợt 11 |
+
+### 2.5 QUY TẮC RIÊNG CẶP TAXONOMY b2+b9 (điểm khác ch5 — chống lặp nội bộ)
+
+b2 (3.157) và b9 (1.683) **cùng phả hệ lỗi** source deficiency / query misalignment /
+knowledge base absence — 4.840 core gộp trong 1 cụm. Là tài sản lớn (được 2 mục dày)
+nhưng cũng rủi ro lặp nội bộ cao nhất sách. Ba quy tắc:
+
+1. **Mỗi mảng đề tài CHỈ viết 1 lần — gán "sở hữu"**: bản đồ 3 loại lỗi + cơ chế từng
+   LỚP khắc phục + chi phí theo lớp → sở hữu §6.3 (nuôi từ b2, b9 bổ sung mảng riêng);
+   trình tự tối ưu + chi phí theo THỨ TỰ can thiệp + biến thể domain + emerging adaptive
+   frameworks → sở hữu §6.4 (nuôi từ b9, b2 bổ sung mảng riêng). Mảng nào cả 2 bài cùng
+   có thì mục sở hữu triển khai trọn, mục kia **trỏ tham chiếu chéo nội chương**
+   (§6.3 ↔ §6.4), KHÔNG diễn lại.
+2. **Đợt 1 ghi ownership từng heading vào worklist** (cột "mục sở hữu"); đợt 4 rà chéo
+   khi card-check vòng 1; đợt 7 viết 2 mục chung 1 phiên để so trọn phả hệ (tiền lệ
+   HippoRAG 1+2 đợt 6 ch5).
+3. **Đợt 11 shingle 10-từ NỘI CHƯƠNG** giữa 10 mục (ch5 chỉ rà chéo ch0–ch3 — ch6 thêm
+   cả nội chương vì có cặp taxonomy); phát hiện lặp → vá theo quy trình guard +
+   backup + rollback.
+
+---
+
+## 3. VÌ SAO 12 ĐỢT — 4 LUẬN ĐIỂM
+
+1. **Định lượng buộc tách 6 đợt mở rộng.** Khoán đòi mở rộng **+13.400–15.700** trên
+   nền skeleton ~5.500–6.500 (ch5 thực tế +14.645 — cùng cỡ). Công suất 1 đợt đã kiểm
+   chứng: ch5 +1.700 đến +2.932/đợt, trần an toàn đặt **≤3.500/đợt** (ch3 từng +4.110
+   nhưng tái diễn sự cố rollback). 13.400 / 3.500 = 3,8 → tối thiểu 4; chốt **6 đợt**
+   (trung bình +2.200–2.600) để mỗi cụm chất liệu gói trọn 1 phiên, có biên thở cho
+   verify + commit, không đè 3 bài trục (3.999 / 3.538 / 3.157 = 48% chương) vào cùng
+   đợt (rủi ro "quá tải ngữ cảnh dẫn thiếu sót" — bài học Phase 0).
+2. **6 cụm tách theo cặp bài tự nhiên, không đè chất liệu:** (1) b1 — trục lớn nhất
+   chương, mở chương một mình (được cả biên cho 8 heading + tầng hệ phụ §6.1); (2) b5+b6
+   — hai vòng lặp sửa lỗi (CRAG dò-hỏng-sửa bằng web search · Speculative lặp refine có
+   điểm dừng kinh tế — cùng câu hỏi "sửa đến khi nào" nên viết chung 1 phiên so cặp);
+   (3) b2+b9 — cặp taxonomy (mục 2.5), 4.840 core chia 2 mục ownership rõ; (4) b7 — trục
+   3.538 đợt riêng như bài trục (ch5 cho Silent Cascade 3.731 đợt riêng); (5) b8+b4 —
+   cặp "phòng ngừa hai tầng" (chọn đúng ngay khâu truy xuất · huấn luyện chịu nhiễu ở
+   tầng training — đúng tính chất cặp); (6) b3 + chốt — multimodal mở rộng chương +
+   khép Intervention Map + transition ch7. Tổng 6 cụm = đúng 22.256 core, không bài
+   nào bị xẻ giữa.
+3. **Chuẩn card 15 điểm giữ khuôn ch5:** card nội bộ TRƯỚC khi viết body (đợt 1 — quy
+   trình chương 5+, cards-program-plan mục 7); viết theo card ngay vòng đầu (đợt 2);
+   mở rộng theo ô F của từng cụm (đợt 5–10); gap-scan + card-check vòng 2 (đợt 11).
+   Không phát minh quy trình mới — mọi bước theo khuôn đã chạy (Phase 0 · c4 đợt 4-6 ·
+   Phase 7 · 7H · ch5 trọn 12 đợt).
+4. **Cổng sàn là điểm kiểm soát bắt buộc:** sàn 18.000 cứng, đợt 11 đo body trước khi
+   chốt — thiếu là 衜 (đợt 11b, 1 phiên riêng từ khoán dự trữ worklist) chứ không để
+   hụt sàn rồi giải trình. Cùng cơ chế quản trị đã giữ ch5 đạt sàn sớm 2 đợt.
+
+**Phương án đã cân nhắc và loại:**
+- *10 đợt (4 đợt mở rộng ~+3.400–3.900):* buộc ghép 2 cụm có bài trục — hoặc cụm C
+  4.840 + cụm D 3.538 chạm ~8.400 core/phiên, hoặc cụm A 3.999 + cụm C 4.840 ~8.800 —
+  đúng rủi ro quá tải Phase 0 đã cảnh báo.
+- *14+ đợt (8 đợt mở rộng ~+1.700):* mỗi đợt lép, chi phí verify + commit + báo cáo
+  tăng không tương xứng; ch5 v2 từng loại phương án tương tự vì lý do này — 6 đợt
+  opening đây đày phiên (trung bình +2.200–2.600), số đợt do khối việc, không phải
+  cắt nhỏ cho có.
+- *Nâng skeleton đợt 2 lên 7.500–8.500 để bớt đợt mở rộng:* đợt 2 các chương cũ đã
+  chạy ~5.500–6.500 là trần ổn định của 1 phiên viết mới + verify (ch3 · ch4 · ch5
+  đều vậy); cố viết dày hơn vòng đầu đúng lối "viết mỏi rồi vá" mà chương 5 đang bỏ đi.
+
+---
+
+## 4. CẤU TRÚC 10 MỤC (chuẩn giọng heading sách)
+
+Mở "The Rise of Reflection Tokens" — tiếp mầm self-correcting [2] mà §5.12 ch5 đã hứa
+("mirror self-reflection Chapter 1 promised"); khép Intervention Map + transition ch7
+(Routers, Active Retrieval & Agentic RAG). Mạch quyết định: **tự đánh giá** (§6.1) →
+**tự sửa từng vòng** (§6.2 CRAG dò-hỏng-sửa · §6.5 lặp refine dừng đúng lúc) → **sửa
+theo bản đồ lỗi** (§6.3 3 loại lỗi + chi phí lớp · §6.4 trình tự tối ưu) → **biết mình
+không biết** (§6.6 calibration + abstention — khi nào từ chối thay vì sửa) → **đỡ phải
+sửa** (§6.7 chọn đúng khâu truy xuất · §6.8 huấn luyện chịu nhiễu · §6.9 đa phương
+thức) → **chốt** (§6.10).
+
+| mục | bài nuôi | thứ tự chapterOrder |
+|---|---|---|
+| §6.1 Reflection tokens | b1 Reflection Tokens in LLMs | 01 |
+| §6.2 CRAG | b5 Corrective RAG | 05 |
+| §6.3 Bản đồ lỗi + chi phí lớp | b2 Optimizing Retrieval Error Mitigation | 02 |
+| §6.4 Trình tự tối ưu | b9 The Optimal Sequence | 09 |
+| §6.5 Speculative RAG | b6 The Economic Efficiency of Speculative RAG | 06 |
+| §6.6 Calibration + abstention | b7 Confidence Calibration | 07 |
+| §6.7 Rerank giảm ảo giác | b8 The Critical Role of Reranking | 08 |
+| §6.8 RAFT | b4 Fine-Tuning with Distractor Documents | 04 |
+| §6.9 TruthfulRAG | b3 TruthfulRAG for Multimodal Systems | 03 |
+| §6.10 Chốt + transition ch7 | — | — |
+
+Bảng bài→mục + heading đề xuất + đích từ từng mục: bảng 2.3 ở trên.
+
+---
+
+## 5. CHI TIẾT 12 ĐỢT
+
+### ĐỢT 1 — Rà nguyên liệu + card nội bộ + worklist gắn đích (khuôn Phase 0 thu nhỏ)
+- Đọc đủ 9 bài gốc (core 22.256 — dump `c6-r0-dump.mjs` khuôn c5-r0-dump.mjs, backup
+  trước mọi ghi DB).
+- Lập **card nội bộ 15 ô × 9 hệ chính** (khuôn cards-internal.md, quy ước F/K/P/N/X).
+  Mỗi ô: trích nguyên văn + vị trí bài, hoặc "nguồn không hỗ trợ" (không bịa).
+- Hệ phụ tầng đoạn (mục 2.4): đếm từ dump từng cái (Self-RAG · CoVe · FLARE · DRAGIN ·
+  Search-o1 · semantic cache… tùy bài gốc nhắc) — ghi mức tối đa nguồn.
+- **Cross-chapter quyết định trước:** rerank/hybrid card chính giữ ch2 (§6.7 chỉ khai
+  thác góc "cơ chế giảm ảo giác" — cấm chép bảng so sánh reranker ch2, tham chiếu
+  không copy attribution); RAFT/distractor card chính ch6 (ch3 chỉ tham chiếu ngược);
+  adaptive depth/Self-Route card ch7 — §6.5 stopping point KHÔNG lấn (kinh tế vòng
+  lặp là mảng ch6); confidence/calibration card chính ch6 (ch0 brief giữ nguyên);
+  [1]–[108] tái dùng 100% khi trùng (9 bài nhiều nguồn chắc trùng ch1–ch5).
+- **Ghi ownership cặp b2+b9** (mục 2.5) vào worklist cột "mục sở hữu".
+- Sinh worklist `c6-r0-worklist.md` khuôn c5-r0-worklist.md nhưng **gắn đích từ từng
+  khối** (mỗi heading con 9 bài → cụm ### đích + ước từ, tổng khớp bảng 2.3), tách sẵn
+  6 cụm A–F cho đợt 5–10; chừa mục "dự trữ 衜" cho đợt 11b (khối đặc thù nguồn còn dư
+  sau khi phân bổ — ưu tiên con số/bảng/trace chưa dùng).
+- Sản phẩm: cards-internal phần ch6 + worklist. KHÔNG đụng DB body.
+
+### ĐỢT 2 — Biên tập hợp nhất 9 bài → body 10 mục (khuôn ch3/ch4/ch5 đợt 2)
+- Viết §6.1–§6.10 **theo card**: mọi ô nguồn hỗ trợ có baseline ≥1 câu đúng mức ngay
+  vòng đầu; hệ phụ tầng đoạn đạt mức câu cơ chế; 10 mục liền mạch; mở chương nối lời
+  hứa §5.12 ch5.
+- Đích 5.500–6.500 từ. 100% trích từ nguyên liệu 9 bài + tái dùng [1]–[108] khi trùng;
+  nguồn mới đánh số tạm `{{ch6-n}}` — chưa chạm [109]+.
+- Ghi DB: `c6-r1-finalize.mjs` guard idempotent + backup + rollback (khuôn c5-r1/c3-r5).
+  Văn phong cards-program-plan mục 6; English toàn văn; 0 ký tự Việt/CJK.
+
+### ĐỢT 3 — Chốt đánh số [109]+ map MỘT lần (khuôn ch5 đợt 3 · c5-r2-finalize)
+- Gộp trùng 103 lượt trích → ước 20–30 nguồn mới → đánh [109]+ liên tục, đồng bộ
+  References + Appendix + body trong MỘT lần ghi. Verify: đánh số liên tục toàn sách
+  [1]–[108+n], 0 trích treo, chú giải khớp, thứ tự first-appearance đúng.
+
+### ĐỢT 4 — Rà biên tập viên toàn văn (khuôn ch5 đợt 4)
+- Đối chiếu body HOÀN TẤT với TỪNG bài trong 9 bài — chuẩn đối chiếu là **đích bảng
+  2.3**, dự kiến ~50–75 mục.
+- Rà mọi con số (numcheck khuôn c3-r4); card-check vòng 1: ô F nào thiếu → ghi worklist
+  đúng cụm mở rộng; **rà ownership b2/b9** (mục 2.5 — 0 mảng viết 2 lần); soát
+  transition ch5→ch6 (§5.12 đã hứa) và §6.10→ch7.
+
+### ĐỢT 5 — Mở rộng 1: cụm A §6.1 Reflection Tokens (b1 · core 3.999)
+- 8 heading gốc: rise of reflection tokens · replacing external verification ·
+  training cost implications · auditability challenges · uncertainty quantification ·
+  prestige bias in self-reports · efficiency/token optimization · future trajectories —
+  đủ 8 khối ### (14 trích duy nhất — nhiều nhất chương cùng b2/b9); tầng hệ phụ
+  self-reflection (Self-RAG/CoVe… đúng mức dump).
+- Đích +2.700–3.000 (§6.1 lên 3.400–3.600 — mục dài nhất chương). Bài lớn nhất từng
+  mở rộng 1 đợt của sách — trần 3.500 còn biên (tiền lệ ch5 Silent Cascade 3.731 →
+  +2.932).
+
+### ĐỢT 6 — Mở rộng 2: cụm B §6.2 CRAG + §6.5 Speculative RAG (b5+b6 · core 3.184)
+- b5 → §6.2: retrieval challenge · CRAG architecture + query rewriting (retrieval
+  evaluator lightweight) · web search for factual verification · performance số liệu ·
+  implementation challenges · applications — 6 khối.
+- b6 → §6.5: economic efficiency of speculative draft-verify · mechanisms of cost
+  reduction · iterative retrieve-generate-refine · optimal stopping point ·
+  controversies · future — 6 khối; **stopping point KHÔNG lấn ch7 adaptive depth**
+  (kinh tế vòng lặp là mảng ch6; router forward-ref ch7).
+- Đích +1.600–2.000 (§6.2 ~1.550–1.750 · §6.5 ~1.150–1.350).
+
+### ĐỢT 7 — Mở rộng 3: cụm C cặp taxonomy §6.3 + §6.4 (b2+b9 · core 4.840)
+- b2 → §6.3: source deficiency errors + mitigation · query misalignment + mitigation ·
+  KB absence + fallback · cost analysis từng lớp · KG integration · controversies ·
+  future — bản đồ 3 loại lỗi + chi phí từng LỚP thuốc (sở hữu).
+- b9 → §6.4: trình tự tối ưu can thiệp + comparative cost theo THỨ TỰ · domain-specific
+  variations · emerging adaptive frameworks · future — viết chung 1 phiên với §6.3 để
+  so trọn phả hệ (tiền lệ HippoRAG 1+2); tuân quy tắc ownership 2.5 — mảng trùng trỏ
+  chéo, KHÔNG diễn lại.
+- Đích +2.800–3.300 (§6.3 ~2.700–2.900 · §6.4 ~1.450–1.650).
+
+### ĐỢT 8 — Mở rộng 4: cụm D §6.6 Calibration + Abstention (b7 · core 3.538)
+- 6 heading gốc: challenge of confidence calibration · mechanisms for confidence
+  quantification (verbalized · entropy · token-level) · implementing abstention
+  strategies · error redistribution hallucination↔abstention · advances and
+  controversies · future — trục thứ nhì chương (3.538) — đợt riêng, không ghép.
+- Đích +2.400–2.700 (§6.6 lên 3.000–3.200 — mục dài thứ nhì chương).
+
+### ĐỢT 9 — Mở rộng 5: cụm E §6.7 Rerank giảm ảo giác + §6.8 RAFT (b8+b4 · core 4.060)
+- b8 → §6.7: challenge of hallucination · role of reranking in assessing relevance/
+  credibility · mechanisms for effective reranking · trade-offs + implementation ·
+  future — **CHỈ góc "cơ chế giảm ảo giác"**, card chính rerank giữ ch2 (mục 2.4 tầng
+  tham chiếu — tham chiếu ch2 không chép).
+- b4 → §6.8: challenge of document loss in fine-tuning · RAFT framework (intentionally
+  incorrect chains in distractor documents) · mechanisms of enhanced noise tolerance ·
+  controversies · practical applications + future — tầng huấn luyện, card chính ch6.
+- Đích +2.200–2.600 (§6.7 ~2.200–2.400 · §6.8 ~1.250–1.400).
+
+### ĐỢT 10 — Mở rộng 6: cụm F §6.9 TruthfulRAG + §6.10 chốt (b3 · core 2.635)
+- b3 → §6.9: cross-modality conflicts challenge · TruthfulRAG's conflict resolution
+  mechanism · potential benefits of integration · key implementation challenges ·
+  future research — multimodal mở rộng chương (bắt cầu nguồn [13]/[15] đã map ch5 nếu
+  trùng).
+- §6.10 → chốt Intervention Map (9 hệ đã mua — cái gì đã trả, line audit) + transition
+  ch7 Routers/Agentic; 500–650.
+- Đích +1.700–2.100. **Sau đợt này body phải ≥ 18.900** (tâm 20.400); sàn khoán 18.000
+  vẫn được cổng đợt 11 bảo hộ.
+
+### ĐỢT 11 — CỔNG SÀN + card-check vòng 2 + gap-scan + rà lặp chéo + probes (khuôn Phase 7 thu nhỏ)
+- **Cổng sàn:** đo body — <18.000 → **đợt 11b 衜 bắt buộc** (1 phiên riêng, chèn khối
+  dự trữ worklist theo đúng quy trình guard + verify, đích đưa về ≥19.000);
+  18.000–18.900 → 衜 nhẹ về đích thiết kế. Không đóng chương khi dưới sàn — ràng buộc
+  tuyệt đối.
+- Gap-scan 9 hệ (±700 + cấp mục §): mức 3 hoặc N hợp lệ, không hệ tụt sau giãn.
+- **Rà lặp chéo ch0–ch5 (shingle 10-từ) + NỘI CHƯƠNG 10 mục** (quy tắc 2.5 — điểm mới
+  so ch5 vì cặp taxonomy); rerank ch2 giữ card; confidence ch0 giữ brief.
+- Probes chống tụt: mọi mảnh đợt 2–10 còn đúng 1 lần. Vá lặp nếu có (guard + backup +
+  rollback, khuôn cards-r7-patch).
+
+### ĐỢT 12 — Chốt chương
+- Verify tổng thể khuôn chốt 8 bước (refs liên tục · 0 trích treo · chú giải khớp ·
+  render marked sạch · 0 ký tự Việt/CJK · 10 mục nguyên vẹn · số từ cuối · preface/
+  thương hiệu không đụng).
+- Đo tỷ lệ cuối: % core/toàn bộ, đối chiếu bảng đích 2.3 từng mục (đạt/hụt/vượt),
+  giải trình theo khoán — sàn đạt ở mức nào, trần vượt bao nhiêu.
+- KHÔNG xuất bản thử PDF/EPUB. Commit tư liệu toàn chương + push origin + xác minh
+  GitHub API + báo cáo TB kèm bảng card 9 hệ trước/sau + bảng đích/đạt 10 mục.
+
+---
+
+## 6. ĐẢM BẢO "ĐỦ 15 CARD MỌI HỆ" (chuẩn system-cards-checklist.md)
+
+1. **Lập trước** (đợt 1): card 15 ô × 9 hệ chính; ô thiếu nguồn ghi "nguồn không hỗ
+   trợ" — verify sau không đòi (bài học LazyGraphRAG Phase 0).
+2. **Viết theo card** (đợt 2): mọi ô nguồn hỗ trợ có baseline ngay vòng đầu.
+3. **Mở rộng theo ô** (đợt 5–10): mỗi cụm triển khai trọn các ô F của các hệ trong cụm
+   đến đích bảng 2.3; hệ lớn (b1, b7) có đợt riêng/cụm riêng.
+4. **Hệ nhỏ — tầng đoạn đúng mức tối đa nguồn** (Self-RAG · CoVe · FLARE · DRAGIN ·
+   Search-o1 · semantic cache… theo dump đợt 1): theo checklist "hệ phụ ít nhất đủ các
+   mục nguồn còn hỗ trợ" — không bịa, không điểm danh suông.
+5. **Kiểm 3 lớp:** card-check vòng 1 (đợt 4) → mở rộng đối chiếu worklist (đợt 5–10) →
+   gap-scan + card-check vòng 2 + cổng sàn (đợt 11).
+6. **Cross-chapter không lặp, không đụng đánh số:** mỗi mảng card viết đúng 1 lần ở
+   ch6; [1]–[108] tái dùng 100%; nguồn mới chỉ [109]+ một lần (đợt 3); cặp b2+b9 thêm
+   ownership nội chương (mục 2.5).
+
+---
+
+## 7. NGUYÊN TẮC CHỐT (theo chỉ thị TB ch3/ch4/ch5 + khoán mới)
+
+1. **Khoán quản độ dài ch6:** sàn 18.000 cứng (cổng đợt 11), trần 21.000 mềm (vượt
+   được); băng từng đợt là ước vận hành — điểm rơi cuối do nội dung quyết định NHƯNG
+   không được xuống dưới sàn. Band chương trước chỉ còn tham chiếu kỹ thuật.
+2. Chiều sâu là trọng tâm: mọi heading con bài gốc có cụm ### tương ứng khi nguồn hỗ
+   trợ (59 heading gốc → ước 60–75 khối ###); mọi con số đặc thù có mặt và đã đối
+   chiếu; không điểm danh 1 câu cho hệ chính.
+3. Không nhồi nguồn ngoài phạm vi; không bịa ô card thiếu nguồn (ghi N hợp lệ).
+4. Mỗi đợt độc lập trọn 1 phiên (dump → draft → finalize guard idempotent → verify →
+   key-map → commit → push → báo cáo TB trước khi sang đợt kế) — không gộp đợt.
+5. Script ghi DB đều có guard idempotent + backup + rollback (khuôn c5-r1/c5-r8/c5-r10);
+   tư liệu + key-map ghi đợt + ngày (`c6-key-map.md`).
+6. Mỗi đợt mở rộng đo body ngay trong verify và báo cáo số đạt/băng — phát hiện trượt
+   sớm, không dồn về cuối.
+7. English toàn văn; 0 ký tự Việt/CJK trong body; KHÔNG xuất bản thử PDF/EPUB.
+
+---
+
+## 8. CHECKLIST THEO DÕI
+
+- [ ] Đợt 1 — rà nguyên liệu + card 9 hệ + worklist gắn đích từ + ownership b2/b9 (chưa ghi DB)
+- [ ] Đợt 2 — body 10 mục theo card, 5.500–6.500
+- [ ] Đợt 3 — dồn [109]+ một lần, verify đánh số
+- [ ] Đợt 4 — rà biên tập viên + numcheck + card-check vòng 1 + rà ownership
+- [ ] Đợt 5 — mở rộng 1: cụm A §6.1 Reflection Tokens +2.700–3.000
+- [ ] Đợt 6 — mở rộng 2: cụm B §6.2 CRAG + §6.5 Speculative RAG +1.600–2.000
+- [ ] Đợt 7 — mở rộng 3: cụm C §6.3 + §6.4 cặp taxonomy +2.800–3.300
+- [ ] Đợt 8 — mở rộng 4: cụm D §6.6 Calibration + Abstention +2.400–2.700
+- [ ] Đợt 9 — mở rộng 5: cụm E §6.7 Rerank + §6.8 RAFT +2.200–2.600
+- [ ] Đợt 10 — mở rộng 6: cụm F §6.9 TruthfulRAG + §6.10 chốt +1.700–2.100
+- [ ] Đợt 11 — cổng sàn ≥18.000 + card-check vòng 2 + gap-scan 9 hệ + rà lặp chéo + nội chương + probes
+- [ ] Đợt 12 — chốt chương
+
+*Tiếp theo: TB duyệt kế hoạch → ra lệnh "Tiến hành đợt 1". Sau ch6: ch7 Routers 12 bài ·
+ch8 Measuring 6 bài · ch9 Security 3 bài — cùng khuôn, mỗi chương đo trước đặt băng
+khoán riêng theo phương pháp `c6-plan-measure.mjs`.*

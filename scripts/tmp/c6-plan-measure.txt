@@ -1,0 +1,11 @@
+9 bài ch6: core 22256 / toàn bộ 29133
+body hiện 0 từ
+Reflection Tokens in LLMs: Replacing External Verification at What Cost? [core 3999/toàn 4982]
+Optimizing Retrieval Error Mitigation: A Cost-Effective Framework for RAG Systems [core 3157/toàn 4144]
+TruthfulRAG for Multimodal Systems: Resolving Cross-Modality Conflicts in Knowledge-Intensive Applications [core 2635/toàn 3306]
+Fine-Tuning Retrieval-Augmented Models with Distractor Documents for Robust Performance Against Document Loss [core 1429/toàn 2248]
+Corrective RAG: Self-Correcting Retrieval Through Query Rewriting and Web Search [core 1832/toàn 2501]
+The Economic Efficiency of Speculative RAG: Optimizing Model Hierarchies and Iterative Retrieval Cycles [core 1352/toàn 1986]
+Confidence Calibration in Retrieval-Augmented Generation: Mechanisms for Optimizing Reliability [core 3538/toàn 4303]
+The Critical Role of Reranking in Hybrid Search for Reducing Hallucination in RAG Systems [core 2631/toàn 3295]
+The Optimal Sequence for Addressing Retrieval Failures in RAG Systems [core 1683/toàn 2368]
