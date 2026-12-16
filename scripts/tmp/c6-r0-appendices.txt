@@ -1,0 +1,288 @@
+
+
+@@@@ [01] Reflection Tokens in LLMs: Replacing External Verification at What Cost?
+## Research Appendix
+
+[1] The Value of Thinking: Learning When to Reason in Hybrid Decision Models explores the "zero-or-T thinking" paradigm, a novel approach where models either answer directly or engage in deeper thinking before responding. This research demonstrates that this approach can significantly reduce token consumption while maintaining accuracy within the model's training distribution.
+
+[2] Reliable and Efficient Decision-Making introduces uncertainty-guided adaptive reasoning as a method for improving LLM agent efficiency. The research proposes an active reasoning trigger mechanism based on uncertain guidance, jointly modeling token-level entropy and semantic confidence to optimize decision-making processes.
+
+[3] When Expert Disagreement Hurts investigates prestige bias in LLM decision revision, finding that models often abandon correct answers when revising their own decisions. The research introduces a controlled two-pass audit technique to distinguish between corrections of genuine errors and abandonment of correct answers.
+
+[4] PseudoAct focuses on leveraging pseudocode synthesis for flexible planning and action control in LLM agents. The research demonstrates that traditional reactive decision-making paradigms often lead to redundant tool usage and unstable reasoning, while reflection-based approaches can significantly reduce token consumption in complex tasks.
+
+[5] Agentic Large Language Models, a Survey provides a comprehensive review of agentic LLMs that reason, act, and interact. The research highlights the challenges in developing evaluation protocols for these systems, particularly regarding the assessment of internal reasoning processes and reliability.
+
+[8] A Survey of Knowledge Graph Enhanced Retrieval-Augmented Generation examines the integration of knowledge graphs with LLMs to improve factual reliability. The research emphasizes that while LLMs often rely on static training data, knowledge graphs can provide up-to-date, structured information that enhances both efficiency and reliability.
+
+[9] Research on Graph-Retrieval Augmented Generation proposes combining chain-of-thought prompting with self-instruction generation and pruning based on historical text knowledge graphs. This approach aims to address domain knowledge gaps in general large language models for specialized domains like historical text analysis.
+
+[11] Read Less, Solve More presents sparse reading techniques that allow models to extract only the most relevant information from external sources. The research demonstrates that combining sparse reading with reflection mechanisms can achieve token savings of up to 60% in complex tasks while maintaining comparable accuracy.
+
+[14] G-CAST: Governed Continual Self-Training focuses on developing techniques for updating LLM agents under evolving demands. The research introduces methods for maintaining consistency with established knowledge bases while adapting to new information and requirements, which is particularly relevant for reflection-capable systems.
+
+## Dataset and Metrics
+
+- Token Efficiency Ratio: Measures the reduction in token consumption when using reflection tokens compared to traditional reasoning approaches
+- Accuracy-Reflection Trade-off: Quantifies the relationship between reflection depth and output accuracy across different domains
+- Auditability Score: Assesses the transparency and verifiability of self-reflective decision-making processes
+- Uncertainty Quantification Accuracy: Evaluates the precision of confidence metrics in guiding reflection decisions
+- Prestige Bias Index: Measures the tendency of models to prefer authoritative-sounding but incorrect answers over simple correct ones
+
+
+@@@@ [02] Optimizing Retrieval Error Mitigation: A Cost-Effective Framework for RAG Systems
+## Research Appendix
+
+[1] Enhancing Retrieval Augmented Generation Systems with Knowledge Graphs introduces a comprehensive approach to enriching knowledge graphs for improved information retrieval, addressing contemporary challenges in answering user queries through integrated methodologies.
+
+[2] Knowledge graph-based retrieval-augmented generation on enterprise knowledge graphs explores how KG-RAG enables structured retrieval in enterprise environments, enhancing Large Language Models with external knowledge sources while maintaining structured relationships.
+
+[3] StructuGraphRAG presents structured document-informed knowledge graphs that overcome limitations of traditional vector similarity search in RAG systems by incorporating document structures into knowledge representation.
+
+[4] Think-on-Graph 2.0 develops knowledge-guided retrieval augmented generation that ensures depth and completeness of retrieved information, addressing shortcomings in current RAG methods for complex reasoning tasks.
+
+[5] Respecting Temporal-Causal Consistency introduces entity-event knowledge graphs that encode chronological information, enabling RAG systems to handle narrative documents with inherent temporal structures more effectively.
+
+[6] Bridging Legal Knowledge and AI explores specialized RAG implementations for legal systems, combining vector stores, knowledge graphs, and matrix factorization to address domain-specific retrieval challenges.
+
+[7] FRAG proposes a flexible modular framework for KG-based RAG that addresses limitations in existing approaches through adaptable components for different retrieval scenarios.
+
+[8] mmRAG introduces a comprehensive benchmark for evaluating RAG systems across text, tables, and knowledge graphs, addressing the lack of diverse evaluation metrics in current research.
+
+[9] Read Less, Solve More presents token-efficient sparse reading techniques that reduce computational costs in AI agents by minimizing unnecessary content processing while maintaining evidence quality.
+
+[10] ITEBIS PGRI Dewantara demonstrates practical implementation of RAG in academic service chatbots, showing how fine-tuned language models with retrieval augmentation can automate administrative responses.
+
+[11] MIRIX-2.0 develops a multi-agent memory system that optimizes long-term memory storage and retrieval in LLM agents, balancing detail preservation with computational efficiency.
+
+[12] Knowledge graph enhanced retrieval-augmented generation for failure mode and effects analysis applies specialized RAG techniques to industrial domains, improving reasoning capabilities in structured analysis tasks.
+
+[13] Improving TCM question answering through tree-organized self-reflective retrieval develops specialized RAG approaches for hierarchical knowledge systems like Traditional Chinese Medicine.
+
+[14] MemFolder introduces structure-guided memory folding techniques that optimize external memory management in long-term AI agents, addressing storage and retrieval efficiency challenges.
+
+### Datasets and Metrics
+
+- ICECET 2024 RAG Evaluation Dataset: Contains 10,000 queries across multiple domains with annotated error types and retrieval outcomes
+- Enterprise Knowledge Graph Benchmark: Evaluates KG-RAG performance on structured enterprise data with 5,000+ entity relationships
+- Temporal Consistency Test Set: Assesses RAG system performance on time-sensitive queries with chronological dependencies
+- Legal Domain Query Corpus: Specialized dataset of 3,000 legal queries with annotated retrieval challenges and knowledge requirements
+- Computational Cost Metrics: Measures token usage, latency, and GPU requirements across different mitigation strategies
+- mmRAG Benchmark: Comprehensive evaluation framework for RAG systems across text, tables, and knowledge graphs
+- FMEA Analysis Dataset: Industrial dataset for evaluating RAG performance in failure mode and effects analysis scenarios
+
+
+@@@@ [03] TruthfulRAG for Multimodal Systems: Resolving Cross-Modality Conflicts in Knowledge-Intensive Applications
+## Research Appendix
+
+[1] TruthfulRAG introduces a novel approach to conflict resolution in RAG systems by leveraging knowledge graphs to model relationships between facts, enabling systematic detection and resolution of contradictions based on source credibility, temporal consistency, and contextual relevance.
+
+[2] mKG-RAG demonstrates the feasibility of integrating multimodal knowledge graphs into RAG systems for knowledge-intensive visual question answering, showing that structured representations can enhance multimodal understanding but highlighting challenges in aligning different modalities within a unified graph structure.
+
+[3] SkinMind presents a human-inspired graph probing approach for dermatology AI, emphasizing the importance of cross-modal verification between textual clinical notes and visual evidence, though it does not specifically address conflict resolution mechanisms.
+
+[4] WebArena-Pro establishes a comprehensive benchmark for multimodal web agents, revealing significant gaps in current systems' abilities to handle heterogeneous content and stateful workflows, particularly when conflicts arise across different data types.
+
+[5] mmRAG introduces a modular benchmark for evaluating RAG systems across text, tables, and knowledge graphs, identifying the need for specialized evaluation metrics for cross-modality conflict resolution that current benchmarks lack.
+
+[6] CommunityKG-RAG explores leveraging community structures in knowledge graphs for fact-checking applications, suggesting that graph topology could inform conflict resolution strategies in multimodal contexts.
+
+[7] Knowledge graph enhanced RAG for failure mode and effects analysis demonstrates the value of structured knowledge representation in industrial applications, though it focuses on single-modality textual data rather than multimodal integration.
+
+[8] Entity-Event Knowledge Graphs for RAG emphasizes the importance of temporal consistency in knowledge representation, highlighting how temporal relationships can inform conflict resolution in time-sensitive applications.
+
+[9] From RAG to Memory investigates non-parametric continual learning approaches, suggesting that memory-augmented architectures could enhance conflict resolution capabilities by maintaining persistent knowledge across interactions.
+
+[10] Auditable Financial Knowledge Graphs presents a schema-driven approach to constructing knowledge graphs from financial documents, demonstrating the challenges of reconciling narrative disclosures, accounting metrics, and visual representations in a unified framework.
+
+### Datasets and Metrics
+
+- **Multimodal Knowledge Graph Construction Dataset**: A collection of aligned text-image-table triples with conflict annotations for training and evaluation of multimodal conflict resolution systems.
+- **Cross-Modality Conflict Resolution Benchmark**: A standardized evaluation framework with test cases containing known conflicts across modalities, along with ground truth annotations for correct resolutions.
+- **Temporal Consistency Metrics**: Quantitative measures for evaluating how well multimodal systems maintain temporal coherence when resolving conflicts across time-sensitive data.
+- **Source Credibility Evaluation Protocol**: A methodology for assessing the effectiveness of different source credibility weighting schemes in multimodal conflict resolution scenarios.
+- **Explainability Assessment Framework**: Metrics for evaluating the quality and usefulness of conflict resolution explanations provided to human users in multimodal RAG systems.
+
+
+@@@@ [04] Fine-Tuning Retrieval-Augmented Models with Distractor Documents for Robust Performance Against Document Loss
+## Research Appendix
+
+[1] FRAG (Flexible Modular Framework for Retrieval-Augmented Generation based on Knowledge Graphs) introduces a novel approach to RAG that incorporates knowledge graphs to enhance information retrieval and reasoning capabilities. The framework addresses limitations in traditional RAG systems by providing more structured and semantically rich connections between concepts, enabling more precise retrieval and more robust reasoning.
+
+[2] Domain-Specific Retrieval-Augmented Generation Using Vector Stores, Knowledge Graphs, and Tensor Factorization presents a comprehensive approach to building RAG systems tailored for specialized domains. The research demonstrates how combining vector stores for semantic search, knowledge graphs for structured relationships, and tensor factorization for multi-modal data integration can significantly improve performance in domain-specific applications.
+
+[3] Foundation Models in 2023: Scaling Laws, Instruction Tuning, Multimodality, and the Efficiency Revolution provides a critical survey of the state-of-the-art developments in foundation models, with particular focus on how scaling laws, instruction tuning, and multimodal capabilities are shaping the next generation of AI systems. The paper offers insights into the efficiency challenges and opportunities in large model development.
+
+[4] Mobile AI Factory: Building Specialized Language Models for Your Mobile Device introduces a framework for creating and deploying specialized language models on mobile devices. The research addresses the challenges of model size, efficiency, and privacy in mobile environments, providing practical solutions for bringing AI capabilities to edge devices.
+
+[5] Parsed, Plausible, Wrong: Output Format Controls Silent Errors in Small-Model Semantic investigates how output format design impacts the reliability of small language models in semantic parsing tasks. The research demonstrates that carefully designed output formats can reduce silent errors where models produce well-formed but incorrect responses.
+
+[6] Unlocking Multi-Task Electric Energy System Intelligence: Data Scaling Laws and Performance with Limited Fine-Tuning explores whether data scaling laws observed in NLP and computer vision also apply to specialized domains like electric energy systems. The research investigates how limited fine-tuning can unlock multi-task capabilities in domain-specific models.
+
+[7] Scaling Laws for Geospatial Foundation Models: A case study on PhilEO Bench examines the scaling properties of foundation models developed for geospatial applications. The research investigates how model size and data quantity impact performance on specialized geospatial tasks, providing insights into efficient model development for Earth observation applications.
+
+[8] ChemFM as a scaling law guided foundation model pre-trained on informative chemicals presents a large foundation model specifically developed for chemical applications. The research demonstrates how scaling laws can guide the development of specialized foundation models in scientific domains, with particular focus on chemical properties and reactions.
+
+[9] MIRIX-2.0: Multi-Agent Memory System introduces an advanced memory architecture for multi-agent systems. The research addresses challenges in long-term memory management, personalization, and knowledge sharing among multiple AI agents, providing solutions for building more coherent and capable multi-agent systems.
+
+[10] Agent-R^2: Scaling Agents for Realistic Productivity Work via Real-Source Data Synthesis presents a framework for scaling AI agents to handle complex, real-world productivity tasks. The research addresses the challenges of long-horizon reasoning, tool use, and task completion in realistic environments, with particular focus on data synthesis techniques to improve agent performance.
+
+### Dataset and Metrics
+
+- **RAFT Dataset**: Contains query-document pairs with oracle documents, distractor documents, and reasoning chains. The dataset spans multiple domains including healthcare, legal, and scientific literature.
+- **Performance Metrics**: Standard RAG evaluation metrics including F1 score, precision, recall, and BLEU score, with additional metrics specifically designed to evaluate robustness under document loss conditions.
+- **Robustness Metrics**: Custom metrics measuring performance degradation when key documents are removed from the retrieved set, as well as the model's ability to identify and utilize relevant information from noisy retrieval sets.
+
+
+@@@@ [05] Corrective RAG: Self-Correcting Retrieval Through Query Rewriting and Web Search
+## Research Appendix
+
+[1] TruthfulRAG introduces a knowledge graph-based approach to resolving factual conflicts in RAG systems, focusing on identifying and addressing inconsistencies between retrieved information and established facts.
+
+[2] Stepwise Contrastive Reasoning demonstrates how semantic analysis can improve retrieval accuracy by comparing and contrasting different retrieved passages to identify the most relevant information.
+
+[3] STAR-RAG presents a structure-aware retrieval method that better navigates knowledge graph hierarchies, reducing the impact of weakly relevant relations in multi-hop queries.
+
+[4] mKG-RAG explores the integration of multimodal knowledge graphs, extending RAG capabilities beyond text to include visual and structured data sources.
+
+[5] The enterprise knowledge graph research examines practical implementations of KG-RAG in organizational settings, highlighting challenges in knowledge integration and maintenance.
+
+[6] mmRAG provides a comprehensive benchmark for evaluating RAG performance across different data modalities, establishing standardized metrics for comparison.
+
+[7] KA-RAG demonstrates the application of agentic RAG in educational contexts, showing how knowledge graphs can enhance question-answering systems in specialized domains.
+
+[8] The legal AI research explores how hierarchical knowledge organization can improve RAG performance in complex, regulated domains requiring precise information.
+
+[9] The telecommunications study examines domain-specific challenges in RAG implementation, particularly the need for specialized knowledge and rapid information updates.
+
+[10] CommunityKG-RAG investigates how social structures within knowledge graphs can be leveraged to improve fact-checking capabilities in RAG systems.
+
+[11] Document GraphRAG focuses on manufacturing domain applications, showing how knowledge graphs can enhance document-based question answering in industrial settings.
+
+[12] The survey paper provides a comprehensive overview of knowledge graph-enhanced RAG approaches, categorizing different methodologies and applications.
+
+[13] The FMEA research examines how knowledge graphs can enhance failure analysis processes, demonstrating domain-specific applications of RAG technology.
+
+### Datasets and Metrics
+- Confidence scoring metrics for retrieval evaluation (semantic relevance, factual consistency, completeness, recency)
+- Query rewrite success rate measurements
+- Factual accuracy comparison between standard RAG and CRAG
+- Computational overhead analysis (processing time, memory usage, API calls)
+- Precision/recall measurements for retrieval evaluators
+- Source credibility assessment metrics
+- Conflict resolution effectiveness measurements
+- Domain-specific performance benchmarks
+
+
+@@@@ [06] The Economic Efficiency of Speculative RAG: Optimizing Model Hierarchies and Iterative Retrieval Cycles
+## Research Appendix
+
+[1] ToR-RAG introduces a tree-based retrieval approach that handles complex multi-hop queries more effectively than linear RAG pipelines by allowing branches of retrieval to explore different aspects of a query simultaneously.
+
+[2] This paper demonstrates that simple graph-based approaches can be surprisingly effective when combined with large language models, challenging the notion that increasingly complex knowledge representations are always necessary.
+
+[3] FRAG presents a modular framework that allows for flexible implementation of knowledge graph-based RAG systems, enabling customization based on specific task requirements and domain characteristics.
+
+[4] STAR-RAG focuses on structure-aware retrieval that considers the inherent properties of knowledge graphs to improve retrieval efficiency, potentially reducing the need for iterative refinement.
+
+[5] TruthfulRAG addresses the critical issue of factual conflicts in RAG systems by implementing knowledge graph-based verification mechanisms that can detect and resolve inconsistencies between retrieved information and model outputs.
+
+[6] This earlier version of TruthfulRAG introduces foundational concepts for resolving factual conflicts that were later expanded upon in the AAAI conference publication.
+
+[7] The enterprise knowledge graph implementation demonstrates how structured knowledge representations can enhance RAG performance in organizational settings where knowledge is already maintained in structured formats.
+
+[8] Think-on-Graph 2.0 extends earlier work on knowledge-guided retrieval, emphasizing deeper reasoning capabilities and faithfulness to the underlying knowledge sources.
+
+[9] This police equipment design case study provides concrete evidence of Speculative RAG's practical benefits in a domain-specific application, showing significant improvements in knowledge acquisition and technological iteration.
+
+[10] The survey paper offers a comprehensive overview of knowledge graph-enhanced RAG approaches, highlighting current trends, challenges, and future directions in this rapidly evolving field.
+
+
+@@@@ [07] Confidence Calibration in Retrieval-Augmented Generation: Mechanisms for Optimizing Reliability
+## Research Appendix
+
+[mKG-RAG] This paper introduces a multimodal knowledge graph approach to retrieval-augmented generation for visual question answering tasks, addressing the challenge of integrating diverse modalities while maintaining confidence in retrieved information.
+
+[TRIO] The TRIO paper presents a task refinement approach with individual optimization for retrieval-augmented generation, focusing on addressing retrieval inadequacies and potential hallucinations through iterative confidence-based refinement.
+
+[Think-on-Graph 2.0] This research extends knowledge-guided retrieval augmented generation for deep reasoning in large language models, addressing limitations in ensuring depth and completeness of retrieved information.
+
+[Simple Is Effective] The paper explores the roles of graphs and large language models in knowledge-graph-based RAG, demonstrating how structured knowledge representation can reduce hallucinations while maintaining coverage.
+
+[SkinMind] This work introduces human-inspired graph probing for agentic RAG systems in dermatology, demonstrating how specialized confidence assessment techniques can improve reliability in medical applications.
+
+[Test-Time Scaling] The paper explores frequency-aware remasking techniques for diffusion language models, offering new approaches to confidence assessment through iterative generation processes.
+
+[Structured Confidence] This research introduces Fisher geometry-based approaches for confidence perturbation in adversarial training, providing structured methods for confidence assessment that capture global relationships.
+
+[Scaling Laws for Behavioral Models] The paper studies scaling laws for foundation models trained on user event sequences, exploring how these principles might apply to confidence calibration in sequence-based tasks.
+
+[Outcome Interfaces] This work explores what information a model should communicate to downstream planners for risk-aware decision-making, focusing on developing effective confidence interfaces for autonomous systems.
+
+[Representation Invariance] The paper examines whether multimodal models produce consistent decisions across equivalent information presented in different formats, testing representation invariance and abstention capabilities.
+
+### Dataset and Metrics
+
+- Confidence Accuracy: The proportion of correct abstention decisions when confidence is below threshold
+- Hallucination Rate: The percentage of generated outputs that contain information not supported by retrieved documents
+- Omission Rate: The percentage of queries for which relevant information was not provided despite being available
+- Calibration Error: The difference between predicted confidence and actual accuracy across confidence bins
+- Abstention Utility: A composite metric measuring the balance between information provision and abstention quality
+
+
+@@@@ [08] The Critical Role of Reranking in Hybrid Search for Reducing Hallucination in RAG Systems
+## Research Appendix
+
+**Knowledge graph-based retrieval-augmented generation on enterprise knowledge graphs** explores how structured knowledge graphs can enhance RAG systems by providing factual grounding for LLM responses. This research demonstrates that knowledge graph-based RAG significantly reduces hallucinations by ensuring that generated content aligns with established enterprise facts and relationships.
+
+**FRAG: A Flexible Modular Framework for Retrieval-Augmented Generation based on Knowledge Graphs** introduces a modular approach to KG-RAG that allows for flexible combination of different retrieval methods. The framework addresses the challenge of hallucination by enabling systematic evaluation and prioritization of retrieved information based on multiple quality dimensions.
+
+**Think-on-Graph 2.0: Deep and Faithful Large Language Model Reasoning with Knowledge-guided Retrieval Augmented Generation** develops a method for deep reasoning in LLMs by guiding retrieval with knowledge graphs. The research shows that this approach improves both the depth and faithfulness of LLM reasoning by ensuring that retrieved information is both relevant and factually consistent.
+
+**Enhancing Retrieval Augmented Generation Systems with Knowledge Graphs** presents a comprehensive approach to enriching knowledge graphs for improved information retrieval. The methodology integrates multiple sources of knowledge to create more robust knowledge graphs that can better support RAG systems in answering complex user queries.
+
+**Bridging Legal Knowledge and AI: Retrieval-Augmented Generation with Vector Stores, Knowledge Graphs, and Hierarchical Non-negative Matrix Factorization** explores the application of RAG in specialized domains like legal systems. The research demonstrates how combining vector stores, knowledge graphs, and matrix factorization can effectively bridge the gap between legal knowledge and AI reasoning.
+
+**Simple is Effective: The Roles of Graphs and Large Language Models in Knowledge-Graph-Based Retrieval-Augmented Generation** argues that straightforward approaches combining graphs and LLMs can be highly effective for RAG. The research demonstrates that even simple implementations of KG-RAG can significantly reduce hallucinations while maintaining computational efficiency.
+
+**KG-Anchored RAG: Retrieval-Augmented Generation for Power System Professional Documents** focuses on the application of RAG in the power industry, where reliable information retrieval is critical. The research integrates topic modeling with knowledge graphs to create a specialized RAG system that can efficiently query power system documents while minimizing errors.
+
+**Evaluasi Hybrid Retrieval Berbasis Reciprocal Rank Fusion** evaluates the effectiveness of Reciprocal Rank Fusion for information retrieval in regulatory document collections. The research demonstrates that hybrid RRF approaches can outperform individual retrieval methods in terms of both precision and recall in specialized document collections.
+
+**Datasets and Metrics**: Common datasets for evaluating reranking in RAG systems include Natural Questions, TriviaQA, and HotpotQA. Key metrics for evaluation include precision@k, recall@k, mean reciprocal rank (MRR), normalized discounted cumulative gain (NDCG), and hallucination rate. Specialized metrics for evaluating reranking effectiveness include source credibility scores, factual consistency scores, and cross-verification rates.
+
+
+@@@@ [09] The Optimal Sequence for Addressing Retrieval Failures in RAG Systems
+## Research Appendix
+
+**Source 1**: Think-on-Graph 2.0 introduces a knowledge-guided retrieval approach that addresses depth and completeness issues in traditional RAG systems by incorporating graph-based reasoning into the retrieval process.
+
+**Source 2**: mmRAG provides a comprehensive benchmark for evaluating RAG systems across multiple data modalities (text, tables, knowledge graphs), enabling more systematic assessment of retrieval failure types and intervention effectiveness.
+
+**Source 3**: Knowledge graph-based RAG research explores structured knowledge representations that enhance traditional retrieval methods by providing semantic relationships and context that improve intervention decision-making.
+
+**Source 4**: Read Less, Solve More presents token-efficient approaches to external content consumption, addressing the computational overhead of web search and providing insights into cost-effective information retrieval.
+
+**Source 5**: FRAG framework demonstrates the benefits of modular RAG architectures that can dynamically select retrieval strategies based on query characteristics and knowledge base availability.
+
+**Source 6**: Hybrid Retrieval research examines cross-lingual and terminology mismatch challenges, providing evidence for query rewriting effectiveness in addressing query misalignment.
+
+**Source 7**: TCM question answering research highlights the critical importance of reliability in specialized medical domains, supporting the need for stringent grader blocking protocols in high-stakes applications.
+
+**Source 8**: Knowledge graph enhancement research explores methods to improve information retrieval through structured knowledge representations that support more precise intervention selection.
+
+**Source 9**: DietQA demonstrates the application of RAG in specialized domain scenarios, showing how knowledge integration can address complex dietary information retrieval challenges.
+
+**Source 10**: Legal knowledge research examines how terminology variations in legal domains require specialized retrieval approaches that can handle complex semantic relationships.
+
+**Source 11**: Power system RAG research demonstrates the critical need for reliable information retrieval in technical domains where errors can have significant real-world consequences.
+
+**Source 12**: MIRIX-2.0 explores multi-agent memory systems that incorporate long-term memory capabilities, relevant to understanding how knowledge persistence impacts intervention strategies.
+
+**Source 13**: Temporal-consistency research examines how knowledge currency affects retrieval effectiveness, providing insights for time-sensitive intervention decisions.
+
+**Source 14**: FINCOSMOS research addresses the unique challenges of financial applications, highlighting the dynamic nature of financial information and the need for adaptive retrieval strategies.
+
+**Key Datasets**: mmRAG benchmark dataset, TCM knowledge base, Power system professional documents, Legal knowledge graph, Financial information corpus.
+
+**Evaluation Metrics**: Retrieval precision/recall/F1-score, Intervention cost (computational resources), Response accuracy, Knowledge coverage, Temporal relevance.

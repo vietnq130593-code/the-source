@@ -366,7 +366,7 @@ Bảng bài→mục + heading đề xuất + đích từ từng mục: bảng 2.
 
 ## 8. CHECKLIST THEO DÕI
 
-- [ ] Đợt 1 — rà nguyên liệu + card 9 hệ + worklist gắn đích từ + ownership b2/b9 (chưa ghi DB)
+- [x] Đợt 1 — rà nguyên liệu + card 9 hệ + worklist gắn đích từ + ownership b2/b9 (chưa ghi DB) — 17/12: c6-r0-dump 9 bài (body 23.221 · 436 lượt/69 nguồn · 59 heading) · cards-internal ch6 (9 hệ × 15 ô = 105 F + 30 N) · c6-r0-worklist 51 khối gắn đích (block sums 9 mục khớp bảng 2.3 ±100) · ownership b2/b9 · 17 nguồn MỚI xác nhận + ~31 tái dùng map số (TRIO=[14] verify bắt) · N 0-bằng-chứng: Self-RAG/CoVe(dương tính giả "coverage")/FLARE/DRAGIN/Search-o1/GPTCache/Adaptive-RAG/Self-Route · verify c6-r0-verify.mjs 86 PASS / 0 FAIL · 0 đụng DB
 - [ ] Đợt 2 — body 10 mục theo card, 5.500–6.500
 - [ ] Đợt 3 — dồn [109]+ một lần, verify đánh số
 - [ ] Đợt 4 — rà biên tập viên + numcheck + card-check vòng 1 + rà ownership

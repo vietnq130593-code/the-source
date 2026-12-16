@@ -1,0 +1,79 @@
+
+@@@@ [01] Reflection Tokens in LLMs: Replacing External Verification at What Cost? — body 4227 từ · 10 nguồn duy nhất (77 lượt)
+  ## The Rise of Reflection Tokens in LLM Architecture — 419 từ
+  ## Replacing External Verification: Capabilities and Limitations — 420 từ
+  ## The Training Cost Implications of Self-Reflection Mechanisms — 476 từ
+  ## Auditability Challenges in Self-Reflective Systems — 497 từ
+  ## Uncertainty Quantification and Adaptive Reasoning — 480 từ
+  ## The Prestige Bias in Model Self-Revision — 489 từ
+  ## Efficiency Gains and Token Optimization — 525 từ
+  ## Future Trajectories and Research Directions — 646 từ
+
+@@@@ [02] Optimizing Retrieval Error Mitigation: A Cost-Effective Framework for RAG Systems — body 3371 từ · 9 nguồn duy nhất (80 lượt)
+  ## Source Deficiency Errors and Mitigation Strategies — 371 từ
+  ## Query Misalignment Errors and Mitigation Approaches — 425 từ
+  ## Knowledge Base Absence Errors and Fallback Mechanisms — 446 từ
+  ## Cost Analysis of Mitigation Strategy Sequences — 409 từ
+  ## Knowledge Graph Integration and Error Resolution — 402 từ
+  ## Controversies and Limitations in Current Approaches — 376 từ
+  ## Future Directions and Practical Applications — 373 từ
+  ## Conclusion — 312 từ
+
+@@@@ [03] TruthfulRAG for Multimodal Systems: Resolving Cross-Modality Conflicts in Knowledge-Intensive Applications — body 2664 từ · 8 nguồn duy nhất (48 lượt)
+  ## The Challenge of Cross-Modality Conflicts in Multimodal RAG — 360 từ
+  ## TruthfulRAG's Conflict Resolution Mechanism: Principles and Adaptability — 515 từ
+  ## Potential Benefits of Integrating TruthfulRAG into Multimodal Systems — 533 từ
+  ## Key Implementation Challenges and Limitations — 553 từ
+  ## Future Research Directions and Applications — 641 từ
+
+@@@@ [04] Fine-Tuning Retrieval-Augmented Models with Distractor Documents for Robust Performance Against Document Loss — body 1460 từ · 2 nguồn duy nhất (22 lượt)
+  ## The Challenge of Document Loss in Retrieval-Augmented Generation — 253 từ
+  ## RAFT Framework: Intentionally Incorporating Distractor Documents — 287 từ
+  ## Mechanisms of Enhanced Noise Tolerance Through Distractor Training — 294 từ
+  ## Controversies and Limitations of the Distractor Fine-Tuning Approach — 270 từ
+  ## Practical Applications and Future Directions — 290 từ
+
+@@@@ [05] Corrective RAG: Self-Correcting Retrieval Through Query Rewriting and Web Search — body 1865 từ · 9 nguồn duy nhất (27 lượt)
+  ## The Retrieval Challenge in RAG Systems — 255 từ
+  ## CRAG's Architecture and Query Rewriting Mechanism — 414 từ
+  ## Web Integration for Factual Verification — 338 từ
+  ## Performance Evaluation and Quantitative Results — 266 từ
+  ## Implementation Challenges and Limitations — 268 từ
+  ## Applications and Future Directions — 261 từ
+
+@@@@ [06] The Economic Efficiency of Speculative RAG: Optimizing Model Hierarchies and Iterative Retrieval Cycles — body 1500 từ · 6 nguồn duy nhất (24 lượt)
+  ## The Economic Efficiency of Speculative RAG Architectures — 198 từ
+  ## Mechanisms of Cost Reduction in Speculative RAG — 226 từ
+  ## The Iterative Retrieval-Generate-Re-Retrieve Cycle — 240 từ
+  ## Determining the Optimal Stopping Point for Iterative Cycles — 258 từ
+  ## Controversies and Alternative Approaches — 212 từ
+  ## Future Directions and Practical Applications — 183 từ
+
+@@@@ [07] Confidence Calibration in Retrieval-Augmented Generation: Mechanisms for Optimizing Reliability — body 3766 từ · 9 nguồn duy nhất (29 lượt)
+  ## The Challenge of Confidence Calibration in RAG Systems — 378 từ
+  ## Mechanisms for Confidence Quantification in RAG — 607 từ
+  ## Implementing Abstention Strategies Through Confidence Thresholds — 556 từ
+  ## Error Redistribution Between Hallucinations and Omissions — 576 từ
+  ## Advances and Controversies in Confidence Calibration Methods — 673 từ
+  ## Future Directions and Practical Applications — 710 từ
+
+@@@@ [08] The Critical Role of Reranking in Hybrid Search for Reducing Hallucination in RAG Systems — body 2665 từ · 5 nguồn duy nhất (93 lượt)
+  ## Introduction — 218 từ
+  ## The Challenge of Hallucination in RAG Systems — 328 từ
+  ## The Role of Reranking in Assessing Source Quality — 455 từ
+  ## Mechanisms for Effective Reranking in Hybrid Search — 581 từ
+  ## Trade-offs and Implementation Challenges — 562 từ
+  ## Future Directions and Applications — 456 từ
+
+@@@@ [09] The Optimal Sequence for Addressing Retrieval Failures in RAG Systems — body 1703 từ · 11 nguồn duy nhất (36 lượt)
+  ## Introduction to Retrieval Failure in RAG Systems — 187 từ
+  ## Knowledge Source Deficiencies: Grader Blocking as Primary Defense — 218 từ
+  ## Query Misalignment: The Efficiency of Query Rewriting — 206 từ
+  ## Knowledge Base Absence: When Fallback Web Search Becomes Necessary — 184 từ
+  ## Comparative Cost Analysis Across Error Types — 167 từ
+  ## Domain-Specific Variations in Intervention Efficiency — 167 từ
+  ## Emerging Frameworks for Adaptive Intervention Selection — 179 từ
+  ## Future Directions and Implementation Considerations — 155 từ
+  ## Conclusion — 166 từ
+
+TỔNG body 9 bài: 23221 từ · trích 436 lượt / 69 duy nhất-từng-bài
