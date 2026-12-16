@@ -368,7 +368,7 @@ Bảng bài→mục + heading đề xuất + đích từ từng mục: bảng 2.
 
 - [x] Đợt 1 — rà nguyên liệu + card 9 hệ + worklist gắn đích từ + ownership b2/b9 (chưa ghi DB) — 17/12: c6-r0-dump 9 bài (body 23.221 · 436 lượt/69 nguồn · 59 heading) · cards-internal ch6 (9 hệ × 15 ô = 105 F + 30 N) · c6-r0-worklist 51 khối gắn đích (block sums 9 mục khớp bảng 2.3 ±100) · ownership b2/b9 · 17 nguồn MỚI xác nhận + ~31 tái dùng map số (TRIO=[14] verify bắt) · N 0-bằng-chứng: Self-RAG/CoVe(dương tính giả "coverage")/FLARE/DRAGIN/Search-o1/GPTCache/Adaptive-RAG/Self-Route · verify c6-r0-verify.mjs 86 PASS / 0 FAIL · 0 đụng DB
 - [x] Đợt 2 — body 10 mục theo card, 5.500–6.500 — 17/12: c6-r1-draft (part1–4) → c6-r1-finalize.mjs (khuôn c5-r1: guard idempotent + backup + upsert MỘT section) → **6.490 từ** trong band · 176 lượt tái dùng 25 nguồn ≤[108] + 88 lượt {{ch6-1..17}} đúng first-appearance · 2 artifact (công thức CRAG fenced + prompt verbatim 0-100%) · mở chương nối §5.12 (mirror) · §6.10 hứa ch7 · verify c6-r1-verify.mjs **98 PASS / 0 FAIL** (probes 9 hệ 160/160 · 34 name-drop 0 nhắc · 28% 1 lần kèm hallucination rates · 22% 0 · 40–60% kép mỗi mục 1 lần · trích treo 0) · actual từng mục: §6.1 902 · §6.2 678 · §6.3 778 · §6.4 513 · §6.5 437 · §6.6 786 · §6.7 631 · §6.8 373 · §6.9 655 · §6.10 449 (vượt skeleton floor vì baseline đủ sâu — đích cuối vẫn bảng 2.3) · mapping placeholder→nguồn gốc ghi c6-key-map đợt 3
-- [ ] Đợt 3 — dồn [109]+ một lần, verify đánh số
+- [x] Đợt 3 — dồn [109]+ một lần, verify đánh số — 18/12: c6-r2-precheck (88 lượt/17 nguồn FA 1→17 thẳng · 0 trùng DOI/title refs cũ · body DB==draft) → c6-r2-refs-block 17 entry [109]-[125] (7 DOI · 9 HF Papers · 1 arXiv) + c6-r2-appendix-block (17 chú giải khớp chuỗi refs + 7 đoạn datasets) → c6-r2-finalize.mjs group-map MỘT lần 3 section (body 6.490 ±0 · refs 108→125 · appendix +khối ch6 · backup c6-r2-backups/ + rollback) → verify c6-r2-verify.mjs **64 PASS / 0 FAIL** (refs liên tục 1-125 · 6 khối chương · 88 DOI distinct · 0 trích treo toàn sách 6 body + appendix · 17/17 chú giải khớp refs · 28 numcheck probes · trích 283 lượt/42 nguồn = 176 tái dùng + 88 mới + 19 số kèm nhóm · phân bổ khớp precheck §6.1:36 §6.6:20 §6.9:7)
 - [ ] Đợt 4 — rà biên tập viên + numcheck + card-check vòng 1 + rà ownership
 - [ ] Đợt 5 — mở rộng 1: cụm A §6.1 Reflection Tokens +2.700–3.000
 - [ ] Đợt 6 — mở rộng 2: cụm B §6.2 CRAG + §6.5 Speculative RAG +1.600–2.000
@@ -379,6 +379,9 @@ Bảng bài→mục + heading đề xuất + đích từ từng mục: bảng 2.
 - [ ] Đợt 11 — cổng sàn ≥18.000 + card-check vòng 2 + gap-scan 9 hệ + rà lặp chéo + nội chương + probes
 - [ ] Đợt 12 — chốt chương
 
-*Tiếp theo: TB duyệt kế hoạch → ra lệnh "Tiến hành đợt 1". Sau ch6: ch7 Routers 12 bài ·
+*Trạng thái 18/12: Đợt 1-3 XONG (1: card+worklist 86 PASS · 2: body 6.490 từ 98 PASS ·
+3: map [109]-[125] 64 PASS — refs 125 mục, 0 trích treo toàn sách). Tiếp theo: đợt 4 rà biên
+tập viên toàn văn 9 bài (đích bảng 2.3 · numcheck · card-check vòng 1 · ownership b2/b9) —
+mỗi đợt báo TB trước khi sang đợt kế. Sau ch6: ch7 Routers 12 bài ·
 ch8 Measuring 6 bài · ch9 Security 3 bài — cùng khuôn, mỗi chương đo trước đặt băng
 khoán riêng theo phương pháp `c6-plan-measure.mjs`.*

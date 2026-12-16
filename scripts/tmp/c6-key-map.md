@@ -97,3 +97,55 @@ không dùng thứ tự liệt kê đợt 1. 25 nguồn tái dùng đã có số
 - Đồng bộ References + Appendix ch6 + body trong MỘT lần ghi; verify đánh số liên tục toàn sách
   [1]–[125], 0 trích treo, chú giải khớp, first-appearance đúng.
 - Sau đợt 3: đợt 4 rà biên tập viên (chuẩn đối chiếu = đích bảng 2.3 từng mục) + numcheck + card-check vòng 1 + rà ownership b2/b9.
+
+---
+
+## ĐỢT 3 (18/12/2026) — CHỐT ĐÁNH SỐ [109]-[125] MAP MỘT LẦN (c6-r2-finalize.mjs · verify 64 PASS / 0 FAIL)
+
+Body:ch6 giữ nguyên **6.490 từ (±0)** — map chỉ thay placeholder. References 108 → **125 mục**
+(khối "Chapter 6 — Self-Reflection & Retrieval Error Correction" = 17 entry [109]-[125]);
+Appendix thêm khối ch6 (đoạn mở + 17 chú giải Annotated sources + 7 đoạn Datasets and evaluation
+metrics). Toàn sách: refs liên tục [1]-[125] · 0 trích treo (6 body section + appendix) ·
+88 DOI distinct (81 cũ + 7 mới, 0 trùng).
+
+### Sản phẩm đợt 3
+| tư liệu | nội dung |
+|---|---|
+| `c6-r2-precheck.mjs` | đo trước map: 88 lượt/17 nguồn · first-appearance 1→17 thẳng · dạng bracket grpStart 5/grpEnd 12/mid 1/pair 3/bare 0 · phân bổ §6.1:36 §6.2:8 §6.3:6 §6.4:5 §6.5:5 §6.6:20 §6.7:1 §6.8:0 §6.9:7 §6.10:0 · 0 title/DOI trùng refs cũ · body DB == draft byte |
+| `c6-r2-refs-block.md` | 17 entry [109]-[125]: 7 DOI ([110][112][115][116][118][123][125]) · 9 Hugging Face Papers · 1 arXiv ([121] không DOI — mức nguồn) |
+| `c6-r2-appendix-block.md` | khối ch6: mở (tổng kết chương + dẫn đích appendix) + 17 chú giải theo vai trò citation + 7 đoạn datasets (reflection accounting · error-map · corrective-loop · calibration/abstention · reranking · training-robustness · multimodal conflict) |
+| `c6-r2-finalize.mjs` | khuôn c5-r2 group-map (xử lý được mid `[85, {{ch6-8}}, 41]` + pair `[{{ch6-11}}, {{ch6-12}}]`): guard idempotent + backup 3 section `c6-r2-backups/` (body-before-map · references-108 · appendix-5chuong) + GHI MỘT LẦN 3 section + verify nhanh sau ghi (byte-khớp ĐÚNG cả 3) |
+| `c6-r2-verify.mjs` | **64 PASS / 0 FAIL**: refs (125 liên tục · 6 khối chương · 17 entry ch6 · 88 DOI distinct) + body (6.490 ±0 · 0 placeholder · 10 heading · byte-khớp re-apply group-map · trích 283 lượt/42 nguồn = 176 tái dùng + 88 mới + 19 số kèm nhóm) + toàn sách 0 trích treo + appendix (17/17 chú giải khớp chuỗi refs · 7 đoạn datasets) + 28 numcheck probes (cụm 3GPP [6, 115] · [85, 116, 41] · 3 pair [119, 120]/[120, 121]/[119, 122] · prompt verbatim (0-100%) · 40–60% mỗi mục 1 lần · CRAG 34%/41%/56% kèm [18]) + phân bổ khớp precheck 100% |
+
+### Bảng map chốt [109]-[125] (lượt đo thực sau ghi)
+| số | nguồn | lượt | mục dùng |
+|---|---|---|---|
+| [109] | b1[1] Value of Thinking | 8 | §6.1 |
+| [110] | b1[2] Uncertainty-Guided (CVIDL) | 6 | §6.1 |
+| [111] | b1[7] Experience-Handoff RL | 5 | §6.1 |
+| [112] | b1[5] Agentic LLM Survey | 5 | §6.1 |
+| [113] | b1[14] G-CAST | 2 | §6.1 |
+| [114] | b1[3] Expert Disagreement (Prestige) | 10 | §6.1 |
+| [115] | b5[9] Telecom KG-RAG ICC | 5 | §6.2 |
+| [116] | b2[6]=b5[8]=b8[5]=b9[10] Bridging Legal | 13 | §6.2-§6.4, §6.7 |
+| [117] | b9[14] FINCOSMOS | 2 | §6.4 |
+| [118] | b6[9] police equipment | 5 | §6.5 |
+| [119] | b7[6] Test-Time Scaling | 5 | §6.6 |
+| [120] | b7[10] Optical Spectra | 8 | §6.6 |
+| [121] | b7[9] Planner-robot | 4 | §6.6 |
+| [122] | b7[7] Fisher Geometry | 2 | §6.6 |
+| [123] | b7[8] Scaling Laws Behavioral | 1 | §6.6 |
+| [124] | b3[4] WebArena-Pro | 4 | §6.9 |
+| [125] | b3[10] Auditable Financial KG | 3 | §6.9 |
+
+Lưu ý kỹ thuật đợt 3: (a) map group-based thay 4-pass c5 vì body có dạng mid 3 phần tử + pair
+placeholder — 85 nhóm bracket + 0 trần = 88/88; (b) probe DOI phải lấy DOI ĐẦY ĐỦ đến cuối dòng
+(regex non-greedy cắt tại "." đầu tạo trùng giả — điều tra `10.48550/arxiv` ×19 là artifact, dữ
+liệu thật 88/88 distinct); (c) 1 lần vá khối chèn trước ghi: chú giải [120] thiếu "." sau title
+kết thúc "?" — finalize bắt qua check title khớp chuỗi refs (chạy lại sạch).
+
+### Đợt kế (4): rà biên tập viên toàn văn 9 bài
+- Chuẩn đối chiếu = đích bảng 2.3 kế hoạch từng mục (~50–75 mục dự kiến) · numcheck toàn bộ con số
+  đặc thù · card-check vòng 1 (ô F nào thiếu → ghi worklist đúng cụm mở rộng đợt 5–10) · rà ownership
+  b2/b9 (0 mảng viết 2 lần) · soát transition §5.12 ch5 → mở ch6 và §6.10 → ch7.
+- Sau đợt 4: đợt 5 mở rộng cụm A §6.1 Reflection Tokens (+2.700–3.000).
