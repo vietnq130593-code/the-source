@@ -184,3 +184,65 @@ Body:ch6 sau vá: **6.495 từ** (6.490 + 5 — băng đợt 4 +0–300) · trí
   衜 dự trữ (b1[2] probabilistic-UQ · b1[3] two-pass chi tiết · b1[9]→[42] Historical-Text).
 - Khuôn: dump → draft → finalize guard idempotent + backup → verify (khuôn 10-11 bước + card-check
   cụm A) → key-map → commit → push → báo cáo TB kèm bảng đích/đạt §6.1.
+
+---
+
+## ĐỢT 5 (18/12/2026) — MỞ RỘNG CỤM A §6.1 REFLECTION TOKENS (c6-r4-finalize.mjs · verify 158 PASS / 0 FAIL)
+
+Body:ch6 sau mở rộng: **9.048 từ** (6.495 + 2.553) · §6.1 **904 → 3.457 từ** (đích bảng 2.3
+3.400–3.600 — đạt giữa băng, +57 trên sàn) · trích §6.1 **48 → 126 lượt** (pool 10 nguồn
+nguyên vẹn: [109]:22 · [114]:29 · [1]:14 · [49]:14 · [110]:19 · [111]:11 · [112]:7 · [113]:4 ·
+[21]:4 · [42]:2) · toàn body 368 lượt/42 nguồn · References 125 nguyên vẹn 0 đụng đánh số ·
+Appendix KHÔNG đụng (P20 giữ nguyên) · ch0–ch5 + preface byte-identical · intro + §6.2–§6.10
+byte-identical.
+
+### Sản phẩm đợt 5
+| tư liệu | nội dung |
+|---|---|
+| `c6-r4-dump.mjs` → `c6-r4-body-backup.md` + `c6-r4-cur-s61.md` | dump body:ch6 post-đợt-4 (6.495 từ · 10 mục · §6.1 904/48 · FA_SEC [109]–[114] first @§6.1 · first [113]@2757 < [112]@3302 bất biến P2/P3 · mở §6.2 + đuôi intro làm mốc transition) |
+| `c6-r4-draft.md` | §6.1 mới 8 khối A1.1–A1.8 đúng worklist (1 khối = 1 đoạn, khuôn c5-r8/r9): 446/435/397/381/449/437/441/462 từ · 26 câu skeleton đợt 2–4 GIỮ NGUYÊN VĂN (probe P1–P3 + 4 probe hệ b1 nằm trong đó) · English toàn văn 0 ký tự Việt/CJK 0 ### ·衜 dự trữ KHÔNG dùng |
+| `c6-r4-finalize.mjs` | khuôn c5-r8-finalize: kiểm draft (band 3.400–3.600 · 8 khối 370–480 · pool cứng 10 nguồn đủ + 0 nguồn [115]+ · probe P1–P3 + 4 probe b1 đúng 1 lần · skeleton 26/26 · first [113] < [112]) + guard idempotent (câu A1.1 "holding a working memory of the thought process") + backup `c6-r4-backups/body-before-expand.md` + §6.1 DB == dump trước ghi + splice 1 vùng (head intro 1.747 chars + tail §6.2–§6.10 37.273 chars byte-identical) + FA_SEC + 60% standalone 2 + byte-khớp ĐÚNG sau ghi |
+| `c6-r4-verify.mjs` | **158 PASS / 0 FAIL**: toàn bộ khuôn 11 bước đợt 4 tái chạy (P1–P20 · 32 probe hệ · numcheck quy tắc · 25 name-drop 0 nhắc · ownership b2/b9 · transition 5 probe · appendix 17 chú giải + 7 datasets · byte-identical ch0–ch5 + refs + backup) + **bước 12 card-check cụm A mới**: pool §6.1 đúng 10 nguồn + 0 nguồn [115]+ + 8 khối = 8 đoạn biên 370–480 + **36 block probe** nội dung bắt buộc A1.1–A1.8 + guard 1 lần + skeleton 26/26 substring phẳng + [109]≥12/[114]≥20 lượt (2 trục card) |
+
+### Bảng đích/đạt cụm A (worklist → thực đo)
+| khối | nội dung bắt buộc (worklist) | trích | ước từ | thực |
+|---|---|---|---|---|
+| A1.1 rise of reflection tokens | internal self-critique · explicit→implicit · hybrid decision · zero-or-T khác adaptive · experience-handoff | [109][110][49][111] | 420–450 | 446 |
+| A1.2 replacing external verification | consistency checks 3 loại · factual currency chặn ở training distribution · high-stakes · hybrid path | [109][1][49] | 420–450 | 435 |
+| A1.3 training cost bill | datasets constructed · multi-objective · experience-handoff · curriculum · distill · continuous · ROI | [111][110][113][109] | 420–450 | 397 |
+| A1.4 auditability challenges | không record · correction-vs-abandonment · protocols thiếu · think-out-loud phá mục tiêu · 2 dụng cụ mới · traceability · tension | [114][112] | 420–450 | 381 |
+| A1.5 uncertainty quantification | entropy + semantic confidence · phân phối outputs (probabilistic UQ) · task-specific · nhạy self-assessment | [110] | 410–450 | 449 |
+| A1.6 prestige bias | overvalue authority-sounding · bỏ đáp án đúng · mất disagreement · experiments · huấn luyện simple-correct · hệ quả | [114] | 410–450 | 437 |
+| A1.7 efficiency/token optimization | giảm redundant · long-horizon · sparse + 60% · real-time/mobile · simple task overhead · lightweight selective | [49][21][111] | 410–450 | 441 |
+| A1.8 future trajectories | hybrid · G-CAST · KG middle ground · eval datasets · multi-mechanism · bias research · UQ · domain · protocols | [109][1][113][42][114][110][112] | 420–450 | 462 |
+| **TỔNG §6.1** | | | **3.360–3.600** | **3.457 ✓** |
+
+### Ghi chú kỹ thuật đợt 5
+- **Band delta thực +2.553 vs ước worklist +2.700–3.000**: ước tính từ skeleton floor 750–830,
+  skeleton thực 904 (đợt 2 vượt floor vì baseline sâu — tiền lệ ghi key-map đợt 2 "mở rộng từ
+  actual") — cùng đích bảng 2.3 cho delta nhỏ hơn; đích cứng 3.400–3.600 đạt 3.457. Nguyên tắc
+  chốt 1 (nội dung quyết định) + tiền lệ 7H-3/Phase 5 lệch band có giải trình.
+- **Khối A1.3 (397) + A1.4 (381) dưới ước 420–450, A1.8 (462) trên**: tổng mục khớp bảng 2.3 là
+  ràng buộc cứng; biên vận hành từng khối 370–480 đạt 8/8 — nội dung quyết định, ước chỉ hoạch định.
+- **60% đếm thô 4 lượt toàn chương** (giữ nguyên trạng trước mở rộng): 2 standalone (probe §6.1
+  "up to 60%" + savings §6.10 "at savings of up to 60% of the tokens") + 2 lọt trong chuỗi
+  "40–60%" §6.3 / "40 to 60%" §6.4 (2 claim khác nguồn, phân biệt dạng viết). Probe verify phân
+  biệt bằng tiền tố "40 to "/en-dash — bản probe đầu dùng "to " trúng cả "up to 60%" của probe
+  (đã vá trong finalize + verify).
+- **衜 dự trữ cụm A KHÔNG dùng** (b1[2] probabilistic-UQ chi tiết · b1[3] two-pass chi tiết ·
+  b1[9]→[42] Historical-Text chi tiết ~180–240 từ) — giữ cho cổng sàn đợt 11b.
+- **Chống tụt 2 lớp**: (a) 26/26 câu §6.1 cũ còn nguyên văn — so substring phẳng (bỏ trích,
+  gộp whitespace) trên cả draft lẫn body sau ghi; (b) verify tái chạy toàn bộ probe đợt 2–4
+  (P1–P20 + 32 probe hệ + numcheck + FA_SEC + [112]>[113]).
+- First-appearance sau mở rộng giữ đúng: [109]<[110]<[111]<[113]<[114]<[112] trong §6.1 (thứ tự
+  P2/P3 có chủ đích đợt 4 bất biến); [115]+ first @§6.2+ không xê dịch (tail byte-identical).
+
+### Đợt kế (6): mở rộng cụm B §6.2 CRAG + §6.5 Speculative RAG (viết chung 1 phiên)
+- Band +1.650–2.050 theo actual (đích §6.2 1.550–1.750 — actual 681 · §6.5 1.150–1.350 — actual
+  438) · worklist khối B1.1–B1.6 (§6.2) + B2.1–B2.6 (§6.5) + 衜 dự trữ cụm B · pool b5/b6 theo
+  bảng tái dùng ([13][11][6][15][18][40][115][116] + [75][37][8][118]…) — KHÔNG đụng đánh số.
+- Cảnh báo kế thừa: công thức CRAG fenced + 4 components là artifact đợt 2 (probe verify bắt) —
+  mở rộng KHÔNG diễn lại cơ chế đã chốt, giãn quanh theo worklist; stopping point §6.5 KHÔNG
+  lấn ch7 adaptive depth (kinh tế vòng lặp là mảng ch6; router forward-ref).
+- Khuôn: dump → draft → finalize guard → verify (khuôn 12 bước + card-check cụm B) → key-map →
+  commit → push → báo cáo TB kèm bảng đích/đạt cụm B.
