@@ -367,7 +367,7 @@ Bảng bài→mục + heading đề xuất + đích từ từng mục: bảng 2.
 ## 8. CHECKLIST THEO DÕI
 
 - [x] Đợt 1 — rà nguyên liệu + card 9 hệ + worklist gắn đích từ + ownership b2/b9 (chưa ghi DB) — 17/12: c6-r0-dump 9 bài (body 23.221 · 436 lượt/69 nguồn · 59 heading) · cards-internal ch6 (9 hệ × 15 ô = 105 F + 30 N) · c6-r0-worklist 51 khối gắn đích (block sums 9 mục khớp bảng 2.3 ±100) · ownership b2/b9 · 17 nguồn MỚI xác nhận + ~31 tái dùng map số (TRIO=[14] verify bắt) · N 0-bằng-chứng: Self-RAG/CoVe(dương tính giả "coverage")/FLARE/DRAGIN/Search-o1/GPTCache/Adaptive-RAG/Self-Route · verify c6-r0-verify.mjs 86 PASS / 0 FAIL · 0 đụng DB
-- [ ] Đợt 2 — body 10 mục theo card, 5.500–6.500
+- [x] Đợt 2 — body 10 mục theo card, 5.500–6.500 — 17/12: c6-r1-draft (part1–4) → c6-r1-finalize.mjs (khuôn c5-r1: guard idempotent + backup + upsert MỘT section) → **6.490 từ** trong band · 176 lượt tái dùng 25 nguồn ≤[108] + 88 lượt {{ch6-1..17}} đúng first-appearance · 2 artifact (công thức CRAG fenced + prompt verbatim 0-100%) · mở chương nối §5.12 (mirror) · §6.10 hứa ch7 · verify c6-r1-verify.mjs **98 PASS / 0 FAIL** (probes 9 hệ 160/160 · 34 name-drop 0 nhắc · 28% 1 lần kèm hallucination rates · 22% 0 · 40–60% kép mỗi mục 1 lần · trích treo 0) · actual từng mục: §6.1 902 · §6.2 678 · §6.3 778 · §6.4 513 · §6.5 437 · §6.6 786 · §6.7 631 · §6.8 373 · §6.9 655 · §6.10 449 (vượt skeleton floor vì baseline đủ sâu — đích cuối vẫn bảng 2.3) · mapping placeholder→nguồn gốc ghi c6-key-map đợt 3
 - [ ] Đợt 3 — dồn [109]+ một lần, verify đánh số
 - [ ] Đợt 4 — rà biên tập viên + numcheck + card-check vòng 1 + rà ownership
 - [ ] Đợt 5 — mở rộng 1: cụm A §6.1 Reflection Tokens +2.700–3.000
