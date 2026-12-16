@@ -149,3 +149,38 @@ kết thúc "?" — finalize bắt qua check title khớp chuỗi refs (chạy l
   đặc thù · card-check vòng 1 (ô F nào thiếu → ghi worklist đúng cụm mở rộng đợt 5–10) · rà ownership
   b2/b9 (0 mảng viết 2 lần) · soát transition §5.12 ch5 → mở ch6 và §6.10 → ch7.
 - Sau đợt 4: đợt 5 mở rộng cụm A §6.1 Reflection Tokens (+2.700–3.000).
+
+---
+
+## ĐỢT 4 (18/12/2026) — RÀ BIÊN TẬP VIÊN TOÀN VĂN + NUMCHECK + CARD-CHECK VÒNG 1 (c6-r3-patch.mjs · verify 110 PASS / 0 FAIL)
+
+Body:ch6 sau vá: **6.495 từ** (6.490 + 5 — băng đợt 4 +0–300) · trích 283 → **290 lượt / 42 nguồn**
+(17 bracket mở rộng, 0 nguồn mới, 0 đụng đánh số — refs 125 nguyên vẹn). Appendix: 1 chú giải
+[112] đồng bộ. KHÔNG đụng References; ch0–ch5 + preface byte-identical (verify so size + probe).
+
+### Sản phẩm đợt 4
+| tư liệu | nội dung |
+|---|---|
+| `c6-r3-dump.mjs` → `c6-r3-body.md` | dump body trước rà (6.490 từ · 10 mục · 0 placeholder) |
+| `c6-r3-review.md` | 226 điểm đối chiếu claim × 9 bài + chốt (bảng A) · numcheck (B) · card-check vòng 1 (C) · transition + ownership (D) · bảng vá P1–P20 (E) · kết luận (G) |
+| `c6-r3-numcheck.mjs` → `c6-r3-number-raw.txt` | 69 số dữ liệu · 59 thấy trong kho (10 còn lại = heading artifact 6.1–6.10) → **0 số bịa** · **49/49 probe số card chốt PASS** (đúng bài nuôi) · 28% 1 lượt kèm "hallucination rates" · 22% 0 · 34% 1× §6.2 · 40–60% 1× §6.3 + "40 to 60%" 1× §6.4 |
+| `c6-r3-patch.mjs` + `c6-r3-backups/` | **19 vá body (P1–P19) + 1 đồng bộ chú giải appendix [112] (P20)**: 11 vá đổi/bổ sung bracket đúng bài-nguồn ([110, 49] · [112]→[1] ×2 · [18] clause · [40, 116, 115] · [15, 40] · [38, 37] · +[117] · [15]→[14] · +[119] · −[121] · [37]→[8] ×3 · [37, 8] · [38, 12] · +[124]) · 1 bỏ trích sai ([11] components — kiến trúc riêng b5 không trích) · 1 soften (P17 "with full confidence" — b4 không nói confidence) · 1 đảo nghĩa số (P19 "priced at 60%" → "at savings of up to 60%" — 60% là savings b1[11]→[21] không phải bill) · guard idempotent + backup body/appendix + byte-khớp sau ghi |
+| `c6-r3-verify.mjs` | **110 PASS / 0 FAIL**: cấu trúc (băng · 10 heading · 0 ###/Việt-CJK/placeholder · công thức + prompt verbatim nguyên) · trích ([1]-[125] · 0 trích treo toàn sách body+appendix · first-appear đúng MỤC) · 19 patch-probes + P20 · 32 probe chốt 9 hệ · numcheck quy tắc đặc biệt · 25 name-drop cấm 0 nhắc · appendix 17 chú giải + 7 datasets · ownership b2/b9 8 probe (§6.3 lớp vs §6.4 trình tự · trỏ chéo tường minh · 0 lặp) · transition 2 đầu verify DB (ch5 §5.12 + ch0 §1.8 hứa ch6/ch7 nguyên văn khớp) · byte-identical ch0–ch5/refs/preface · phân bổ trích từng mục |
+
+### Ghi chú kỹ thuật đợt 4
+- **P2/P3 đổi first-appearance [112] dịch sau [113]** (trong §6.1): 2 lượt [112] sai vị trí vá
+  về [1] đúng b1[8]; numbering khoá đợt 3 (map MỘT lần) — verify đổi bất biến thành
+  "first-appear đúng mục theo key-map đợt 3" + probe độ lệch có chủ đích — PASS.
+- **P4**: b5 component list (dòng 450-455) KHÔNG trích — [2]→[11] chỉ neo công thức dòng 467;
+  [11] còn 3 lượt hợp lệ (công thức + evaluator tuning + threshold dial).
+- Probe numcheck "b9 40 to 60%" cần needle "40-60%" cho bài nuôi (body dạng chữ theo quy tắc 7).
+- SkinMind tên 1 lượt §6.9 (b7 viết "dermatology AI" không nêu tên — [65] trích 2 mảng §6.6+§6.9).
+- Card-check vòng 1: **105/105 ô F baseline** — 0 ô thiếu → KHÔNG bổ sung worklist; 衜 dự trữ
+  6 cụm giữ nguyên cho cổng sàn đợt 11.
+
+### Đợt kế (5): mở rộng cụm A §6.1 Reflection Tokens
+- Band +2.700–3.000 (đích mục 3.400–3.600 — trục lớn nhất chương, 8 heading b1, trần 3.500/đợt
+  còn biên theo tiền lệ ch5 Silent Cascade 3.731 → +2.932) · worklist cụm A khối A1.1–A1.8 +
+  衜 dự trữ (b1[2] probabilistic-UQ · b1[3] two-pass chi tiết · b1[9]→[42] Historical-Text).
+- Khuôn: dump → draft → finalize guard idempotent + backup → verify (khuôn 10-11 bước + card-check
+  cụm A) → key-map → commit → push → báo cáo TB kèm bảng đích/đạt §6.1.
