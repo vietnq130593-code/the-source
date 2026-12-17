@@ -388,3 +388,82 @@ nguyên vẹn, 0 nguồn mới, trích thẳng pool đã map.
   abstention KHÔNG lấn §6.2 CRAG evaluator (điểm dừng vòng lặp thuộc §6.5 đã chốt).
 - Khuôn: dump → draft → finalize guard (splice 1 vùng §6.6 đơn) → verify (khuôn 12 bước +
   card-check cụm D) → key-map → commit → push → báo cáo TB kèm bảng đích/đạt cụm D.
+
+---
+
+## ĐỢT 8 (18/12/2026) — MỞ RỘNG CỤM D §6.6 CONFIDENCE CALIBRATION + ABSTENTION (verify 189 PASS / 0 FAIL)
+
+TB lệnh "Tiến hành đợt 8". Khuôn c6-r6-* — vùng ĐƠN §6.6 nên splice 1 mối (head
+intro+§6.1–§6.5 + [§6.6 mới] + tail §6.7–§6.10). KHÔNG đụng đánh số: refs 125 nguyên
+vẹn, 0 nguồn mới, trích thẳng pool đã map (5 tái dùng + 5 MỚI b7 first @§6.6).
+
+### Sản phẩm đợt 8
+| tư liệu | nội dung |
+|---|---|
+| `c6-r7-dump.mjs` → `c6-r7-body-backup.md` + `-cur-s66.md` | body:ch6 post-đợt-7 13.755 từ · §6.6 787 từ/38 lượt/10 nguồn · FA_SEC [109]-[125] bất biến ([119]-[123] first @§6.6 — cơ sở pool cấm [109]–[118]/[124]/[125]) · ranh giới splice (head 73.836 + tail 14.698 chars) |
+| `c6-r7-b7-body.md` | slice bài b7 từ c6-r0-bodies.txt (3.801 từ) — nguyên liệu card cụm D |
+| `c6-r7-draft.md` | §6.6 mới 6 khối D1.1–D1.6 (1 khối = 1 đoạn) · 25 câu skeleton đợt 2–4 nguyên văn · English toàn văn 0 ký tự Việt/CJK 0 heading ### · prompt verbatim + TRIO [14] artifact KHÔNG diễn lại, giãn quanh |
+| `c6-r7-finalize.mjs` | khuôn c6-r6 nâng splice vùng đơn: kiểm draft (band đích bảng 2.3 3.000–3.200 + floor band đợt ≥3.087 từ actual 787 · 6 khối băng worklist 420-460/520-570/500-550/490-540/500-550/480-530 · pool cứng 10 nguồn đủ + 0 nguồn FA cấm · 50 probe đúng 1 lần P10/P11/P12 + guard + 45 block probe · 衜 3 probe 0 dùng · non-lấn 4 artifact probe (§6.2 evaluator/T5-large/Final Confidence + §6.5 diminishing-returns) · TRIO đúng 2 lượt · SkinMind 0 tên · 0 chuỗi 28%/22%/34%/40–60%/40 to 60%/60% · 90% đúng 1 · prompt verbatim đúng 1 · skeleton 25/25) + guard idempotent (câu D1.1 "calibration a pipeline problem rather than a scoring problem") + backup `c6-r7-backups/body-before-expand.md` + §6.6 DB == dump trước ghi + splice head 73.836 + tail 14.698 chars byte-identical + FA_SEC + [11]=5 lượt + 60% 4 thô/2 standalone nguyên vẹn + 90% count giữ nguyên backup + GHI body:ch6 MỘT section + byte-khớp ĐÚNG sau ghi |
+| `c6-r7-verify.mjs` | **189 PASS / 0 FAIL**: khuôn 11 bước đợt 7 tái chạy toàn bộ (băng 16.050–16.350 · P1–P20 + [121] cập nhật 5 lượt · 38 probe chốt 9 hệ (thêm 6 probe b7 mở rộng: verbalized overconfidence/Kadavath/Farquhar/epistemic-aleatoric/medical 90%/multi-hop) · numcheck quy tắc · 25 name-drop 0 nhắc · SkinMind 1 lượt §6.9 + 0 tên §6.6 · TRIO 2 lượt đều §6.6 · appendix 17 chú giải + 7 datasets · ownership b2/b9 vùng không đụng + MỚI §6.6 KHÔNG lấn §6.2/§6.5 (2 probe) · transition 2 đầu + ch0 0 từ khoá confidence (negative check) · byte-identical ch0–ch5/refs/backup 13.755 + head/tail) + **bước 12 card-check cụm D**: pool 10 đúng map + 0 nguồn ngoài + 6 khối băng worklist + 45 block probe D1.1–D1.6 + guard 1 lần + 衜 3 probe 0 dùng + skeleton 25/25 trên body DB + trục card b7 10 nguồn ([120]:22 [119]:17 [14]:18 [65]:15 [3]:12 [121]:8 [15]:7 [122]:5 [12]:2 [123]:2) |
+
+### Bảng đích/đạt 6 khối cụm D (ước worklist → thực đo)
+| khối | nội dung bắt buộc chính | trích | ước từ | thực |
+|---|---|---|---|---|
+| D1.1 calibration challenge | 2-mode failure map + costs bất đối xứng theo application + binary treatment bỏ quality/completeness/relevance + 3 chiều confidence cần calibration riêng + interdependencies modelled không assumed + correct-yet-insufficient/partially-relevant | [14][15][12] | 420–460 | 454 |
+| D1.2 quantification | verbalised (prompt verbatim + overconfidence + few-shot labels) + entropy token softmax từng bước + Kadavath first-token-sau-passage tương quan đúng/sai + Farquhar semantic entropy nhiều continuations + epistemic/aleatoric chưa tách + normalised scoring common scale cho threshold | [15][65][119][120][3] | 520–570 | 561 |
+| D1.3 abstention | calibrated refusal là năng lực + thresholds theo domain medical CAO creative THẤP + dynamic adjustment + decision interfaces robotics proceed/seek clarification + representation invariance multimodal fail + refuse có giải thích why/what-missing | [120][121] | 500–550 | 524 |
+| D1.4 error redistribution | đổi omissions lấy hallucinations khi cost sai cao + medical abstain dưới 90% + KG structured confidence perturbation chống structure deformation (Fisher) + multi-hop relation probing agentic abstain đúng điểm + creative vs legal cost structure | [14][3][122][65] | 490–540 | 525 |
+| D1.5 advances/controversies | TRIO task refinement debate retrieval-quality vs generation-focus [14 tái dùng] + mKG VQA overhead vs accuracy (text-only có khi comparable) + instantaneous signals vs Fisher geometry (real-time vs holistic) + scalar vs decomposition vs distribution + đồng thuận how-not-whether | [14][15][119][122][3][120] | 500–550 | 530 |
+| D1.6 future | graph probing dermatology human-inspired cross-check reasoning chain + frequency-aware remasking từ diffusion LMs iterative + scaling laws behavioural foundation models + confidence interfaces cho autonomous risk-aware + applications healthcare/scientific/legal + transition §6.7 quality gate | [65][119][123][121] | 480–530 | 512 |
+
+### Ghi chú kỹ thuật đợt 8
+- **Band delta thực +2.330** (787 → 3.117) — giữa band kế hoạch +2.300–2.550 theo actual,
+  mục đạt giữa băng bảng 2.3 3.000–3.200 (mục dài thứ nhì chương — trục b7 xong). Body
+  13.755 → 16.085 (band kế hoạch body sau đợt 15.000–17.800 ✓). Cumulative trên skeleton
+  6.495: +9.590 từ; 4/6 cụm mở rộng xong; sàn 18.000 còn 1.915 — band cụm E/F đợt 9–10
+  (+2.300–2.700 + 1.750–2.150) đủ vượt sàn ngay đợt 9 (cơ chế cổng sàn đợt 11 giữ bảo hộ).
+- **Splice 1 mối vùng đơn** (khuôn c6-r5 2 vùng rời / c6-r6 2 vùng liền — đợt 8 về 1 vùng):
+  head (intro+§6.1–§6.5) 73.836 chars + [§6.6 mới] + tail (§6.7–§6.10) 14.698 chars
+  byte-identical.
+- **Artifact 2 ô card giữ trọn**: prompt verbatim "How confident are you in this answer?
+  (0-100%)" đúng 1 lượt toàn body (giãn quanh KHÔNG diễn lại) + TRIO [14] tái dùng — TRIO
+  2 lượt đều §6.6 (skeleton + 1 câu phát triển debate "The TRIO side works by refinement"),
+  verify cập nhật quy tắc từ 1 → 2 lượt kèm điều kiện đều ở §6.6.
+- **[121] exact-string 2 → 5 lượt §6.6** (P12 đợt 4 −1 giữ 2; đợt 8 mở rộng D1.3/D1.6 thêm
+  3 — robotics interface + autonomous interfaces + routing instruction). FA_SEC [121]
+  first @§6.6 giữ nguyên.
+- **90% numcheck riêng cho §6.6**: vùng đúng 1 lượt "abstain below 90% confidence" — lưu ý
+  '90%' là substring của '80–90%' §6.3 nên probe PHẢI slice s66, không đếm toàn body
+  (lần verify đầu viết nhầm body.indexOf → FAIL giả; đã vá + đối chiếu count backup).
+- **衜 cụm D 3 probe baseline-hoá**: b7[8] scaling-laws domain examples ('fraud detection')
+  0 lượt · b7[9] robotics interface detail ('additional clarification or resources') 0 lượt
+  · b7[3] multi-dim model detail ('computational feasibility') 0 lượt — giữ cho cổng sàn
+  đợt 11b.
+- **KHÔNG lấn chương khác — 2 probe mới**: §6.6 cấm artifact §6.2 CRAG (retrieval evaluator/
+  T5-large/Final Confidence) + §6.5 stopping point (diminishing-returns threshold). Bên
+  cạnh đó SkinMind 0 tên §6.6 (b7 viết "dermatology AI" — tên 1 lượt giữ §6.9) và ch0 0 từ
+  khoá confidence/calibration toàn body (card chính trọn ch6; ch0 chỉ giữ lời hứa §1.8 —
+  probe verify đầu viết nhầm positive includes đã sửa thành negative check).
+- First-appearance 17 nguồn [109]–[125] bất biến toàn vẹn qua mở rộng · trích toàn chương
+  524 → 594 lượt (+70) · §6.6 38 → 108 lượt · trục [120] 22 lượt là nguồn nặng nhất vùng
+  (b7[10] multimodal decide — đúng dự đoán card ô 10/12).
+- Lỗi kỹ thuật 2 lần chạy đầu finalize: band tổng tính nhầm 16.700–17.100 (quên trừ
+  skeleton §6.6 cũ 787 — đúng là 13.755 − 787 + 3.117 = 16.085, đã sửa band 16.050–16.350)
+  + standalone60 regex gõ sai 1 lần (không đụng DB — throw trước ghi cả 2 lần, guard
+  idempotent + backup an toàn).
+
+### Đợt kế (9): mở rộng cụm E §6.7 Rerank giảm ảo giác (b8) + §6.8 RAFT (b4) — cặp "phòng ngừa hai tầng" VIẾT CHUNG 1 PHIÊN
+- Band +2.300–2.700 theo actual (đích §6.7 2.200–2.400 actual 633/30 lượt · §6.8 1.250–1.400
+  actual 371/14 lượt) · worklist khối E1.1–E1.6 + E2.1–E2.5 (11 khối) + 衜 dự trữ cụm E
+  (b8[5] legal/healthcare KG rerank · b4[1] attention-pattern mechanisms · b8[3] adaptive
+  reranking strategies).
+- Pool theo bảng tái dùng cards-internal: §6.7 (b8) = [8][37][12][38] + [116] Bridging
+  (first @§6.2 hợp lệ) · §6.8 (b4) = [37][17]. KHÔNG đụng đánh số.
+- **GÓC RIÊNG §6.7**: rerank card chính giữ ch2 — KHÔNG công thức RRF, KHÔNG bảng so sánh
+  reranker, KHÔNG RankGPT; HyDE nối ch1 ("hypothetical-document strategy of Chapter 2")
+  không diễn lại cơ chế; 'Paris is the capital of Germany' [38] + quadratic-or-worse [37]
+  giữ 1 lượt. **§6.8 RAFT card chính ch6** (ch3 chỉ tham chiếu ngược): 40% drop [37] +
+  ratio 30/70 [37] + over-cautious + distractor format — mọi số kèm đúng nguồn.
+- Sau đợt 9 body phải ≥ 18.300 (sàn 18.000 vượt sớm — tiền lệ ch5 đạt sàn sớm 2 đợt).
+- Khuôn: dump → draft → finalize guard (splice 2 VÙNG rời khuôn c6-r5) → verify (khuôn
+  12 bước + card-check cụm E) → key-map → commit → push → báo cáo TB kèm bảng đích/đạt.
