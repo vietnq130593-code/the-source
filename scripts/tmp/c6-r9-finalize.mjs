@@ -146,16 +146,16 @@ for (const n of new Set(c69)) if (!refSet.has(n)) throw new Error("Trích treo: 
 
 const cur = byKey[`body:${CH6}`];
 if (!cur) throw new Error("body:ch6 không tồn tại");
-const curW = wc(cur);
-console.log(`body:ch6 hiện tại: ${curW} từ (kỳ vọng sau đợt 9 = 18.693)`);
-if (curW < 18640 || curW > 18745) throw new Error(`Body kỳ vọng 18.640–18.745 từ (post-đợt-9), thực ${curW} — dừng điều tra`);
 
-// ── 8. Guard idempotent ──
+// ── 8. Guard idempotent (trước mọi kiểm window — exit sạch nếu đã ghi đợt 10) ──
 if (cur.includes("routing decision in miniature")) {
   console.log("ĐÃ GHI đợt 10 rồi (body chứa guard transition §6.10) — thoát idempotent, không ghi lại");
   await db.$disconnect();
   process.exit(0);
 }
+const curW = wc(cur);
+console.log(`body:ch6 hiện tại: ${curW} từ (kỳ vọng sau đợt 9 = 18.693)`);
+if (curW < 18640 || curW > 18745) throw new Error(`Body kỳ vọng 18.640–18.745 từ (post-đợt-9), thực ${curW} — dừng điều tra`);
 
 // ── 9. Backup ──
 fs.mkdirSync("/home/z/my-project/scripts/tmp/c6-r9-backups", { recursive: true });
