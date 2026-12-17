@@ -246,3 +246,71 @@ byte-identical.
   lấn ch7 adaptive depth (kinh tế vòng lặp là mảng ch6; router forward-ref).
 - Khuôn: dump → draft → finalize guard → verify (khuôn 12 bước + card-check cụm B) → key-map →
   commit → push → báo cáo TB kèm bảng đích/đạt cụm B.
+
+---
+
+## ĐỢT 6 (18/12/2026) — MỞ RỘNG CỤM B §6.2 CRAG + §6.5 SPECULATIVE RAG (c6-r5-finalize.mjs · verify 175 PASS / 0 FAIL)
+
+Body:ch6 sau mở rộng: **10.706 từ** (9.048 + 1.658 — band worklist +1.650–2.050 theo actual, chạm sàn
+band) · §6.2 **681 → 1.584 từ** (đích bảng 2.3 1.550–1.750 — giữa băng) · §6.5 **438 → 1.193 từ**
+(đích 1.150–1.350 — giữa băng) · trích §6.2 26 → **49 lượt** pool 8 nguồn ([13]:6 · [11]:5 · [6]:2 ·
+[15]:5 · [18]:8 · [40]:7 · [115]:7 · [116]:9) · §6.5 20 → **40 lượt** pool 6 nguồn ([75]:14 ·
+[118]:10 · [1]:6 · [6]:4 · [8]:4 · [37]:2) · toàn body **411 lượt/42 nguồn** · References 125
+nguyên vẹn 0 đụng đánh số · Appendix KHÔNG đụng (P20 giữ) · ch0–ch5 + preface + intro + §6.1 +
+§6.3–§6.4 + §6.6–§6.10 byte-identical.
+
+### Sản phẩm đợt 6
+| tư liệu | nội dung |
+|---|---|
+| `c6-r5-dump.mjs` → `c6-r5-body-backup.md` + `c6-r5-cur-s62.md` + `c6-r5-cur-s65.md` | dump body:ch6 post-đợt-5 (9.048 từ · 10 mục · §6.2 681/26 lượt · §6.5 438/20 lượt · FA_SEC 17 nguồn bất biến · ranh giới splice 2 vùng head/mid/tail) |
+| `c6-r5-draft.md` | §6.2 mới 6 khối B1.1–B1.6 (8 đoạn — B1.2 xẻ bởi công thức fenced, artifact đợt 2 KHÔNG diễn lại) + §6.5 mới 6 khối B2.1–B2.6 đúng worklist (1 khối = 1 đoạn, khuôn c5-r8/r9): 242/325/286/269/230/211 + 223/188/196/189/199/190 từ · **34 câu skeleton đợt 2–4 GIỮ NGUYÊN VĂN** (22 §6.2 + 12 §6.5) · English toàn văn 0 ký tự Việt/CJK 0 ### · 衜 dự trữ KHÔNG dùng |
+| `c6-r5-finalize.mjs` | khuôn c6-r4 nâng **2 VÙNG splice**: kiểm draft (band đích 1.550–1.750 + 1.150–1.350 · pool cứng 8+6 nguồn đủ + 0 nguồn [109]–[114]/[117]/[119]+ · 12 probe đúng 1 lần · skeleton 34/34 · 28% 1 lượt kèm "hallucination rates" · 34% 1 lượt · 60% 0 lượt vùng mở rộng · công thức fenced byte-identical) + guard idempotent (câu B1.6 "the recognition that retrieval can fail") + backup `c6-r5-backups/body-before-expand.md` + §6.2/§6.5 DB == dump trước ghi + splice head 25.166 + mid 9.015 + tail 20.272 chars byte-identical + FA_SEC + [11]=5 lượt + 60% 4 thô/2 standalone nguyên vẹn + byte-khớp ĐÚNG sau ghi |
+| `c6-r5-verify.mjs` | **175 PASS / 0 FAIL**: toàn bộ khuôn 11 bước đợt 5 tái chạy (P1–P20 + [11] cập nhật 5 lượt hợp lệ · 32 probe hệ · numcheck quy tắc · 25 name-drop 0 nhắc · appendix 17 chú giải + 7 datasets · ownership b2/b9 8 probe · transition 2 đầu + probe forward-ref ch7 router · byte-identical ch0–ch5 + head/mid/tail + backup 9.048) + **bước 12 card-check cụm B**: pool 8+6 đúng map · 12 khối biên vận hành · **40 block probe** B1.1–B1.6/B2.1–B2.6 + 衜 2 probe ('educational' 0 · 'police equipment' 1 lượt skeleton) · skeleton 34/34 substring phẳng · trục nguồn [11]=5 · [115]≥6 · [18]≥7 · [75]≥11 · [118]≥8 |
+
+### Bảng đích/đạt cụm B (worklist → thực đo)
+| khối | nội dung bắt buộc (worklist) | trích | ước từ | thực |
+|---|---|---|---|---|
+| B1.1 retrieval challenge | melanoma trace 2019/2023 +40% · knowledge currency · telecom static KB · bottleneck/parametric stale · false sense of reliability | [13][40][115] | 230–260 | 242 |
+| B1.2 architecture + rewriting | 4 components + T5-large + công thức fenced + NER/4 strategies + 5G→3GPP 2026 + 0.85/0.7 + labelled datasets | [11][6][115] | 300–330 | 325 |
+| B1.3 web verification | hybrid KB depth + web currency · 4 steps unpack · real-time update · legal/medical · conflict hierarchy + FDA case | [15][116][13] | 250–280 | 286 |
+| B1.4 performance + costs | +34%/−28% hallucination rates/+41%/+56% · 2.3×/1.8×/3.2× · accuracy by type 85–95/70–85/50–75 · domains 92/76 · 88/65 · 85 · threshold dial 78% | [18][115][11] | 280–310 | 269 |
+| B1.5 implementation challenges | overhead mỗi trigger · threshold 2 chiều · KG + web quality dependence · information overload · real-time/proprietary/text-only/ethical | [18][115][116][15] | 230–260 | 230 |
+| B1.6 applications + future | healthcare/legal/telecom 2 thứ mua · self-improving + adaptive thresholds · open work multimodal/cross-domain/interactive/personalized/edge | [40][116][115][15] | 230–260 | 211 |
+| B2.1 economic logic | small-draft/large-verify · parallel ≠ sequential · multiple retrieval paths · narrow search space · domain-specific integration | [118][75] | 190–220 | 223 |
+| B2.2 cost-reduction mechanisms | fewer params/ops · order-of-magnitude · filtering uncertain/critical · KG structured evidence discount · task-appropriate stage-by-stage | [118][37] | 190–220 | 188 |
+| B2.3 iterative cycle | linear error propagation · progressive refinement · multi-hop successive iterations · multi-document integration | [75] | 190–220 | 196 |
+| B2.4 stopping point | diminishing-returns · art and science · convergence metrics · KG topology theoretical basis · budget + forward-ref ch7 router | [75][6] | 200–230 | 189 |
+| B2.5 controversies | overhead negate simple queries · structure-aware single-step · generalist vs specialised · domain variability no-one-size | [1][6][8] | 180–210 | 199 |
+| B2.6 future | adaptive criteria scale gracefully · enterprise existing infrastructure · police (skeleton 1 lượt) · model evolution | [75][8][118][1] | 180–210 | 190 |
+| **TỔNG §6.2** | | | **1.520–1.600** | **1.584 ✓** |
+| **TỔNG §6.5** | | | **1.130–1.310** | **1.193 ✓** |
+
+### Ghi chú kỹ thuật đợt 6
+- **Probe P4 là cặp câu liền kề** ("cannot rescue the retrieval." + "The evaluator scores four
+  dimensions"): câu unpack kiến trúc phải chèn TRƯỚC danh sách 4 components, KHÔNG xen giữa cặp —
+  finalize bắt trong lần chạy đầu, đã vá draft (dời unpack lên trước "Four components") trước ghi.
+- **[11] 3 → 5 lượt**: +2 trong B1.2 (mô tả 4 gauge 0-to-1 + "manually labelled datasets") — cùng
+  nguồn b5[2]→[11] đã map đợt 3, 0 đụng đánh số; probe verify cập nhật "5 lượt hợp lệ".
+- Band delta thực +1.658 chạm sàn band worklist +1.650–2.050 (tính từ actual 681/438); đích cứng
+  bảng 2.3 cả 2 mục đạt giữa băng — nội dung quyết định, ước chỉ hoạch định (tiền lệ đợt 5).
+- **Cảnh báo kế thừa tuân thủ**: công thức fenced + 4 components KHÔNG diễn lại (artifact đợt 2,
+  probe byte); stopping point §6.5 KHÔNG lấn ch7 adaptive depth — chỉ 1 câu forward-ref "a routing
+  question — Chapter 7's question" (probe mới trong verify).
+- 衜 dự trữ cụm B KHÔNG dùng (b5[9] telecom domain chi tiết · b6[9] police-equipment workflow ·
+  b5[7]→[40] educational QA) — giữ cho cổng sàn đợt 11b; verify probe 'educational' 0 lượt + 'police
+  equipment' đúng 1 lượt skeleton.
+- First-appearance 17 nguồn [109]–[125] bất biến toàn vẹn; [115][116] first @§6.2 · [118] first @§6.5
+  giữ đúng qua mở rộng.
+
+### Đợt kế (7): mở rộng cụm C §6.3 + §6.4 cặp taxonomy (b2+b9 · VIẾT CHUNG 1 PHIÊN)
+- Band +2.950–3.400 theo actual (đích §6.3 2.700–2.900 — actual 780 · §6.4 1.450–1.650 — actual
+  515) · worklist khối C1.1–C1.8 (§6.3, 8 khối) + C2.1–C2.9 (§6.4, 9 khối) + 衜 dự trữ cụm C ·
+  pool b2/b9 theo bảng tái dùng ([38][4][21][12][37][28][18][3] + [8][116][117][85][41][82]…) —
+  KHÔNG đụng đánh số.
+- **QUY TẮC OWNERSHIP 2.5 bắt buộc**: bản đồ 3 loại lỗi + cơ chế/chi phí theo LỚP + KG-integration
+  layer → §6.3 SỞ HỮU (nuôi b2); trình tự tối ưu + chi phí theo THỨ TỰ + domain + emerging → §6.4
+  SỞ HỮU (nuôi b9); mảng trùng trỏ chéo tường minh, KHÔNG diễn lại (đợt 11 shingle nội chương bắt).
+- **40–60% kép mỗi mục đúng 1 lần**: "40–60%" (b2[9] grader-first sequence, §6.3, en-dash) và
+  "40 to 60%" (b9[7] early-rejection downstream, §6.4, dạng chữ) — 2 claim khác nguồn, cấm lẫn.
+- Khuôn: dump → draft → finalize guard → verify (khuôn 12 bước + card-check cụm C) → key-map →
+  commit → push → báo cáo TB kèm bảng đích/đạt cụm C.
