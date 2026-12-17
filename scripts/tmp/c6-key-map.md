@@ -625,3 +625,46 @@ NGUYÊN VĂN byte trước khi soạn.
   to Memory' · 'non-parametric' · 'schema-driven' + 4 cụm A-E giữ) chỉ giãn nếu cổng đo
   <18.000 — đợt 11b. Sau ch6: ch7 Routers 12 bài đo trước đặt băng khoán riêng
   (`c6-plan-measure.mjs`).
+## ĐỢT 11 (18/12/2026) — CỔNG SÀN + CARD-CHECK VÒNG 2 + GAP-SCAN 9 HỆ + RÀ LẶP CHÉO + NỘI CHƯƠNG + PROBES (verify 120 PASS / 0 FAIL)
+
+TB lệnh "Ok, tiếp hành tiếp đợt 11 thôi". Khuôn c5-r11 (đợt 11 ch5) + Phase 7 thu nhỏ. KHÔNG
+mở rộng — đợt kiểm soát chốt sau 6 cụm. 1 VÁ LẶP duy nhất (intro ch6 echo ch5 §5.12 phát hiện
+bằng shingle — khuôn cards-r7-patch TriRAG). Khoán dự trữ 6 cụm GIỮ NGUYÊN không tiêu.
+
+### Sản phẩm đợt 11
+| tư liệu | nội dung |
+|---|---|
+| `c6-r10-dump.mjs` → `c6-r10-body-dump.md` | body:ch6 post-đợt-10 20.438 từ khớp trọn (10 mục exact 3.457/1.584/2.799/1.545/1.193/3.117/2.322/1.290/2.301/552 + intro 278 · 728 lượt/42 nguồn · FA_SEC 17 nguồn bất biến · guard 6 câu đợt 5–10 đúng 1 lần · 衜 5 chuỗi 0 lượt + 'fact-checking' 3 @§6.8 · SkinMind 1 · TRIO 2 · UC Berkeley 1 · công thức CRAG + prompt verbatim nguyên · ch0–ch5 byte nguyên vẹn 50.036/42.782/73.682 (Fusion da3926a2)/82.425 (Retrieval cfbc638f)/143.222) |
+| `c6-r10-gate.mjs` | cổng sàn (CHỈ ĐỌC): 20.438 ≥ 18.000 ĐẠT (+2.438) · băng đích thiết kế 19.450–21.350 ĐẠT (lệch tâm 20.400 chỉ +38) · trần mềm 21.000 trong trần · 10/10 mục bảng 2.3 trong band ĐO LẠI ĐỘC LẬP (không tin số đợt 10) → QUYẾT ĐỊNH: CHỈ CHỐT CHỨC NĂNG — KHÔNG cần đợt 11b 衜 |
+| `c6-r10-gapscan.mjs` → `c6-r10-gapscan.md` | gap-scan 15 tiêu chí × 9 hệ (±700 + CẤP MỤC § khuôn Phase 7, đối chiếu card nội bộ chuỗi F/N đợt 1 — đếm lại 106 F/29 N, checklist đợt 1 ghi 105/30 chênh 1 do đếm bảng, adjudication từng ô KHÔNG đổi) + tầng đoạn 17 + X/N 11 hàng: flag 27 ô F + 12 ô N artifact → PHẦN D adjudication tay: 29 probe đích nguyên văn (RT ô2/ô3×2 · CRAG ô3 · EMF ô2/ô3/ô4 · OS ô3/ô4/ô12 · SR ô1/ô2/ô4/ô12 · CC ô3/ô12 · RH ô2/ô3/ô12 · RAFT ô2/ô3/ô4 · TR ô1/ô2/ô3×2/ô5/ô11/ô12) đều đúng 1 lần @mục nhà · 12 ô N artifact = dương tính giả regex (mis-indexing = danh từ lỗi · 'prompt work' bị phủ định · Convergence metrics = tín hiệu dừng · 'second' số thứ tự · 'loss/weighting' attention...) 0 bịa → 9/9 hệ mức 3 |
+| `c6-r10-patch.mjs` + `c6-r10-restore.mjs` → `c6-r10-backups/body-before-patch.md` | VÁ LẶP DUY NHẤT: shingle pre-scan 9 cụm 10-từ ch6 × ch5 = MỘT đoạn 18 từ "the system examining its own reasoning, grading its own outputs, catching its own failure before the user does" lặp nguyên văn ch5 §5.12 (chương ĐÃ CHỐT — bất biến byte, khóa mọi đợt) ↔ ch6 intro (đợt 2 mirror hook). Nguyên tắc viết-đúng-1-lần-nơi-sở-hữu (cards-program-plan 6.4 + c6-rounds-plan 6.3, tiền lệ TriRAG ch2 Phase 7): vá bản ch6 — mệnh đề lặp → tham chiếu ngắn "the model turns the examination inward, auditing the answer it just produced and catching its own mistakes before the user ever sees them" (+5 từ · 0 trích mới — intro vốn 0 trích · 0 đụng 10 mục/refs/appendix/FA_SEC). Guard idempotent + backup + rollback + 8 post-check trước ghi (2 hook nguyên văn · câu lặp cũ 0 · câu mới 1 · shingle chéo 0) — body 20.438 → 20.443, PASS ngay lần chạy đầu |
+| `c6-r10-verify.mjs` | **120 PASS / 0 FAIL** — 9 phần khuôn c5-r11: (1) cổng sàn 20.443 ≥18.000 · băng đạt · KHÔNG 11b; (2) khuôn chốt: refs 125 liên tục + khối [109]/[125] byte-khớp · 0 trích treo toàn sách (6 body + appendix) · appendix 17 chú giải [109]–[125] + 7 datasets + P20 mới/cũ · render marked 3 section · ch0–ch5 nguyên vẹn TỪ (7.184/6.357/11.321/12.346/21.020) + BYTE (50.036/42.782/73.682/82.425/143.222) · 2 artifact nguyên; (3) card-check vòng 2: 29/29 probe đích + 12/12 N-artifact ngữ cảnh; (4) probes chống tụt: P1–P19 19/19 + [11]=5 [121]=5 [116]≥6 (29 exact) · 42 probe hệ 42/42 · baseline r1 159/159 nguyên văn (formula đếm riêng ở phần 2) · mảnh worklist A–F 218/218 đủ (A36+B40+C68+D45+E18+F11) + dài ≥30 ký tự đúng 1 lần 193/193 · skeleton 6 cặp file đợt 5–10: 26+34+39+25+30+33 = 187/187 câu nguyên văn · guard 6/6 · vá hồi quy 4/4 (câu mới 1 @intro · câu lặp cũ 0 · ch5 giữ 1 bản gốc · intro 0 trích) · transition 10/10; (5) numcheck: 0 con số ngoài nguyên liệu toàn body (c6-r0-bodies.txt, strip refs §6.x/Section 6.x) + 17 quy tắc đặc thù (28% kèm hallucination rates · 22% cấm · 34% §6.2 · 40–60% §6.3 · '40 to 60%' §6.4 · 60% thô 4 standalone 2 · 90% 2 (80–90% §6.3 + medical §6.6) · 40% 5 (§6.2:1 §6.3:2 §6.4:1 §6.8:1) · 0 mới vùng F · 2.3/3.2 times 2+ledger 1 · 10,000 queries daily · 30%-distractor 1); (6) chống lặp + N-cấm: 0/29 name-drop · SkinMind 1 §6.9 · [65] 2 mảng (parse nhóm trích) · TRIO 2 §6.6 · UC Berkeley 1 §6.8 · RRF 1 role + 0 công thức toàn body · hypothetical-document 2 @§6.7 (r1 mở + E1.2 pedigree đợt 9) · fact-checking 3 (1 @§6.7 + 2 @§6.8, 0 vùng F — khuôn r9) · 衜 5 chuỗi 0 (From RAG to Memory/non-parametric/schema-driven/community structures/educational) · police equipment 1 · fraud detection 0 · [77][94][22][74][99] treo cấm · ownership b2/b9 8 probe · non-lấn artifact 4 vùng · §6.7 không bảng/công thức reranker ch2; (7) rà lặp chéo: shingle ch6 × ch0–ch5 = 0 SAU VÁ · nội chương 10 mục pairwise = 0 (quy tắc 2.5) · ch0 brief confidence · STAR-RAG 28%/22% cụm nguyên 1 lần toàn sách @ch2 §3.2 · rerank card ch2 (da3926a2) nguyên vẹn; (8) trích/pool: FA_SEC 17 nguồn bất biến · [112] sau [113] · [124]/[125] chỉ §6.9 · §6.10 0 trích · 7 pool đúng nguyên-lượng-lượt §6.1 {1,21,42,49,109,110,111,112,113,114} 126 · §6.2 {6,11,13,15,18,40,115,116} 49 · §6.5 {1,6,8,37,75,118} 40 · §6.6 {3,12,14,15,65,119,120,121,122,123} 108 · §6.7 {8,12,37,38,116} 80 · §6.8 {17,37} 41 · §6.9 {5,13,15,18,28,65,124,125} 98 · floors trục card §6.1 [109]:22 [114]:29 + §6.9 [13]:29 [18]:23 [15]:10 [65]:7 [5]:7 [124]:10 [28]:6 [125]:6 · 728 lượt/42 nguồn; (9) bảng đích/đạt 10/10 + phân bổ từng mục |
+
+### Ghi chú kỹ thuật đợt 11
+- **Đếm ô card chênh 1**: bảng card đợt 1 (cards-internal phần ch6) đếm lại = **106 F + 29 N**
+  (checklist đợt 1 ghi 105 F + 30 N) — sai lệch do đếm bảng, KHÔNG đổi card, adjudication theo
+  chuỗi bảng gốc, ghi chú minh bạch ở gapscan phần D.
+- **Vá lặp = tham chiếu ngắn đúng nguyên tắc**: ch5 §5.12 sở hữu câu định nghĩa mirror (đã
+  chốt + byte-identical khóa); ch6 intro đợt 2 lặp 18 từ nguyên văn → shingle 9 cụm. Vá +5 từ
+  nối mới, 2 hook verify nguyên văn, 10 mục byte-identical, 0 trích mới. Post-check: shingle
+  chéo 0 + nội chương 0. Body 20.438 → 20.443 (cumulative trên skeleton 6.495: +13.948).
+- **Gap-scan vòng 2 khớp vòng 1**: 27 ô F regex-flag đều có probe đích nguyên văn @mục nhà
+  (regex tiêu chí chung Phase 7 hụt từ vựng ch6 — tiền lệ 50 ô ch5); 12 ô N dương tính giả,
+  numcheck khóa 0-bịa toàn body.
+- **2 probe điều chỉnh ngôn ngữ sau mở rộng** (khuôn ch5 'quiet epistemic'): hypothetical-document
+  1 → 2 lượt (đợt 9 E1.2 pedigree thêm, đều @§6.7) · fact-checking 3 lượt = 1 @§6.7 + 2 @§6.8
+  (r9 khóa length + không lấn §6.9/§6.10 — giữ đúng).
+- **Chuẩn hóa nhãn ch2/ch3**: order 2 = da3926a2 = Fusion & Rerank (11.321 từ · 73.682 chars) ·
+  order 3 = cfbc638f = Retrieval Units (12.346 từ · 82.425 chars). Script c6-r4…r9 SIZES gán
+  nhãn ch2/ch3 hoán vị nhưng assert theo ID (byte đúng từng ID) — mọi verify cũ đúng bản chất;
+  đợt 11 đã chuẩn hóa nhãn + map đúng.
+- **Khoán dự trữ 6 cụm GIỮ NGUYÊN** ('community structures' · 'From RAG to Memory' ·
+  'non-parametric' · 'schema-driven' + cụm A–E giữ): chỉ giãn nếu cổng sàn <18.000 — đã không
+  cần; giữ cho khoán tương lai.
+
+### Đợt kế (12): chốt chương — verify tổng thể khuôn chốt 8 bước (refs liên tục · 0 trích treo ·
+chú giải khớp · render · 0 Việt/CJK · 10 mục nguyên vẹn · số từ cuối · preface/thương hiệu không
+đụng) + đo tỷ lệ cuối % core (22.256)/toàn bộ (29.133) đối chiếu bảng đích 2.3 + KHÔNG xuất bản
+thử PDF/EPUB + commit tư liệu toàn chương + push + xác minh GitHub API + báo cáo TB bảng card
+9 hệ trước/sau + bảng đích/đạt 10 mục. Sau ch6: ch7 Routers 12 bài đo trước đặt băng khoán
+riêng (`c6-plan-measure.mjs`).
