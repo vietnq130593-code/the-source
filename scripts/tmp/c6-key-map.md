@@ -467,3 +467,91 @@ vẹn, 0 nguồn mới, trích thẳng pool đã map (5 tái dùng + 5 MỚI b7 
 - Sau đợt 9 body phải ≥ 18.300 (sàn 18.000 vượt sớm — tiền lệ ch5 đạt sàn sớm 2 đợt).
 - Khuôn: dump → draft → finalize guard (splice 2 VÙNG rời khuôn c6-r5) → verify (khuôn
   12 bước + card-check cụm E) → key-map → commit → push → báo cáo TB kèm bảng đích/đạt.
+
+## ĐỢT 9 (18/12/2026) — MỞ RỘNG CỤM E §6.7 RERANKING AS A QUALITY GATE (b8) + §6.8 RAFT (b4), CẶP "PHÒNG NGỪA HAI TẦNG" (verify 183 PASS / 0 FAIL)
+
+TB lệnh "Ok tiến hành đợt 9". Khuôn c6-r6-* — 2 vùng LIỀN KỀ §6.7+§6.8 nên splice 1
+MỐI (head intro+§6.1–§6.6 + [§6.7 mới + §6.8 mới] + tail §6.9–§6.10). KHÔNG đụng đánh số:
+refs 125 nguyên vẹn, 0 nguồn mới, trích thẳng pool đã map (§6.7: 4 tái dùng + [116]
+Bridging Legal 4-bài-1-số first @§6.2 hợp lệ; §6.8: 2 tái dùng).
+
+### Sản phẩm đợt 9
+| tư liệu | nội dung |
+|---|---|
+| `c6-r8-dump.mjs` → `c6-r8-body-backup.md` + `-cur-s67.md` + `-cur-s68.md` | body:ch6 post-đợt-8 16.085 từ · §6.7 633 từ/30 lượt/đúng 5 nguồn pool b8 ([8]:12 [12]:7 [37]:6 [38]:4 [116]:1) · §6.8 371 từ/14 lượt/đúng 2 nguồn b4 ([17]:5 [37]:9) · FA_SEC 17 nguồn bất biến ([124]/[125] first @§6.9 — cấm trước đó) · ranh giới splice (head 94.503 + tail 7.652 chars) · artifact kiểm: Paris [38] 1 + quadratic [37] 1 + RRF role 1 + 40% 1 + ratio 30/70 1 + UC Berkeley 1 + Chapter 3 formula-ref 1 |
+| `c6-r8-b8-body.md` + `c6-r8-b4-body.md` | slice 2 bài gốc b8 (2.701 từ) + b4 (1.496 từ) từ c6-r0-bodies.txt — nguyên liệu card cụm E |
+| `c6-r8-precheck.mjs` | đo draft trước finalize (CHỈ file, không DB): 11 khối từ · pool trích · skeleton 30/30 · chuỗi kiểm soát — 2 vòng chỉnh (E1.1 +62 · E1.2 +24 · E1.6 +75 · E2.3 −41 từ) đưa mọi khối vào băng worklist |
+| `c6-r8-draft.md` | §6.7 mới 6 khối E1.1–E1.6 + §6.8 mới 5 khối E2.1–E2.5 (1 khối = 1 đoạn) · 30 câu skeleton đợt 2–4 nguyên văn (19 §6.7 + 11 §6.8, substring phẳng sau strip trích) · English toàn văn 0 ký tự Việt/CJK 0 heading ### · góc riêng giữ trọn: HyDE nối ch1 "hypothetical-document strategy of Chapter 2" KHÔNG diễn lại · RRF đúng 2 câu role trỏ "the balance Chapter 3 details with its formula" (công thức giữ ch2) · 0 RankGPT/ColBERT/PLAID · S20 (exits + open-work preview) mở khối E1.6 làm mối nối trade-offs → future |
+| `c6-r8-finalize.mjs` | khuôn c6-r6 splice 1 MỐI 2 vùng liền kề: kiểm draft (band đích bảng 2.3 §6.7 2.200–2.400 + §6.8 1.250–1.400 + floor band cụm ≥+2.300 theo actual · 11 khối băng worklist 350-390/320-360/380-420/400-440/380-420/350-390 + 230-260/250-280/250-280/230-260/230-260 · pool cứng 5+2 nguồn đủ + §6.7 cấm [109]–[115]/[117]+ chỉ [116] hợp lệ + §6.8 cấm toàn bộ [109]+ (FA_SEC) · trục card ngưỡng [8]≥29 [12]≥16 [37]≥18 [38]≥6 [116]≥1 + [37]≥27 [17]≥10 · 85 probe đúng 1 lần (66 block/guard/skeleton + P13–P17) · 衜 3 probe 0 dùng · 29+HyDE name-drop cấm · 0 chuỗi 28%/22%/34%/40–60%/"40 to 60%"/60%/90% · 40% đúng 1 + ratio 30/70 đúng 1 + RRF 1 + Paris 1 + quadratic 1 + UC Berkeley 1 · skeleton 30/30) + guard idempotent (câu E1.1 "The gate exists because the pool will not clean itself") + backup `c6-r8-backups/body-before-expand.md` + §6.7/§6.8 DB == dump trước ghi + splice head 94.503 + tail 7.652 chars byte-identical + band tổng 18.500–19.300 + mốc ≥18.300 + FA_SEC + [11]=5 lượt + 60% 4 thô/2 standalone + 40%/90% count khớp backup + GHI body:ch6 MỘT section + byte-khớp ĐÚNG sau ghi — PASS ngay lần chạy đầu, 0 throw |
+| `c6-r8-verify.mjs` | **183 PASS / 0 FAIL**: khuôn 11 bước đợt 8 tái chạy toàn bộ (băng 18.550–19.350 · P1–P19 + P20 appendix · 38 probe chốt 9 hệ (thêm 6 probe b8/b4 mở rộng: LLM-rerank bias riêng/hybrid-trust phức tạp/over-cautious taxes/tightly-coupled pathways + 42 probe b1–b3 giữ) · numcheck quy tắc + MỚI 40% vùng §6.8 đúng 1 (probe đầu đếm toàn body FAIL giả — body vốn 5 lượt '40%' hợp lệ §6.2/§6.3/§6.4, đã vá theo tiền lệ đợt 8 slice vùng + đối chiếu count backup) · 29 name-drop 0 nhắc (+RankGPT họ + HyDE) · SkinMind 1 lượt §6.9 · TRIO 2 lượt đều §6.6 · UC Berkeley 1 lượt §6.8 · appendix 17 chú giải + 7 datasets · ownership b2/b9 + §6.6 không lấn + MỚI §6.7/§6.8 KHÔNG lấn artifact §6.2/§6.5/§6.6 + §6.7 KHÔNG công thức RRF/bảng reranker (0 '1/(' + 0 ColBERT/PLAID) · transition 2 đầu + §6.8 bridge §6.9 (prevention layers → sources disagree) · byte-identical ch0–ch5/refs/backup 16.085 + head/tail) + **bước 12 card-check cụm E**: pool 5+2 đúng map + 0 nguồn [109]+ ngoài [116] + 6+5 khối băng worklist + 18 block probe + guard 1 lần + 衜 3 probe 0 dùng + skeleton 19/19 + 11/11 trên body DB + trục card b8 5 nguồn + b4 2 nguồn |
+
+### Bảng đích/đạt 11 khối cụm E (ước worklist → thực đo)
+| khối | nội dung bắt buộc chính | trích | ước từ | thực |
+|---|---|---|---|---|
+| E1.1 poisoned pool | nối ch1 hypothetical-document (mang hallucination của model) + hybrid search đa dạng → phức tạp trust + tie theo metrics khác nhau + dilemma recall-vs-contamination + guard "pool will not clean itself" | [8][37] | 350–390 | 378 |
+| E1.2 scores not enough | pedigree statistical patterns + điều kiện khai hỏa (gaps/ambiguity/OOD) + RAG correction + bend-backward + sophistication khó phân biệt + chuyển retrieving→evaluating | [8] | 320–360 | 330 |
+| E1.3 source quality | đa chiều recency/authority/consistency/relevance + trôi chân ngữ cảnh topical-fit + KG check Paris [38] + ledger scoring + balance + credibility reputation/expertise/verifiability | [12][38][8] | 380–420 | 395 |
+| E1.4 mechanisms | RRF 2 câu role (công thức ch2) + KG-enhanced ranking-time + LLM-rerank coherence/tone + bias riêng + cross-verification corroboration + criteria per source-type + combination design | [37][38][8] | 400–440 | 420 |
+| E1.5 trade-offs | quadratic-or-worse + latency real-time + dimensions không share + pre-/post-generation debate + depth per domain/query-type + reference-knowledge dependency + bias risk novel-valid | [37][12][38][8] | 380–420 | 398 |
+| E1.6 future | S20 exits + open-work preview (adaptive/KG domain/learning-to-rank/2 combinations nối §6.6) + 4 thread triển khai (budget-pay/deepest-reach/enterprise-scale/coupling transparency) + metadata provenance | [37][12][116][38][8] | 350–390 | 388 |
+| E2.1 document-loss | no-defence + routine failure + 40% drop + medical single-paper + high-stakes healthcare/legal/financial + specification of production | [17][37] | 230–260 | 239 |
+| E2.2 RAFT framework | UC Berkeley + paradigm shift small diff + distractor fine-tuning + format triples + curated noise with a purpose + discrimination + robustness trade | [37] | 250–280 | 250 |
+| E2.3 noise-tolerance | S6 6 cơ chế (filtering/pathways/redundancy/attention/implicit-relationships/fact-checking) + triển khai từng cái + tightly-coupled vs alternative routes + tolerance side of ledger | [37] | 250–280 | 279 |
+| E2.4 controversies | over-cautious quietly taxes good retrieval + domain nuance dismissiveness + ratio 3-distractors-7-relevant debate + labelling scalability ceiling + parameter không loại trừ | [37][17] | 230–260 | 258 |
+| E2.5 applications/future | healthcare honest advertisement + adaptive tuning + KG pairing multi-hop + self-supervised distractor loop + bridge §6.9 (prevention layers → sources disagree) | [17][37] | 230–260 | 254 |
+
+### Ghi chú kỹ thuật đợt 9
+- **Band delta thực +2.608** (§6.7 633 → 2.322 giữa băng 2.200–2.400 · §6.8 371 → 1.290
+  giữa băng 1.250–1.400) — giữa band kế hoạch +2.300–2.700 theo actual. Body 16.085 →
+  **18.693 từ**: VƯỢT SÀN KHOÁN 18.000 sớm 2 đợt (còn đợt 10 cụm F +1.750–2.150 · cổng sàn
+  đợt 11 bảo hộ như kế hoạch — đúng dự đoán đợt 8 "band cụm E/F đủ vượt sàn ngay đợt 9",
+  tiền lệ ch5 đạt sàn sớm 2 đợt). Cumulative trên skeleton 6.495: +12.198 từ; 5/6 cụm mở
+  rộng xong đúng đích bảng 2.3.
+- **Splice 1 mối 2 vùng liền kề** (§6.7+§6.8 nối nhau — như cụm C đợt 7, khác dự phóng
+  "2 vùng rời khuôn c6-r5" trong đợt kế 8): head (intro+§6.1–§6.6) 94.503 chars + tail
+  (§6.9–§6.10) 7.652 chars byte-identical.
+- **Pool [116] Bridging Legal tái dùng 3 lượt mới §6.7** (first @§6.2 giữ — FA_SEC không
+  đổi; 4-bài-1-số nên b8[5] hợp lệ tại E1.6): [116] toàn body 26 → 29 lượt.
+- **Trục card đúng dự đoán**: §6.7 [8]:31 (b8[1] poisoned-pool/hallucination mechanism —
+  nguồn nặng nhất vùng) · [37]:20 (b8[2] hybrid/mechanisms/trade-offs) · [12]:18 (b8[3]
+  quality dimensions/adaptive/LTR) · [38]:8 (b8[4] KG) · [116]:3 (b8[5] legal/clinical);
+  §6.8 [37]:29 (b4[1] core) · [17]:12 (b4[2] domain nuance). Toàn chương trích 594 → 671
+  lượt (+77) / 42 nguồn.
+- **Góc riêng §6.7 giữ trọn — Verify**: 'Reciprocal Rank Fusion' đúng 1 lượt body (2 câu role
+  quanh nó dùng "the fusion"); công thức RRF + bảng so sánh reranker giữ ch2 (verify probe
+  0 '1/(' + 0 ColBERT/PLAID/RankGPT toàn vùng); HyDE 0 tên — nối bằng "hypothetical-document
+  strategy of Chapter 2"; 'Paris is the capital of Germany' [38] + 'quadratically or worse'
+  [37] + 'UC Berkeley' + '40%' + '30%-distractor-to-70%-relevant' mỗi chuỗi đúng 1 lần.
+- **40% numcheck riêng cho §6.8** (bài học đợt 8 về 90%): body vốn có 5 lượt '40%' hợp lệ
+  (§6.2 survival · §6.3 misalignment + 20–40% · §6.4 25–40% · §6.8 RAFT drop) — probe đầu
+  viết "toàn body 1 lượt" FAIL giả; đã vá: slice s68 đúng 1 lượt là claim RAFT
+  "performance drops by as much as 40%" + toàn body khớp count backup 5/5 (finalize đã
+  đúng ngay từ đầu vì dùng n40===b40).
+- **衜 cụm E 3 probe baseline-hoá** (giữ cổng sàn đợt 11b): b8[5] legal/healthcare KG
+  chi tiết ('evaluate the relevance and accuracy') 0 lượt · b4[1] attention chi tiết
+  ('consistently relevant across multiple documents') 0 lượt · b8[3] adaptive chi tiết
+  ('adaptive reranking strategies') 0 lượt.
+- **S20 phân mảnh có chủ đích**: câu skeleton dài nhất cụm ("Selective and approximate
+  reranking are the practical exits… the instrument §6.6 builds") đặt làm CÂU MỞ khối
+  E1.6 thay vì cuối E1.5 — exits nối trade-offs → future tự nhiên, E1.5 khép bằng bias;
+  4 thread triển khai reword không lặp preview (verify 85 probe đúng 1 lần chốt).
+- **Bridge cụm E → §6.9** (mới): khép E2.5 bằng "Both of this chapter's prevention layers
+  — the gate of Section 6.7 and this trained tolerance — … into multimodal pools where
+  the sources themselves disagree" — đúng mạch "phòng ngừa hai tầng" worklist, không diễn
+  lại opener §6.9 (0 shingle).
+- First-appearance 17 nguồn [109]–[125] bất biến toàn vẹn qua mở rộng · 0 ký tự Việt/CJK ·
+  0 heading ### · finalize PASS ngay lần chạy đầu (khác đợt 8 — 2 throw trước ghi do band
+  tổng; đợt 9 dùng band tổng trừ skeleton sẵn từ đầu).
+
+### Đợt kế (10): mở rộng cụm F §6.9 TruthfulRAG (b3) + §6.10 chốt chương — VIẾT CHUNG 1 PHIÊN
+- Band +1.750–2.150 (đích §6.9 2.250–2.450 actual 657/41 lượt · §6.10 500–650 chốt +
+  transition ch7, atual 451) · worklist khối F1.1–F1.5 + 2 khối chốt (ledger 250–330 +
+  transition 250–320) + 衜 dự trữ cụm F (b3[9]→[87] From-RAG-to-Memory chỉ khi đối chiếu
+  được · b3[10] MỚI financial KG schema · b3[6]→[5] fact-checking community).
+- Pool theo key-map: §6.9 (b3) = [15][18][13][65][28][5] + [124] WebArena-Pro + [125]
+  Auditable Financial (MỚI first @§6.9 — chỉ cụm F được dùng) · §6.10 tổng hợp 0 trích mới.
+  SkinMind tên 1 lượt giữ nguyên §6.9. KHÔNG đụng đánh số.
+- Sau đợt 10 body phải ≥ 19.200 (đích thiết kế tâm 20.400 · sàn 18.000 vượt từ đợt 9 —
+  cổng đợt 11 đo chốt). Khuôn: dump → draft → finalize guard (splice 2 VÙNG RỜI §6.9 +
+  §6.10 khuôn c6-r5 head+mid+tail) → verify (khuôn 12 bước + card-check cụm F) → key-map →
+  commit → push → báo cáo TB kèm bảng đích/đạt.
