@@ -305,7 +305,7 @@ nguyên vẹn 0 đụng đánh số · Appendix KHÔNG đụng (P20 giữ) · ch
 ### Đợt kế (7): mở rộng cụm C §6.3 + §6.4 cặp taxonomy (b2+b9 · VIẾT CHUNG 1 PHIÊN)
 - Band +2.950–3.400 theo actual (đích §6.3 2.700–2.900 — actual 780 · §6.4 1.450–1.650 — actual
   515) · worklist khối C1.1–C1.8 (§6.3, 8 khối) + C2.1–C2.9 (§6.4, 9 khối) + 衜 dự trữ cụm C ·
-  pool b2/b9 theo bảng tái dùng ([38][4][21][12][37][28][18][3] + [8][116][117][85][41][82]…) —
+  pool b2/b9 theo bảng tái dùng ([38][4][21][12][37][28][18] + [8][116][117][85][41][82]…) —
   KHÔNG đụng đánh số.
 - **QUY TẮC OWNERSHIP 2.5 bắt buộc**: bản đồ 3 loại lỗi + cơ chế/chi phí theo LỚP + KG-integration
   layer → §6.3 SỞ HỮU (nuôi b2); trình tự tối ưu + chi phí theo THỨ TỰ + domain + emerging → §6.4
@@ -314,3 +314,77 @@ nguyên vẹn 0 đụng đánh số · Appendix KHÔNG đụng (P20 giữ) · ch
   "40 to 60%" (b9[7] early-rejection downstream, §6.4, dạng chữ) — 2 claim khác nguồn, cấm lẫn.
 - Khuôn: dump → draft → finalize guard → verify (khuôn 12 bước + card-check cụm C) → key-map →
   commit → push → báo cáo TB kèm bảng đích/đạt cụm C.
+
+## ĐỢT 7 (18/12/2026) — MỞ RỘNG CỤM C §6.3 + §6.4 CẶP TAXONOMY (verify 206 PASS / 0 FAIL)
+
+TB lệnh "Tiến hành đợt 7 tiếp theo đi". Khuôn c6-r5-* — 2 vùng LIỀN KỀ nên splice 1 mối
+(head intro+§6.1+§6.2 + [§6.3+§6.4 mới] + tail §6.5–§6.10). KHÔNG đụng đánh số: refs 125
+nguyên vẹn, 0 nguồn mới, trích thẳng pool đã map.
+
+### Sản phẩm đợt 7
+| tư liệu | nội dung |
+|---|---|
+| `c6-r6-dump.mjs` → `c6-r6-body-backup.md` + `-cur-s63.md` + `-cur-s64.md` | body:ch6 post-đợt-6 10.706 từ · §6.3 780 từ/41 lượt/8 nguồn · §6.4 515 từ/32 lượt/11 nguồn · FA_SEC [109]-[125] bất biến ([117] first @§6.4 duy nhất) |
+| `c6-r6-b2-body.md` + `c6-r6-b9-body.md` | slice 2 bài nuôi từ c6-r0-bodies.txt (b2 3.407 từ · b9 1.739 từ) — nguyên liệu card cụm C |
+| `c6-r6-draft.md` | §6.3 mới 8 khối C1.1–C1.8 + §6.4 mới 9 khối C2.1–C2.9 (1 khối = 1 đoạn) · 39 câu skeleton đợt 2–4 nguyên văn (25 §6.3 + 14 §6.4) · English toàn văn 0 ký tự Việt/CJK 0 heading ### |
+| `c6-r6-finalize.mjs` | khuôn c6-r5 nâng splice 1 mối (2 vùng liền kề): kiểm draft (band đích bảng 2.3 2.700–2.900 + 1.450–1.650 · 17 khối biên vận hành · pool cứng 8+11 nguồn + 0 nguồn FA cấm §6.3 [109]–[115]/[117]+ · §6.4 [109]–[115]/[118]+ · 21 probe đúng 1 lần P8/P9 + guard + 12 block probe + 3 skeleton · 衜 3 probe 0 dùng · skeleton 39/39 · 60% thô vùng mở rộng đúng 2 lượt lọt chuỗi · "40–60%"/"40 to 60%" mỗi mục 1 lần cấm lẫn · ownership 7 ràng buộc) + guard idempotent (câu C1.8 "What the framework adds up to is a discipline rather than a toolkit") + backup `c6-r6-backups/body-before-expand.md` + §6.3/§6.4 DB == dump trước ghi + splice head 36.033 + tail 28.384 chars byte-identical + FA_SEC + [11]=5 giữ + 60% 4 thô/2 standalone nguyên vẹn + GHI body:ch6 MỘT section + byte-khớp ĐÚNG sau ghi |
+| `c6-r6-verify.mjs` | **206 PASS / 0 FAIL**: khuôn 11 bước đợt 6 tái chạy toàn bộ (băng 13.550–14.100 · P1–P20 · 32 probe hệ · numcheck quy tắc · 25 name-drop 0 nhắc · appendix 17 chú giải + 7 datasets · ownership b2/b9 8 probe MỞ RỘNG trên vùng mới (thêm §6.4 cấm "40–60%", §6.3 cấm "40 to 60%") · transition 2 đầu · byte-identical ch0–ch5 + head/tail + backup 10.706) + **bước 12 card-check cụm C**: pool 8+11 đúng map + 0 nguồn ngoài + 17 khối biên vận hành + **67 block probe** C1.1–C1.8/C2.1–C2.9 + guard 1 lần + 衜 3 probe ('historical analysis' 0 §6.3 · 'new legislation…' 1 baseline · 'assessing information timeliness' 1 baseline) + skeleton 39/39 trên body DB + trục §6.3 [21]:14 [4]:17 [37]:18 [116]:18 [38]:16 [12]:9 [28]:9 [18]:6 · trục §6.4 [18]:17 [85]:9 [116]:8 [8]:7 [41]:7 [117]:7 |
+
+### Bảng đích/đạt 17 khối cụm C (ước worklist → thực đo)
+| khối | nội dung bắt buộc chính | trích | ước từ | thực |
+|---|---|---|---|---|
+| C1.1 source deficiency | phân biệt absent-vs-misindexed + grader gatekeeper confidence score + rewriting semantic-mismatch fence + web 3–5× + chi phí lớp 5–10/20–30/200–500 có cơ chế từng số | [38][4][21] | 370–400 | 393 |
+| C1.2 misalignment | KB không hỏng vẫn trượt + rewriting +15–25% + KG synonym edge + grader sót 30% (2 chiều phí) + temporal 2008 + cấu trúc 40% 2 chiều | [12][4][37][28] | 370–410 | 372 |
+| C1.3 KB absence | absence ≠ deficiency (kho chứ không retrieval) + web 70–85 vs rewriting 10–15 + hit seductive + hybrid KG filter + adaptive +20–30 có bill + legal/medical gaps re-opening | [116][18] | 370–410 | 417 |
+| C1.4 cost sequences | 3 trình tự khớp lỗi + cơ chế từng trình tự + comparative-by-design + 10.000 → 2–4 GPU-hours hoá đơn + memory 1–2/10–15/30–50 unpack | [21][12][116][4] | 360–400 | 357 |
+| C1.5 KG layer | cấu trúc nâng 3 lớp + connectivity phân deficiency/absence cơ học + relational rewriting traversal + web filter cấu trúc hoá + temporal healthcare/finance/law + granularity vừa tỉ lệ | [4][12][116][28] | 360–400 | 384 |
+| C1.6 controversies | KG-vs-vector triết học + rewriting hoài nghi có nội dung + threshold không winner + metrics không đo sequence + simplicity là lập luận kỹ thuật + tốc độ ngành | [37][18][38] | 300–330 | 327 |
+| C1.7 future | 6 hướng unpack: adaptive ML đọc query + temporal-causal narrative + parallel race + domain ontology routing + detection upstream + XAI human-AI + hợp nhất 1 chương trình | [28][37][116][38] | 300–330 | 321 |
+| C1.8 chốt b2 | 3 trình tự recap + KG underwrite + cost hierarchy giữ trung thực + production stakes + s26 khép | [38] | 180–210 | 215 |
+| C2.1 why order | 3 loại gọi 3 can thiệp (trỏ chéo) + accuracy mandate healthcare/customer-service + static chains fail 2 chiều | [12][18] | 170–190 | 185 |
+| C2.2 grader | threshold chặn trước gen + 40-to-60 downstream + lọc retrieval-stage + balance strictness không universal + domain stringency | [12][85] | 170–190 | 188 |
+| C2.3 rewriting | in-place modify + resources có sẵn vs vast external + 35–50 cross-lingual headline + giữ thread hội thoại | [116][18][82] | 170–190 | 175 |
+| C2.4 web search | reaches beyond + 2–3× composition + filter tồn tại sinh tồn + landscapes nhanh cần nhất | [21][117] | 160–180 | 173 |
+| C2.5 comparative | grader 30–50 below prevention dividend + rewriting 25–40 vs competitors + web cross-over ngưỡng kinh tế 20–30 | [18][116][41] | 160–180 | 159 |
+| C2.6 domains | reordering theo priorities + healthcare/legal fears + power/TCM physical world + finance standing component | [85][116][41][117] | 170–190 | 180 |
+| C2.7 emerging | adaptive monitoring→decision + KG substrate prediction + ML compound learning + configuration→behaviour | [8][37][28] | 170–190 | 168 |
+| C2.8 measurement | multi-factor pricing + benchmarks đa error-type chống so sánh mù + temporal timeliness 1 lượt baseline | [21][28][18][41][117] | 160–180 | 172 |
+| C2.9 chốt b9 | 3 công cụ earn-place + balance không hội tụ + KG/ML/temporal sharpen + s14 khép | [18] | 130–150 | 137 |
+
+### Ghi chú kỹ thuật đợt 7
+- **Splice 1 mối thay 2 mối**: §6.3 + §6.4 liền kề trong body — head (intro+§6.1+§6.2) 36.033
+  chars + [§6.3+§6.4 mới] + tail (§6.5–§6.10) 28.384 chars byte-identical; đơn giản hơn đợt 6
+  (2 vùng rời) — khuôn c6-r5 vẫn giữ khi các cụm sau rời nhau.
+- **FA_SEC lần đầu có nguồn first-tại-vùng-mở-rộng**: [117] FINCOSMOS (b9[14]) first @§6.4 —
+  §6.3 cấm trích [117] (đã enforce pool); [116] Bridging tái dùng hợp lệ cả 2 mục (first @§6.2
+  giữ nguyên). [115] b5 không lọt pool cụm C (đúng map đợt 3).
+- **Ownership verify MỞ RỘNG 2 probe mới**: §6.4 cấm chuỗi "40–60%" (đợt 6 chỉ cấm §6.3 có
+  "40 to 60%") + §6.4 tiếp tục cấm 5–10%/200–500%/1–2% grader — 40–60% kép giờ nằm 2 đầu 2
+  mục, verify bắt chéo 2 chiều.
+- **60% standalone: vùng mở rộng 0 lượt** (finalize đếm thô 2 lọt chuỗi trước ghi; sau ghép
+  4 thô/2 standalone nguyên vẹn — 2 standalone giữ ở §6.1/§6.10 không đụng).
+- **衜 cụm C 3 probe baseline-hoá**: b2[5] 'historical analysis' 0 lượt (chỉ healthcare/legal
+  research) · b2[6] 'new legislation…' đúng 1 lượt · b9[13] 'assessing information timeliness'
+  đúng 1 lượt — giữ cho cổng sàn đợt 11b.
+- **Restore hạ tầng**: sandbox daemon revert .env (mất DATABASE_URL postgres 03:43 sau commit
+  đợt 6) — khôi phục từ snapshot /tmp/my-project/.env của daemon, test kết nối Supabase PASS
+  (body:ch6 10.706 từ nguyên vẹn) trước khi chạy đợt 7. Lưu ý cho các đợt sau: nếu dump/finalize
+  báo "DATABASE_URL không phải postgresql://" → restore lại từ /tmp/my-project/.env.
+- Band delta thực +3.049 giữa band kế hoạch +2.950–3.400 (tính từ actual 780/515); cả 2 mục
+  đạt giữa băng bảng 2.3 (2.799/1.545) — 3/6 cụm mở rộng xong, cumulative +5.707 từ (6.495 →
+  13.755) trên đường tới sàn 18.000.
+- First-appearance 17 nguồn [109]–[125] bất biến toàn vẹn qua mở rộng · trích toàn chương 411
+  → 524 lượt · §6.3/§6.4 = 107 lượt/8 nguồn + 79 lượt/11 nguồn.
+
+### Đợt kế (8): mở rộng cụm D §6.6 Calibration + Abstention (b7 · core 3.538 · trục thứ nhì)
+- Band +2.300–2.550 theo actual (đích §6.6 3.000–3.200 — actual 787 từ/38 lượt sau đợt 6) ·
+  worklist khối D1.1–D1.6 (6 khối) + 衜 dự trữ cụm D (b7[8] scaling-laws · b7[9] robotics
+  interface · b7[3] multi-dimensional confidence) · pool b7 theo bảng tái dùng
+  ([14][15][12][3][65] + [119]–[123] MỚI b7…) — [119][120][121][122] first @§6.6 · KHÔNG đụng
+  đánh số.
+- **2 artifact giữ nguyên**: prompt verbatim "How confident are you in this answer? (0-100%)"
+  (ô 7 card b7) + chú giải TRIO [14] tái dùng — KHÔNG diễn lại.
+- **Góc riêng**: confidence card chính ch6 (ch0 brief giữ nguyên — verify transition bắt);
+  abstention KHÔNG lấn §6.2 CRAG evaluator (điểm dừng vòng lặp thuộc §6.5 đã chốt).
+- Khuôn: dump → draft → finalize guard (splice 1 vùng §6.6 đơn) → verify (khuôn 12 bước +
+  card-check cụm D) → key-map → commit → push → báo cáo TB kèm bảng đích/đạt cụm D.
