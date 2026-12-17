@@ -555,3 +555,73 @@ Bridging Legal 4-bài-1-số first @§6.2 hợp lệ; §6.8: 2 tái dùng).
   cổng đợt 11 đo chốt). Khuôn: dump → draft → finalize guard (splice 2 VÙNG RỜI §6.9 +
   §6.10 khuôn c6-r5 head+mid+tail) → verify (khuôn 12 bước + card-check cụm F) → key-map →
   commit → push → báo cáo TB kèm bảng đích/đạt.
+
+## ĐỢT 10 (18/12/2026) — MỞ RỘNG CỤM F §6.9 TRUTHFULRAG (b3) + §6.10 CHỐT (verify 185 PASS / 0 FAIL)
+
+TB lệnh "Thực hiện đợt 10 cụm F". Khuôn c6-r8-* — §6.9+§6.10 là 2 MỤC CUỐI body nên
+splice 1 MỐI KHÔNG TAIL (head intro+§6.1–§6.8 118.738 chars + [§6.9 mới + §6.10 mới]).
+KHÔNG đụng đánh số: refs 125 nguyên vẹn, 0 nguồn mới, trích thẳng pool đã map 8 nguồn b3
+{5,13,15,18,28,65,124,125} ([124] WebArena-Pro + [125] Auditable Financial MỚI-chỉ-cụm-F,
+first @§6.9) · §6.10 = 0 trích. Dump đối chiếu §6.9+§6.10 KHỚP skeleton TB cho sẵn
+NGUYÊN VĂN byte trước khi soạn.
+
+### Sản phẩm đợt 10
+| tư liệu | nội dung |
+|---|---|
+| `c6-r9-dump.mjs` → `c6-r9-body-backup.md` + `-cur-s69.md` + `-cur-s610.md` | body:ch6 post-đợt-9 18.693 từ · §6.9 657 từ/41 lượt/đúng 8 nguồn pool b3 ([13]:10 [18]:9 [15]:5 [124]:5 [65]:4 [5]:3 [28]:2 [125]:3) · §6.10 451 từ/0 trích · FA_SEC 17 nguồn bất biến ([124]/[125] first @§6.9) · §6.9+§6.10 khớp skeleton TB NGUYÊN VĂN byte (embed + so sánh, lệch → exit) · ranh giới splice head 118.738 chars (2 mục cuối — KHÔNG tail) · SkinMind 1 · guard 'routing decision in miniature' 0 · 衜 'From RAG to Memory'/'non-parametric'/'schema-driven' 0 lượt · 'fact-checking' ĐÃ 3 lượt @§6.8 (đợt 9) → probe thay 'community structures' 0 lượt (ghi chú này là quyết định theo hướng TB mục 6) · 9 probe vùng mở đều 0 lượt trong backup |
+| `c6-r9-b3-body.md` | slice bài gốc b3 (2.664 từ) từ c6-r0-bodies.txt dòng 295–363 — nguyên liệu card cụm F |
+| `c6-r9-precheck.mjs` | đo draft trước finalize (CHỈ file, không DB): 7 khối từ · pool trích + floors · skeleton 21/21 §6.9 + 12/12 §6.10 (hàm sentsOf khuôn r8) · P18/P19/guard + 9 probe mới đúng 1 · chuỗi cấm/kiểm soát · mô phỏng body 18.693 − 657 − 451 + wc(s69new) + wc(s610new) vs band 20.300–20.700 — 1 vòng chỉnh (F1.2 +42 · F1.3 +45: thêm câu 'structural event' + câu 'linking runs at every grain') đưa 7/7 khối vào băng |
+| `c6-r9-draft.md` | §6.9 mới 5 khối F1.1–F1.5 (1 khối = 1 đoạn · skeleton 4 đoạn TÁCH: 6 câu bill → F1.4, câu research-agenda chứa P18 → F1.5 giữ nguyên chuỗi [124, 18]×2 + [15, 5] + [13, 65] + [65]) + §6.10 ledger GIỮ NGUYÊN VĂN 100% (P19 'at savings of up to 60% of the tokens' không đụng) + transition mở +100 từ 0 trích: nối mầm worklist 'probing/adaptive-threshold + Speculative stopping point = quyết định routing' với guard 'routing decision in miniature' + 'Section 6.6' quy ước khuôn 'Section 6.7' đợt 9 · 0 con số mới (b3 định tính — 60%/2.3/3.2 của ledger skeleton giữ nguyên đúng lượt) · English toàn văn 0 ký tự Việt/CJK 0 heading ### · câu mở khối nối ngữ nghĩa câu trước (F1.2 khép '…the question that follows' → F1.3 mở 'What integration buys…' · F1.5 khép '…end its account' → §6.10 mở 'The ledger of this chapter…') |
+| `c6-r9-finalize.mjs` | khuôn c6-r8 splice 1 MỐI KHÔNG TAIL: kiểm draft (band §6.9 2.250–2.450 + §6.10 500–650 + 7 khối băng worklist 430-470/450-500/440-490/450-500/420-470 + 250-330/250-320 · pool cứng 8 nguồn đủ + floors [13]≥12 [15]≥7 [18]≥9 [65]≥3 [28]≥3 [5]≥3 [124]≥6 [125]≥4 tổng ≥60 (thực 98) · §6.10 0 trích · 12 probe đúng 1 lần (P18/P19 + guard + 9 block) · 衜 5 chuỗi 0 dùng (kể 'fact-checking' giữ vệ sinh dự trữ) · 29 name-drop cấm + SkinMind 1 · 0 chuỗi 28%/22%/34%/40–60%/'40 to 60%'/40%/90% · 60% đúng 1 + 2.3/3.2 đúng 1 mỗi cái (ledger skeleton) · skeleton 21+12) + guard idempotent + backup `c6-r9-backups/body-before-expand.md` + §6.9/§6.10 DB == dump trước ghi + splice head 118.738 chars byte-identical + band tổng 20.300–20.700 + mốc ≥19.200 + FA_SEC + [11]=5 + [121]=5 + [116]≥6 + counts khớp backup (40% 5/5 · 90% 2/2 · 60% thô 4/4 + standalone khớp) + SkinMind 1 + TRIO 2 §6.6 + UC Berkeley 1 + 衜 4 chuỗi 0 sau ghi + GHI body:ch6 MỘT section + byte-khớp ĐÚNG sau ghi — PASS ngay lần chạy đầu, 0 throw |
+| `c6-r9-verify.mjs` | **185 PASS / 0 FAIL**: khuôn 11 bước đợt 9 tái chạy toàn bộ (băng 20.300–20.700 + mốc ≥19.200 + sàn 18.000 · P1–P19 + P20 appendix · 40 probe chốt 9 hệ (bổ 'b3 4 probe' giữ) · numcheck quy tắc + MỚI 60% vùng §6.9+§6.10 đúng 1 lượt ledger skeleton + 2.3/3.2 trong s610 đúng 1 mỗi cái + 0 số mới vùng mở rộng + counts khớp backup · 29 name-drop 0 nhắc · SkinMind 1 lượt §6.9 · TRIO 2 §6.6 · UC Berkeley 1 §6.8 · appendix 17 chú giải + 7 datasets · ownership b2/b9 + §6.9/§6.10 KHÔNG lấn artifact §6.2/§6.5/§6.6 (MỚI) · transition 2 đầu + §6.10 transition mới nối mầm + §6.8 bridge §6.9 còn trước '## 6.9 ' · byte-identical ch0–ch5/refs/backup 18.693 + head) + phân bổ từng mục MỚI exact §6.1–§6.8 (3.457/1.584/2.799/1.545/1.193/3.117/2.322/1.290) + §6.9 2.250–2.450 (98 lượt) + §6.10 500–650 0 trích + **bước 12 card-check cụm F**: pool 8 đúng + [124]/[125] chỉ sống §6.9 + 7 khối băng worklist + 11 block probe 1 lần + guard 1 lần + 'Section 6.6' quy Convention + 衜 4 probe 0 lượt ('community structures' thay 'fact-checking' 3 lượt §6.8 + giữ nguyên không tiêu thêm) + skeleton 21/21 + 12/12 trên body DB + trục card 8 nguồn + 0 shingle 10-từ trùng câu TruthfulRAG ch5 §5.6 (probe ch5: 'And TruthfulRAG's conflict-resolution mechanisms can be layered on top…' — 0 trùng §6.9 mới). 1 probe sai chính tả ('the calibration thresholds' viết thường thay 'The') — vá probe theo tiền lệ đợt 8/9 (nội dung có sẵn), KHÔNG đụng DB lần 2 |
+
+### Bảng đích/đạt 7 khối cụm F (ước worklist → thực đo)
+| khối | nội dung bắt buộc chính | trích | ước từ | thực | skeleton |
+|---|---|---|---|---|---|
+| F1.1 cross-modality conflict problem | diverse data types comprehensive/contextually aware nhưng integration = fundamental challenge + khác single-modality (straightforward verification) + medical benign/malignancy → serious errors + undermines reliability đúng lúc cần multi-source verification + thiếu principled approach | [15,18]×2 mới + skeleton giữ | 430–470 | 439 | 4/4 câu |
+| F1.2 conflict resolution mechanism | maps facts onto graph examines relationships + explicit dependencies → detect conflicts simpler methods miss + 3 tiêu chí working content (authoritative/frequently verified · fast-evolving fields · user's information needs) + relational (what available + how relate) + feedback loop maintains records refines criteria + adaptive dynamic domains | [13]×6 mới [13,28]×2 mới [13,5]×1 mới | 450–500 | 485 | 5/5 câu |
+| F1.3 benefits for multimodal systems | coherent framework meaningful relationships + linking at every grain (image region ↔ description · table value ↔ chart) + financial quarterly metrics/charts chronological + dermatology no-colour-variation domain constraints + explainability traceable → professionals take responsibility + knowledge discovery correlate image patterns accelerate research | [13,18]×2 mới [28,125]×1 mới [65]×1 mới [13,5]×1 mới | 440–490 | 482 | 5/5 câu |
+| F1.4 implementation challenges | representational demands 4 kiểu + traditional KG symbolic → storage/processing overhead + query optimisation multimodal + benchmark frameworks ground-truth annotations + construction modality-specific joints (spatial/numerical preservation) + bias demographic groups research area riêng + per-domain tuning caps generalisability | [15,18]×1 mới [124,18]×2 mới [18]×1 mới [124]×1 mới [13,125]×1 mới | 450–500 | 460 | 6/6 câu |
+| F1.5 future directions | agenda skeleton nguyên văn (P18) + construction unifying disparate schemes + hybrid no-single-method + benchmark comprehensive assessment 4 tiêu chí + efficiency emergency medicine/algorithmic trading + emerging domains (science/education/environmental satellite imagery) + domain-adaptive ML infer + human-AI collaboration override interfaces feedback | [15,5] [13,65] [124,18]×2 [13,5] [13,125] [65] (mới quanh skeleton) | 420–470 | 429 | 1/1 câu |
+| §6.10 ledger | GIỮ NGUYÊN VĂN 100% (P19 'savings of up to 60% of the tokens' + 2.3/3.2 times) — KHÔNG đụng | 0 trích | 250–330 | 264 | 6/6 câu |
+| §6.10 transition | 5…7 câu skeleton nguyên văn + nối mầm: stopping point Speculative RAG = routing decision in miniature + calibration thresholds Section 6.6 cùng instrument pointed refuse-not-repair + routing generalises into policy | 0 trích | 250–320 | 277 | 6/6 câu đếm được (7/7 toàn bộ) |
+
+### Ghi chú kỹ thuật đợt 10
+- **Band delta thực +1.745** (§6.9 657 → 2.301 giữa băng 2.250–2.450 · §6.10 451 → 552 giữa
+  băng 500–650) — band kế hoạch +1.750–2.150 lệch −5 từ (không đáng kể, mọi băng cứng đạt).
+  Body 18.693 → **20.438 từ**: SÁT TÂM THIẾT KẾ 20.400 (±38 từ), mốc ≥19.200 vượt, sàn 18.000
+  vượt từ đợt 9. Cumulative trên skeleton 6.495: +13.943 từ; **6/6 cụm mở rộng xong — 10/10
+  mục đạt đích bảng 2.3**, ch6 hoàn thành cơ cấu (còn đợt 11 cổng sàn + đợt 12 chốt).
+- **Splice 1 mối KHÔNG TAIL** (khác dự phóng 'đợt kế 9' là 2 vùng rời khuôn c6-r5 — §6.9+§6.10
+  là mục cuối nên head 118.738 chars + draft là toàn bộ phần còn lại): head byte-identical,
+  body kết thúc đúng '…quietly building toward.\n' như cũ.
+- **衜 'fact-checking' thay probe**: dump cho thấy 'fact-checking' đã 3 lượt trong body
+  (§6.8 đợt 9: 'multi-source fact-checking' + 'The fact-checking is the audit' + 1 lượt
+  khác) — chuỗi không thể là probe 0-lượt; thay bằng 'community structures' (0 lượt, đúng
+  mảng dự trữ b3[6]→[5] fact-checking community structures của worklist). Vùng mới
+  KHÔNG dùng cả 2 chuỗi (verify giữ 'fact-checking' nguyên 3 lượt + kiểm §6.9/§6.10 0 lượt
+  — không tiêu dự trữ). Còn lại: 'From RAG to Memory' (b3[9]→[87]) + 'non-parametric' +
+  'schema-driven' đều 0 lượt giữ cho đợt 11b.
+- **Trục card đúng dự đoán**: §6.9 [13]:29 (b3[1] TruthfulRAG — nguồn nặng nhất vùng,
+  paper chính) · [18]:23 (b3[5] mmRAG) · [15]:10 (b3[2] mKG-RAG) · [65]:7 (b3[3]) ·
+  [5]:7 (b3[6]) · [124]:10 (b3[4] WebArena-Pro) · [28]:6 (b3[8]) · [125]:6 (b3[10]
+  Auditable Financial). 41 → 98 lượt (+57). Toàn chương 671 → 728 lượt (+57) / 42 nguồn.
+- **Góc riêng cụm F giữ trọn — Verify**: SkinMind tên đúng 1 lượt (skeleton F1.1; câu mới
+  dùng 'the dermatology case/fix') · [124]/[125] chỉ sống trong §6.9 (FA first @§6.9) ·
+  P18 research-agenda nguyên chuỗi '[124, 18]'×2 + '[15, 5]' + '[13, 65]' + '[65]' ·
+  0 con số mới vùng mở rộng (b3 định tính) · 0 lấn artifact §6.2/§6.5/§6.6 ·
+  0 shingle 10-từ trùng câu TruthfulRAG ch5 §5.6 · §6.10 transition 'Section 6.6'
+  quy ước khuôn 'Section 6.7' đợt 9 · ch5 không lặp (probe thân bài ch5 đọc DB đợt verify).
+- **1 FAIL giả đã vá**: probe 'Section 6.6' viết thường 'the calibration thresholds' trong
+  khi draft viết hoa 'The' đầu câu — vá probe chuỗi (đúng nghĩa, nội dung có sẵn) theo
+  tiền lệ 40% đợt 9; KHÔNG đụng DB lần 2. Kết quả 185 PASS / 0 FAIL.
+- First-appearance 17 nguồn [109]–[125] bất biến toàn vẹn qua mở rộng · 0 ký tự Việt/CJK ·
+  0 heading ### · finalize PASS ngay lần chạy đầu 0 throw (tiền lệ đợt 9 giữ).
+
+### Đợt kế (11): cổng sàn + card-check vòng 2 + gap-scan (đột 11a) — 衜 giãn chỉ khi <18.000 (11b)
+- Cổng sàn đo chốt ≥18.000 (đã vượt sớm: 20.438) + card-check vòng 2 trên toàn 10 mục
+  (62 khối + 14 khối chốt) + gap-scan 9 hệ + rà lặp chéo giữa các mục + rà nội chương
+  + probes toàn vẹn. 衜 dự trữ 6 cụm ~1.000–1.300 từ ('community structures' · 'From RAG
+  to Memory' · 'non-parametric' · 'schema-driven' + 4 cụm A-E giữ) chỉ giãn nếu cổng đo
+  <18.000 — đợt 11b. Sau ch6: ch7 Routers 12 bài đo trước đặt băng khoán riêng
+  (`c6-plan-measure.mjs`).
