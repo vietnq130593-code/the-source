@@ -668,3 +668,37 @@ chú giải khớp · render · 0 Việt/CJK · 10 mục nguyên vẹn · số t
 thử PDF/EPUB + commit tư liệu toàn chương + push + xác minh GitHub API + báo cáo TB bảng card
 9 hệ trước/sau + bảng đích/đạt 10 mục. Sau ch6: ch7 Routers 12 bài đo trước đặt băng khoán
 riêng (`c6-plan-measure.mjs`).
+
+## ĐỢT 12 (18/12/2026) — CHỐT CHƯƠNG: VERIFY TỔNG THỂ KHUÔN CHỐT 8 BƯỚC + ĐO TỶ LỆ CUỐI (verify 126 PASS / 0 FAIL)
+
+Khuôn c5-r12-final-verify.mjs viết lại cho ch6 (10 mục §6.1–§6.10 · refs [1]–[125] · body 20.443)
++ khóa hồi quy đợt 11 (c6-r10-verify.mjs) tái chạy toàn bộ trước khi chốt. **0 ghi DB — đợt 12
+thuần kiểm chứng + tư liệu (±0 body)**: body:ch6 giữ nguyên 20.443 từ như đợt 11 sau vá intro.
+
+### Sản phẩm đợt 12
+| tư liệu | nội dung |
+|---|---|
+| `c6-r12-final-verify.mjs` | **126 PASS / 0 FAIL** — 12 phần: (1) refs 125 mục liên tục [1]–[125] + khối [109]/[125] byte-khớp khối đợt 3; (2) 0 trích treo toàn sách 6 body (111·123·212·342·494·728 lượt) + appendix + 2 artifact (công thức CRAG fenced + prompt verbatim đúng 1 lượt @§6.6); (3) appendix 125 chú giải khớp References 0 lệch + 17 chú giải mới [109]–[125] đúng thứ tự + 7 đoạn datasets + P20 mới/cũ; (4) render marked sạch 9 section (6 body + refs + appendix + preface); (5) 0 ký tự Việt/CJK (preface chỉ 3 chữ ký tác giả); (6) 10 heading §6.1–§6.10 liền mạch + 0 ###/trùng + outline chương cũ nguyên vẹn (ch0 §1.1–1.8 · ch1–ch3 §x.1–§x.9 · ch5 §5.1–§5.12); (7) body **20.443 từ** = intro 283 + 10 mục exact (3.457·1.584·2.799·1.545·1.193·3.117·2.322·1.290·2.301·552) + ch0–ch5 nguyên vẹn từ+byte (7.184/6.357/11.321 Fusion/12.346 Retrieval/21.020 · 50.036/42.782/73.682/82.425/143.222 chars); (8) preface nguyên vẹn 929 từ + sạch The Source 7 phần; (9) 0 placeholder/TODO/XXX + 131 nhóm gộp [n, n] đúng format; (10) transition ch5→ch6→ch7 8/8 (mirror intro + §6.10 routers/active/agentic + ch0 §1.8 khớp + §6.5 forward-ref router + §6.8 bridge §6.9); (11) KHÓA HỒI QUY ĐỢT 11 đủ: CARD gap-scan 29/29 + N-artifact 12/12 + P1–P19 19/19 + P20 + [11]=5 [121]=5 [116]≥6 (29 lượt) + 42 probe hệ + baseline r1 159/159 nguyên văn + mảnh worklist A–F 218/218 đủ (A36+B40+C68+D45+E18+F11) + dài ≥30 ký tự đúng 1 lần 193/193 + skeleton 6 cặp file đợt 5–10 26+34+39+25+30+33 = 187/187 câu nguyên văn + guard 6/6 + vá shingle hồi quy 4/4 (câu mới 1 @intro · câu lặp cũ 0 · ch5 giữ bản gốc · intro 0 trích) + numcheck 0 con số ngoài nguyên liệu toàn body + 17 quy tắc đặc thù (28% kèm hallucination rates · 22% cấm · 34% §6.2 · 40–60% §6.3 · '40 to 60%' §6.4 · 60% thô 4 standalone 2 · 90% 2 · 40% 5 · 0 mới vùng F · 2.3/3.2 times 2+ledger 1 · 10,000 queries daily · 30%-distractor 1) + N-cấm 0/29 name-drop + SkinMind 1 §6.9 + [65] 2 mảng (§6.6+§6.9) + TRIO 2 §6.6 + UC Berkeley 1 §6.8 + RRF 1 role 0 công thức toàn body + hypothetical-document 2 §6.7 + fact-checking 3 (0 vùng F) + police equipment 1 + fraud detection 0 §6.6 + [77][94][22][74][99] treo cấm + dự trữ 6 cụm 0 lượt ('From RAG to Memory'/'non-parametric'/'schema-driven'/'community structures'/'educational') + ownership b2/b9 8 probe (§6.3 chi phí LỚP + grader-first 40–60% · §6.4 trình tự + trỏ chéo, không lẫn) + non-lấn artifact 4 vùng + §6.7 không bảng/công thức reranker ch2 + shingle 10-từ chéo ch6×ch0–ch5 = 0 + nội chương 10 mục = 0 + ch0 giữ brief confidence + STAR-RAG 28%/22% 1 lần toàn sách + rerank card ch2 (da3926a2) nguyên vẹn + FA_SEC 17 nguồn bất biến + [112] sau [113] + [124]/[125] chỉ §6.9 + §6.10 0 trích + 7 pool đúng nguyên-lượng-lượt (§6.1 10 nguồn 126 · §6.2 8 nguồn 49 · §6.5 6 nguồn 40 · §6.6 10 nguồn 108 · §6.7 5 nguồn 80 · §6.8 2 nguồn 41 · §6.9 8 nguồn 98) + floors trục card §6.1 [109]:22 [114]:29 + §6.9 8 floors ([13]:29 [18]:23 [15]:10 [65]:7 [5]:7 [124]:10 [28]:6 [125]:6) + 728 lượt/42 nguồn; (12) ĐO TỶ LỆ CUỐI: body 20.443 = **91,9% thước core (22.256) · 70,2% thước toàn bộ (29.133)** · sàn cứng 18.000 đạt +2.443 · trần mềm 21.000 trong trần · băng đích thiết kế 19.450–21.350 đạt (lệch tâm 20.400 chỉ +43) · bảng đích/đạt 10/10 ĐẠT 0 hụt 0 vượt (§6.1 86% · §6.2 86% · §6.3 89% · §6.4 92% · §6.5 88% · §6.6 88% · §6.7 88% · §6.8 90% · §6.9 87% core · §6.10 chốt/transition) · phân bổ trích 10 mục 126·49·107·79·40·108·80·41·98·0 · outline toàn sách: 6/9 chương biên tập xong — body tổng 78.671 từ · toàn bản thảo 91.398 từ (+preface 929 +refs 2.518 +appendix 9.280) |
+| `c6-r12-verify-output.txt` | toàn văn bằng chứng chạy **126 PASS / 0 FAIL** (exit 0) — script CHỈ ĐỌC tái chạy được bất cứ lúc nào cho cùng kết quả; kèm khối informational "CARD 9 HỆ TRƯỚC/SAU" in bằng chứng mức trước (đếm tên hệ trong ch0–ch5) |
+
+### Ghi chú kỹ thuật đợt 12
+- **DB state unchanged**: 0 ghi DB toàn đợt — body:ch6 20.443 từ nguyên vẹn như đợt 11 sau vá
+  intro; đợt 12 chỉ verify + tư liệu + commit + push + xác minh GitHub API + báo cáo TB (đúng
+  khuôn c5 đợt 12 "0 ghi DB toàn đợt 12 — thuần kiểm chứng + tư liệu").
+- **Đếm mảnh động**: baseline r1 in 159/159 (label lịch sử "160 mảnh" — mảnh công thức CRAG đếm
+  riêng ở phần 2, khớp ghi chú đợt 11), mảnh A–F 218/218, skeleton 187/187 — mọi con số đếm
+  runtime từ script, không nhắm sẵn.
+- **Bảng card 9 hệ trước/sau (báo cáo TB)**: 8 hệ trước mức 0 (chưa có trong sách — body ch6 0 từ
+  trước đợt 1, 0 tên ch0–ch5) → sau mức 3; TruthfulRAG trước mức 1 (tên 4 lượt: 3 @ch0 §1.4–§1.5
+  brief + 1 @ch5 §5.6 multimodal — chưa có card/mục riêng) → sau mức 3 (card đầy nhất chương
+  14 F + 1 N). Card đợt 1: 105 F + 30 N (đếm lại gap-scan 106 F + 29 N — chênh 1 do đếm bảng,
+  adjudication không đổi).
+- **Push + xác minh GitHub API**: push origin + github (2 remote trỏ cùng repo
+  vietnq130593-code/the-source — không có remote private riêng nào cấu hình trong repo này) +
+  curl GitHub API xác minh commit HEAD sau push. Hash commit ghi trong báo cáo TB (tự tham chiếu
+  bất khả trong chính commit — giữ nguyên tắc 1 commit/đợt như đợt 1–11).
+- KHÔNG xuất bản thử PDF/EPUB (giữ chỉ thị TB từ đợt 6 ch3).
+
+### Đợt kế: ch7 Routers, Active Retrieval & Agentic RAG (12 bài) — cùng khuôn 12 đợt + cổng sàn,
+đo trước đặt băng khoán riêng theo phương pháp `c6-plan-measure.mjs` (khuôn c6-plan-measure.mjs);
+sau đó ch8 Measuring RAG (6 bài) · ch9 RAG Security (3 bài) cùng khuôn.

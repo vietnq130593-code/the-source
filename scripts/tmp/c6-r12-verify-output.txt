@@ -1,0 +1,175 @@
+════ 1. REFS TOÀN SÁCH LIÊN TỤC (khuôn chốt bước 1) ════
+  PASS References 125 mục liên tục [1]-[125], không trùng/thiếu — 125 mục
+  PASS refs byte-khớp khối đợt 3 (không đụng đánh số sau 9 đợt)
+════ 2. 0 TRÍCH TREO MỌI CHƯƠNG + APPENDIX (bước 2) + 2 ARTIFACT CH6 ════
+  PASS 0 trích treo toàn sách (6 body 111 · 123 · 212 · 342 · 494 · 728 lượt + appendix) — sạch
+  PASS công thức CRAG fenced còn nguyên (artifact đợt 2)
+  PASS prompt verbatim đúng 1 lượt @§6.6 (artifact đợt 2)
+════ 3. CHÚ GIẢI APPENDIX KHỚP REFERENCES (bước 3) ════
+  PASS appendix 125 chú giải khớp References (0 lệch)
+  PASS appendix khối ch6 còn nguyên
+  PASS 17 chú giải mới [109]-[125] của ch6 nguyên vẹn đúng thứ tự — 109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125
+  PASS appendix 7 đoạn datasets nguyên vẹn
+  PASS P20 appendix [112] dạng mới
+  PASS P20 appendix [112] dạng cũ đã bỏ
+════ 4. RENDER MARKED SẠCH MỌI PHẦN (bước 4) ════
+  PASS render marked sạch 9 section (6 body + refs + appendix + preface)
+════ 5. 0 KÝ TỰ VIỆT/CJK (bước 5) ════
+  PASS 0 ký tự Việt/CJK 6 body + refs + appendix; preface chỉ chữ ký tác giả — 0 lạ · preface 3 (chữ ký)
+════ 6. 10 MỤC §6.1–§6.10 NGUYÊN VẸN + OUTLINE TOÀN SÁCH (bước 6) ════
+  PASS 10 heading §6.1–§6.10 đúng thứ tự liền mạch — 6.1,6.2,6.3,6.4,6.5,6.6,6.7,6.8,6.9,6.10
+  PASS 0 heading ## trùng + 0 heading ### — 10 heading ##
+  PASS outline chương cũ nguyên vẹn: ch0 §1.1-1.8 · ch1-ch3 §x.1-§x.9 · ch5 §5.1-§5.12
+════ 7. SỐ TỪ CUỐI (bước 7) ════
+  PASS body ch6 = 20.443 từ (khớp đợt 11 sau vá intro — 0 ghi DB từ đợt 11 đến chốt) — thực 20443
+  PASS 10 mục đo lại khớp đợt 11 từng con (3.457·1.584·2.799·1.545·1.193·3.117·2.322·1.290·2.301·552) — intro 283 + 10 mục = 20443
+  PASS intro 283 từ (278 đợt 10 + 5 từ vá đợt 11) — thực 283
+  PASS ch0–ch5 nguyên vẹn 7.184 · 6.357 · 11.321 (Fusion) · 12.346 (Retrieval Units) · 21.020 (0 đợt ch6 đụng chương cũ) — 5/5
+  PASS ch0–ch5 byte-size nguyên vẹn (5 body) — 50.036 · 42.782 · 73.682 (Fusion da3926a2) · 82.425 (Retrieval cfbc638f) · 143.222 chars
+════ 8. PREFACE/THƯƠNG HIỆU KHÔNG ĐỤNG (bước 8) ════
+  PASS preface nguyên vẹn 929 từ (0 đụng qua 12 đợt) — thực 929
+  PASS preface sạch thương hiệu The Source
+  PASS body ch6 sạch thương hiệu The Source
+  PASS 6 chương đã biên tập sạch The Source
+════ 9. PLACEHOLDER/ĐỊNH DẠNG SÓT (bước khuôn bổ sung) ════
+  PASS 0 placeholder/TODO + nhóm gộp [n, n] đúng format — {{}}:0 · TODO/XXX:0 · nhóm gộp 131 (sai format 0)
+════ 10. CHUYỂN TIẾP CH5→CH6→CH7 (Routers, Active Retrieval & Agentic RAG) ════
+  PASS ch6 intro nối §5.12 ch5 (mirror + promised)
+  PASS ch5 §5.12 đúng lời hứa (DB nguyên vẹn)
+  PASS §6.10 transition ch7 (routers/active/agentic)
+  PASS §6.10 transition nối mầm (stopping point + calibration = routing)
+  PASS ch0 §1.8 hứa ch6 + ch7 (DB)
+  PASS §6.10 'promised next' khớp trình tự ch0
+  PASS §6.5 forward-ref ch7 router (không lấn adaptive depth)
+  PASS §6.8 khép cụm E bridge §6.9
+════ 11. KHÓA HỒI QUY ĐỢT 11 — CARD-CHECK VÒNG 2 + PROBES CÒN NGUYÊN TRƯỚC CHỐT ════
+  PASS card-check vòng 2 (gap-scan đợt 11): probe đích 29/29 ô F flag — MỌI ô F có nội dung @mục nhà
+  PASS N-artifact adjudication 12/12 ngữ cảnh định tính có mặt (0 bịa — numcheck khóa)
+  PASS P1–P19 (vá đợt 4) đúng 1 lần: 19/19
+  PASS [11] 5 lượt hợp lệ (đợt 2–6) — 5 lượt
+  PASS [121] 5 lượt exact-string §6.6 (đợt 8) — 5 lượt
+  PASS [116] ≥6 lượt toàn body (đợt 6–9) — 29 lượt
+  PASS probe 9 hệ đợt 2–4 (42 mảnh): 42/42
+  PASS baseline probes 9 hệ đợt 2 (r1 — mảnh nguyên văn): 159/159
+  PASS mảnh worklist cụm A–F (đợt 5–10): đủ 218/218
+  PASS mảnh dài (≥30 ký tự) đúng 1 LẦN: 193/193
+    (tổng mảnh đợt 5–10: 218 = A36 + B40 + C68 + D45 + E18 + F11)
+  PASS skeleton §6.1 (đợt 5): 26/26 câu nguyên văn
+  PASS skeleton §6.2+§6.5 (đợt 6): 34/34 câu nguyên văn
+  PASS skeleton §6.3+§6.4 (đợt 7): 39/39 câu nguyên văn
+  PASS skeleton §6.6 (đợt 8): 25/25 câu nguyên văn
+  PASS skeleton §6.7+§6.8 (đợt 9): 30/30 câu nguyên văn
+  PASS skeleton §6.9+§6.10 (đợt 10): 33/33 câu nguyên văn
+  PASS guard 6 câu đợt 5–10 đúng 1 lần đúng mục: 6/6
+  PASS vá đợt 11: câu tham chiếu ngắn mới đúng 1 lần @intro
+  PASS vá đợt 11: câu lặp 18-từ ĐÃ ĐI KHỎI ch6
+  PASS ch5 giữ bản gốc câu mirror (byte-identical)
+  PASS intro 0 trích (vá không đụng đánh số)
+════ 11b. NUMCHECK + CHỐNG LẶP + N-CẤM + OWNERSHIP + NON-LẤN ════
+  PASS 0 con số ngoài nguyên liệu (toàn body)
+  PASS 28% đúng 1 lượt kèm 'hallucination rates' (cấm bare — quy tắc STAR-RAG ch2)
+  PASS 22% (STAR-RAG ch2) KHÔNG có trong ch6
+  PASS 34% 1 lượt @§6.2
+  PASS 40–60% 1 lượt @§6.3 (en-dash)
+  PASS '40 to 60%' 1 lượt @§6.4 (dạng chữ)
+  PASS 60% đứng riêng đúng 2 lượt (§6.1 probe + §6.10 savings) — thô 4
+  PASS 60% thô toàn chương đúng 4 lượt
+  PASS 90% toàn body 2 lượt hợp lệ (80–90% §6.3 + medical §6.6)
+  PASS 90% vùng §6.6 đúng 1 lượt (medical abstention b7)
+  PASS 40% toàn body 5 lượt (§6.2:1 §6.3:2 §6.4:1 §6.8:1)
+  PASS 40% vùng §6.8 đúng 1 lượt là claim RAFT drop (§6.7: 0)
+  PASS 0 lượt '40%'/'90%' mới trong vùng §6.9+§6.10
+  PASS 2.3/3.2 times đúng 2 mỗi cái (§6.2 + ledger §6.10)
+  PASS 2.3/3.2 trong §6.10 đúng 1 mỗi cái (ledger skeleton)
+  PASS 10,000 queries daily @§6.3
+  PASS '30%-distractor-to-70%-relevant' đúng 1 lượt §6.8
+  PASS 0/29 name-drop cấm (N 0-bằng-chứng + X trích thuần)
+  PASS tên được phép: CRAG · RAFT · TruthfulRAG · Speculative RAG có mặt
+  PASS SkinMind đúng 1 lượt @§6.9
+  PASS [65] trích đủ 2 mảng (§6.6 probing + §6.9 dermatology)
+  PASS TRIO 2 lượt đều @§6.6
+  PASS UC Berkeley đúng 1 lượt @§6.8
+  PASS RRF 1 lượt role @§6.7 — công thức giữ ch2 (0 '1/(' toàn body)
+  PASS 'hypothetical-document' 2 lượt đều @§6.7 (r1 mở + E1.2 pedigree đợt 9)
+  PASS 'fact-checking' giữ 3 lượt (1 @§6.7 E1.2 + 2 @§6.8 — 0 vùng §6.9/§6.10) — 3 lượt
+  PASS 'police equipment' 1 lượt (skeleton)
+  PASS 'fraud detection' 0 lượt @§6.6 (b7[8] dự trữ)
+  PASS N-cấm trích treo [77][94][22][74][99] 0 lượt
+  PASS 衜 'From RAG to Memory' 0 lượt (dự trữ giữ — không cần 11b)
+  PASS 衜 'non-parametric' 0 lượt
+  PASS 衜 'schema-driven' 0 lượt
+  PASS 衜 'community structures' 0 lượt
+  PASS 衜 'educational' 0 lượt (dự trữ cụm B)
+  PASS §6.3 sở hữu chi phí LỚP (5–10% / 200–500% / 1–2% grader)
+  PASS §6.3 sở hữu grader-first 40–60%
+  PASS §6.4 sở hữu trình tự (40 to 60% / 35–50% / 30–50% / 25–40% / 20–30% / 15–20%)
+  PASS §6.4 KHÔNG có chi phí lớp §6.3
+  PASS §6.3 KHÔNG có '40 to 60%' · §6.4 KHÔNG có '40–60%'
+  PASS §6.4 trỏ chéo §6.3 tường minh
+  PASS 0 mảng adaptive-future lặp nguyên văn
+  PASS §6.6 KHÔNG lấn artifact §6.2 CRAG
+  PASS §6.6 KHÔNG lấn §6.5 stopping point
+  PASS §6.7/§6.8 KHÔNG lấn artifact §6.2/§6.5/§6.6
+  PASS §6.9/§6.10 KHÔNG lấn artifact §6.2/§6.5/§6.6 (cụm F)
+  PASS §6.7 KHÔNG bảng so sánh reranker ch2 (0 RankGPT/ColBERT/PLAID/bge/cross-encoder)
+════ 11c. RÀ LẶP CHÉO CH0–CH5 + NỘI CHƯƠNG (shingle 10-từ) ════
+  PASS 0 shingle 10-từ lặp chéo ch6 × ch0–ch5 (sau vá đợt 11)
+  PASS 0 shingle 10-từ NỘI CHƯƠNG 10 mục (quy tắc 2.5 — cặp taxonomy b2/b9 không echo)
+  PASS ch0 giữ brief confidence (card chính ch6 — ch0 KHÔNG có confidence/calibrat)
+  PASS STAR-RAG 28%/22% (cụm nguyên) đúng 1 lần toàn sách — card chính ch2 §3.2
+  PASS rerank card ch2 (Fusion & Rerank) nguyên vẹn — da3926a2 = 73.682 chars
+════ 11d. TRÍCH/POOL RÀNG BUỘC (hồi quy đợt 3–11) ════
+  PASS first-appearance [109]–[125] đúng mục (FA_SEC bất biến — map MỘT lần đợt 3)
+  PASS [112] sau [113] trong §6.1 (bất biến P2/P3)
+  PASS [124]/[125] chỉ sống trong §6.9 (first @§6.9)
+  PASS §6.10 0 trích (chốt tổng hợp)
+  PASS §6.1 (b1 — 10 nguồn) pool đúng 10 nguồn (126 lượt) — 1,21,42,49,109,110,111,112,113,114 · 126 lượt
+  PASS §6.2 (b5 — 8 nguồn) pool đúng 8 nguồn (49 lượt) — 6,11,13,15,18,40,115,116 · 49 lượt
+  PASS §6.5 (b6 — 6 nguồn) pool đúng 6 nguồn (40 lượt) — 1,6,8,37,75,118 · 40 lượt
+  PASS §6.6 (b7 — 10 nguồn) pool đúng 10 nguồn (108 lượt) — 3,12,14,15,65,119,120,121,122,123 · 108 lượt
+  PASS §6.7 (b8 — 5 nguồn) pool đúng 5 nguồn (80 lượt) — 8,12,37,38,116 · 80 lượt
+  PASS §6.8 (b4 — 2 nguồn) pool đúng 2 nguồn (41 lượt) — 17,37 · 41 lượt
+  PASS §6.9 (b3 — 8 nguồn) pool đúng 8 nguồn (98 lượt) — 5,13,15,18,28,65,124,125 · 98 lượt
+  PASS trục card §6.1: [109]≥12 · [114]≥20 — [109]:22 · [114]:29
+  PASS trục card §6.9 floors: [13]≥12 · [15]≥7 · [18]≥9 · [65]≥3 · [28]≥3 · [5]≥3 · [124]≥6 · [125]≥4 (tổng ≥60) — [13]:29 · [18]:23 · [124]:10 · [125]:6
+  PASS §6.3 trích 107 lượt · §6.4 trích 79 lượt (khớp đợt 7) — 107/79
+  PASS toàn body 728 lượt / 42 nguồn (khớp đợt 10–11) — 728 lượt / 42 nguồn
+════ 12. ĐO TỶ LỆ CUỐI + BẢNG ĐÍCH/ĐẠT 10 MỤC (khoán TB 18.000–21.000) ════
+    body ch6: 20443 từ = 91.9% thước core (22.256) · 70.2% thước toàn bộ (29.133)
+  PASS sàn khoán 18.000 CỨNG đạt (vượt +2443) — +2443
+  PASS băng đích thiết kế 19.450–21.350 đạt — tâm 20.400 — lệch +43
+  PASS trần khoán mềm 21.000 trong trần — trong trần
+    mục | thực | đích 2.3 | core | kết luận
+    §6.1 | 3457 | 3400–3600 | 3999 | ĐẠT (~86% core)
+    §6.2 | 1584 | 1550–1750 | 1832 | ĐẠT (~86% core)
+    §6.3 | 2799 | 2700–2900 | 3157 | ĐẠT (~89% core)
+    §6.4 | 1545 | 1450–1650 | 1683 | ĐẠT (~92% core)
+    §6.5 | 1193 | 1150–1350 | 1352 | ĐẠT (~88% core)
+    §6.6 | 3117 | 3000–3200 | 3538 | ĐẠT (~88% core)
+    §6.7 | 2322 | 2200–2400 | 2631 | ĐẠT (~88% core)
+    §6.8 | 1290 | 1250–1400 | 1429 | ĐẠT (~90% core)
+    §6.9 | 2301 | 2250–2450 | 2635 | ĐẠT (~87% core)
+    §6.10 | 552 | 500–650 | — | ĐẠT (chốt/transition)
+  PASS bảng đích/đạt 10 mục: 10/10 ĐẠT (0 hụt · 0 vượt) — §6.1 3457 · §6.2 1584 · §6.3 2799 · §6.4 1545 · §6.5 1193 · §6.6 3117 · §6.7 2322 · §6.8 1290 · §6.9 2301 · §6.10 552
+  PASS phân bổ trích 10 mục khớp đợt 11 (126·49·107·79·40·108·80·41·98·0 — tổng 728 lượt/42 nguồn) — 126·49·107·79·40·108·80·41·98·0
+════ CARD 9 HỆ TRƯỚC/SAU (bằng chứng bảng TB — informational) ════
+    Reflection Tokens: trước ch6 nhắc 0 lượt trong ch0–ch5 (body ch6 0 từ trước đợt 1 — chưa có card/mục) → sau ch6: mức 3 (gap-scan đợt 11)
+    CRAG: trước ch6 nhắc 0 lượt trong ch0–ch5 (body ch6 0 từ trước đợt 1 — chưa có card/mục) → sau ch6: mức 3 (gap-scan đợt 11)
+    RAFT: trước ch6 nhắc 0 lượt trong ch0–ch5 (body ch6 0 từ trước đợt 1 — chưa có card/mục) → sau ch6: mức 3 (gap-scan đợt 11)
+    TruthfulRAG: trước ch6 nhắc 4 lượt trong ch0–ch5 (body ch6 0 từ trước đợt 1 — chưa có card/mục) → sau ch6: mức 3 (gap-scan đợt 11)
+    Speculative RAG: trước ch6 nhắc 0 lượt trong ch0–ch5 (body ch6 0 từ trước đợt 1 — chưa có card/mục) → sau ch6: mức 3 (gap-scan đợt 11)
+    Error-Mitigation Framework · Optimal Sequence · Confidence Calibration + Abstention · Rerank-for-Hallucination: nhãn hệ ch6 (không tên riêng) — trước: 0 (chưa có trong sách) → sau: mức 3
+════ OUTLINE TOÀN SÁCH + TỔNG TỪ ĐÃ BIÊN TẬP ════
+       "The RAG Evolution Map" → 7184 từ
+       "Query Transformation — Fixing the Input" → 6357 từ
+       "Fusion & Rerank — Merging Retrieval Streams" → 11321 từ
+       "Retrieval Units & Contextual Embeddings" → 12346 từ
+       "Summary Trees & Knowledge Graphs" → 21020 từ
+    ★ "Self-Reflection & Retrieval Error Correction" → 20443 từ
+       "Routers, Active Retrieval & Agentic RAG" → chờ biên tập
+       "Measuring RAG — RAGAS, Golden Sets & LLM-as-Judg" → chờ biên tập
+       "RAG Security — Defending the Knowledge Base" → chờ biên tập
+    TỔNG body 6 chương đã biên tập: 78671 từ · + preface 929 · refs 2518 · appendix 9280 = 91398 từ toàn bản thảo
+
+════ ĐỢT 12 VERIFY CHỐT CHƯƠNG: 126 PASS / 0 FAIL ════
+=== CHƯƠNG 6 SẴN SÀNG CHỐT — ĐỦ ĐIỀU KIỆN COMMIT + PUSH + BÁO CÁO TB ===

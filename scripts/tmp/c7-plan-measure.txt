@@ -1,0 +1,14 @@
+12 bài ch7: core 24364 / toàn bộ 31520
+body hiện 0 từ
+Sparse Reading: Optimizing the Retrieval Phase in Deep Research Systems [core 3330/toàn 4153]
+Optimizing Retrieval-Augmented Generation: Question Complexity Routing and the Efficiency-Accuracy Trade-off [core 1895/toàn 2680]
+The Cost-Effectiveness of FLARE: Selective Retrieval in Multi-Step Reasoning [core 2391/toàn 2810]
+Beyond Flat Text Retrieval: How Agentic Frameworks and Subgraph Strategies Are Revolutionizing Knowledge Access [core 1557/toàn 2115]
+The Self-Route Mechanism: Optimizing Cost-Quality Trade-offs in Long-Context LLMs [core 1210/toàn 1916]
+StructRAG's Structural Routing: How Selecting the Right Data Structure Transforms Retrieval Performance [core 1497/toàn 2105]
+Self-Reflection in Retrieval-Augmented Generation: DRAGIN vs. FLARE in Dynamic Knowledge Acquisition [core 3403/toàn 4075]
+The Pause-Reason-Search-Resume Mechanism: Evaluating Search-o1's Mid-Chain Intervention in Reasoning Models [core 2027/toàn 2663]
+Self-Ask vs. ReAct: Divergent Paths in Reasoning Decomposition and Vulnerability to Misdirection [core 2150/toàn 2413]
+Semantic Caching in LLM Systems: Quantifying Efficiency Through Similarity Thresholds [core 1650/toàn 2066]
+Adaptive Retrieval Depth in Large-Scale RAG Systems: Balancing Efficiency and Complexity [core 1900/toàn 2539]
+Semantic Caching for LLMs: Balancing Efficiency and Precision in Query Matching [core 1354/toàn 1985]
