@@ -361,7 +361,8 @@ bảng 2.3 (heading cụ thể chốt khi viết skeleton đợt 2 theo giọng 
       §7.2 1.120 · §7.3 1.418 · body 9.558 · verify 112 PASS/0 FAIL)
 - [x] Đợt 6 — mở rộng 2: cụm mid-chain FLARE + Search-o1 +3.000–3.400 (thực hiện 13 khối: +3.262 ·
       §7.4 2.318 · §7.6 1.951 · body 12.820 · verify 128 PASS/0 FAIL)
-- [ ] Đợt 7 — mở rộng 3: cụm DRAGIN (bài lớn nhất) +2.500–2.800
+- [x] Đợt 7 — mở rộng 3: cụm DRAGIN (bài lớn nhất) +2.500–2.800 (thực hiện 6 khối D1.1–D1.6: +2.524 ·
+      §7.5 3.284 · body 15.344 · verify 120 PASS / 0 FAIL)
 - [ ] Đợt 8 — mở rộng 4: cụm agentic decomposition +2.500–2.900
 - [ ] Đợt 9 — mở rộng 5: cụm deep research sparse reading +2.500–2.800
 - [ ] Đợt 10 — mở rộng 6: cụm efficiency depth + caching +3.100–3.500

@@ -512,3 +512,73 @@ References **143 nguyên vẹn byte** · appendix **7 khối nguyên vẹn** · 
 §7.5 sở hữu DRAGIN card chính + MỌI mảng so sánh DRAGIN-vs-FLARE + FLARE token-level confidence
 sâu đúng 1 lần + cost b7 (+40-60%/+20-30% gen-time · 30% hybrid) — hiện đã có 760 từ skeleton,
 mở rộng trên nền đó. Sau đợt 7 body kỳ vọng ~15.400–15.700.
+
+## ĐỢT 7 (18/12/2026) — mở rộng 3: cụm DRAGIN §7.5 (b7 — bài lớn nhất chương) (c7-r6-finalize.mjs · verify 120 PASS / 0 FAIL)
+
+TB lệnh "Tiến hành đợt 7". 6 khối worklist cụm 3 (D1.1–D1.6 · core b7 3.403 — bài lớn nhất chương,
+đợt riêng khuôn Silent Cascade ch5) triển khai theo cột claim + cột trích từng khối; splice MỘT VÙNG
+(head intro+§7.1–§7.4 + draft§7.5 + tail §7.6–§7.12 — head/tail byte-identical); khuôn đợt 5/6
+c7-r4-*/c7-r5-*. Kết quả band:
+
+| mục | trước → sau | band CỨNG | khối (per-block thực) |
+|---|---|---|---|
+| §7.5 DRAGIN: Self-Reflection Against Token Confidence | 760 → **3.284** | 3.100–3.300 | 6 khối: 539/548/548/544/547/551 |
+
+Delta cụm **+2.524** (band +2.500–2.800) · body **12.820 → 15.344** (band kiểm 15.300–15.400 · băng
+kế hoạch 14.000–16.100). Trích vùng 45 → **153 lượt (+108)** / 6 nguồn {3, 5, 12, 13, 15, 28} —
+toàn body **563 → 671 lượt / 53 nguồn** (0 nguồn mới, 0 renumber; refs [1]–[143] + appendix
+BYTE-IDENTICAL cấu trúc đợt 3). 0 bracket [126]+ trong vùng (max = 28); first-appearance [126]–[143]
+BẤT BIẾN monotonic toàn body, lượt từng nguồn mới [126]–[143] GIỮ NGUYÊN ±0 (vùng chỉ tái dùng
+nguồn cũ). 27/27 câu skeleton đợt 2–4 NGUYÊN VĂN + thứ tự + 6 anchor 1-câu tăng dần (quy tắc đợt 5/6).
+
+### Sản phẩm đợt 7
+| tư liệu | nội dung |
+|---|---|
+| `c7-r6-dump.mjs` → `c7-r6-body.md` + `c7-r6-cur-s75.md` | dump baseline body 12.820 từ + snapshot §7.5 (760 từ/27 câu skeleton — input gốc của draft) |
+| `c7-r6-b7-source.md` | slice toàn văn bài gốc b7 từ c7-r0-bodies.txt (3680 từ body-trước-refs — nguyên liệu card cụm 3) |
+| `c7-r6-draft.md` | vùng mở rộng MỘT mục (6 khối D1.1–D1.6 theo worklist, 27 câu skeleton đan quanh prose mới theo cột claim + cột trích) |
+| `c7-r6-draftcheck.cjs` | pre-check draft trước splice (heading đúng tên + 6 khối + pool + band kép + claims 15/15 + 衜 + skeleton 27/27 + 6 anchor + shingle 18 cặp: 6 chương cũ từ c7-r0-edited-chapters.txt + 11 mục + intro) |
+| `c7-r6-finalize.mjs` | guard idempotent (lần 2 thoát 'ĐÃ MỞ RỘNG', byte không đổi) + backup `c7-r6-backups/body-before-expand.md` (12.820 từ) + splice MỘT VÙNG (head + draft§7.5 + tail) + verify-sau-ghi byte-khớp |
+| `c7-r6-verify.mjs` → `c7-r6-verify-output.txt` | **120 PASS / 0 FAIL** (14 nhóm: cấu trúc 13 mục · vùng không đụng head/tail/refs/appendix byte-identical · band per-section CỨNG + per-block ±10% · pool + 0 [126]+ + 0 treo · first-appearance · skeleton 27 + 6 anchor · claims + số vùng có nguồn b7 · name-drop + giữ mức · 衜 3 chủ đề · shingle 6 chương cũ + §7.1–§7.4 + §7.6–§7.12 + intro + 2 cặp nội chương · 0 Việt/CJK · toàn sách (refs 143 + 7 chương 7.184/6.357/11.321/12.346/21.020/20.443/15.344 + preface 929 + byte-stable 6 chương cũ) · idempotent · trích delta) |
+| `c7-r6-numcheck.mjs` → `c7-r6-number-raw.txt` | **4/4 số** vùng thấy nguyên văn b7 (chuẩn hoá dash/comma; lọc heading + crossref 'Section 7.4') + **3/3 probe số card cụm 3** (+40-60% gen-time · +20-30% gen-time · up-to-30% hybrid — mỗi claim đúng 1 lượt) |
+
+### Ghi chú kỹ thuật đợt 7
+1. **Band kép §7.5 — giao nhau của 2 ràng buộc:** section band CỨNG 3.100–3.300 (bảng 2.3) ∩ delta
+   band đợt +2.500–2.800 (kế hoạch §1) → vùng hoạt động [3.260, 3.300] (760 + 2.500 = 3.260 dưới;
+   760 + 2.800 = 3.560 vượt CỨNG). Chốt **3.284 (+2.524)** — cả hai band thỏa. Kỳ vọng key-map đợt 6
+   "~15.400–15.700" là ước từ băng đợt trước khi giao band; band CỨNG thắng (nguyên tắc 7.1: điểm
+   rơi cuối do nội dung quyết định) — body 15.344 đúng tâm băng kế hoạch 14.000–16.100.
+2. **6 khối = 6 heading gốc b7** (STATUS khớp 6 — kế hoạch ghi "8 heading" là kỳ vọng, worklist đợt 1
+   chốt 6 khối D1.1–D1.6): D1.1 paradigms+limitations · D1.2 DRAGIN self-reflection · D1.3 FLARE
+   token-level · D1.4 comparative (SỞ HỮU so sánh) · D1.5 computational trade-offs + implementation ·
+   D1.6 future + applications. Đoạn skeleton cũ thứ 5 (187 từ) tách đôi theo đúng thứ tự câu:
+   s22–s25 → D1.5, s26–s27 → D1.6 — 0 câu bị đổi chỗ.
+3. **Ownership cặp FLARE b3/b7 GIỮ (audit bắt buộc):** §7.4 byte-identical (card chính b3 — cost
+   ops 40-60% · 2-5% · $0.10/$1.00 · $200-300K không lặp); §7.5 mở rộng đúng mảng nhà: DRAGIN card
+   chính + MỌI mảng so sánh DRAGIN-vs-FLARE + FLARE token-level confidence SÂU đúng 1 lần + cost b7
+   (+40-60%/+20-30% gen-time · up-to-30% hybrid chỉ §7.5). 0 shingle §7.4↔§7.5 sau khi cả 2 vùng
+   đã mở rộng (đợt 6 mới mở §7.4 — cặp rà kép thành công). 'token-level' §7.4 giữ đúng 1 ·
+   'Section 7.5' §7.4 giữ đúng 1 · 'Section 7.4' §7.5 đúng 1 (skeleton s11).
+4. 衜 cụm 3 KHÔNG TIÊU — 3 chủ đề giữ mức câu cho đợt 11b: (1) b7[1,6] fairness-aware + manipulation
+   ethics chi tiết — giữ đúng 1 clause trong s27 (60–80 từ chi tiết còn nguyên); (2) b7[4]→[15]
+   mKG-RAG multimodal mở rộng — 0 named, 'multimodal' giữ 1 clause; (3) b7[7]→[28] temporal-causal
+   narrative — 'temporal and causal' giữ 1 clause. Verify nhóm 9 probe cả 6 chuỗi.
+5. **Skeleton 27 câu + splice 1 vùng:** mọi câu >45 ký tự của §7.5 đợt 2–4 (gồm cả 2 vá bracket đợt 4
+   trong vùng — 0 vá đợt 4 nằm ở §7.5 nên vùng nguyên vẹn từ đợt 2) giữ nguyên văn + thứ tự; prose
+   mới đan BETWEEN theo cột claim + cột trích worklist; guard idempotent neo câu D1.1 mới
+   'The question the older architectures never asked is when'.
+6. Giữ mức tên: FLARE toàn body 15 → 16 (§7.5 6→7: 6 skeleton + 1 prose mới) · DRAGIN 10 → 12
+   (§7.5 8→10 gồm heading; intro roadmap 1 + ledger §7.12 1 giữ) · IRCoT 0 trong vùng (15 toàn body
+   giữ @§7.4/intro/ledger) · Search-o1 0 trong vùng (5 giữ @§7.6) · 'Forward-Looking'/'token by
+   token' giữ đúng 1 mỗi cái @s11. intro roadmap + ledger §7.12 KHÔNG đụng.
+
+### Trạng thái toàn sách sau đợt 7
+References **143 nguyên vẹn byte** · appendix **7 khối nguyên vẹn** · body 7 chương
+**7.184/6.357/11.321/12.346/21.020/20.443/15.344** + preface 929 · **0 trích treo toàn sách**
+(143 nguồn dùng) · 6 chương cũ byte-stable (50036/42782/73682/82425/143222/138387 chars).
+
+**Sau đợt 7 → đợt 8:** mở rộng cụm 4 agentic decomposition §7.8 Self-Ask/ReAct (b9) + §7.9
+agentic frameworks & subgraph (b4) — core cụm 3.707, đích **+2.500–2.900** (band bảng 2.3:
+§7.8 536 → 2.000–2.100 · §7.9 349 → 1.450–1.550; §7.8+§7.9 LIỀN KỀ → splice MỘT VÙNG LIÊN TỤC
+§7.8→§7.9 khuôn đợt 5; lưu ý subgraph §7.9 không lặp ch5 §5.8 + 'MegaRAG' giữ 1 lượt §7.9 +
+[136] first @§7.9 không được dịch trước vùng). Sau đợt 8 body kỳ vọng ~17.900–18.100.
