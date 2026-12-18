@@ -319,3 +319,69 @@ nguyên vẹn (prefix trimEnd + spot-check [1]/[109] đúng khối) · body 7 ch
 **Sau đợt 3 → đợt 4:** rà biên tập viên + numcheck + card-check vòng 1 + audit ownership
 3 điểm (verify đợt 2 đã đặt probe sẵn) + transition audit (chuẩn đối chiếu = đích bảng 2.3
 từng mục).
+
+---
+
+## ĐỢT 4 (18/12/2026) — rà biên tập viên + numcheck + card-check vòng 1 + audit ownership 3 điểm (c7-r3-patch.mjs · verify 146 PASS / 0 FAIL)
+
+Đối chiếu body HOÀN TẤT × 12 bài theo chuẩn **bracket của chính bài gốc** (đích bảng 2.3, khuôn
+ch6 đợt 4 — 226 điểm/9 bài → ch7 **235 điểm/12 bài + chốt**): §7.1 31/31 · §7.2 16/16 · §7.3
+11/12 · §7.4 20/22 · §7.5 24/24 · §7.6 19/19 · §7.7 21/22 · §7.8 18/18 · §7.9 16/17 · §7.10
+23/26 · §7.11 26/26 · §7.12 2/2 — **0 claim xuyên tạc nguồn, 0 số bịa, 0 name-drop hệ thống**;
+**8 phát hiện vá P1–P8** (5 THIẾU nguồn + 3 TRÍCH THỪA) + **12 điểm chấp nhận A3–A12** (neo
+hợ lệ khuôn A1/A2 ch6). Vá chỉ đụng nguồn tái dùng [1]–[125] → body **6.421 → 6.424 từ** (band
+đợt 4 5.500–6.800), trích **333 → 336 lượt / 53 nguồn** (18 nhóm bracket mở rộng + 1 bracket mới
+[108] − thu hẹp; net +3 bracket-token); lượt nguồn mới [126]–[143] **giữ nguyên 51 ±0** —
+numbering khoá đợt 3 (KHÔNG renumber), first-appearance [126]→[143] KHÔNG lệch (vá nằm
+§7.3–§7.10, sau mọi first-appearance §7.1/§7.2).
+
+### Sản phẩm đợt 4
+| tư liệu | nội dung |
+|---|---|
+| `c7-r3-dump.mjs` → `c7-r3-body.md` | dump body:ch7 6.421 từ · 13 mục (intro 274 + §7.1–§7.12 514/321/401/586/760/421/503/536/350/764/730/261) · 333 trích/53 nguồn · 0 placeholder (post-đợt-3) |
+| `c7-r3-review.md` (212 dòng) | khuôn A–G ch6 đợt 4: bảng đối chiếu 235 điểm + bảng mapping bN[n]→số đầy đủ đầu file · numcheck · card-check vòng 1 · ownership 3 điểm + transition 2 đầu · bảng 8 vá · worklist cụm · kết luận + đợt kế 5 |
+| `c7-r3-numcheck.mjs` → `c7-r3-number-raw.txt` | 46 số dữ liệu: 35 thấy trong kho (chuẩn hoá en-dash/comma) + 10 heading artifact (7.3–7.12 + "6.5" tham chiếu chéo) + 1 artifact dấu phẩy ("2022," — số thật b9) = **0 số bịa** · 35/35 probe số card chốt PASS · số kép khoá đợt 2 đối chiếu lại toàn PASS |
+| `c7-r3-audit.mjs` | 29 PASS / 0 FAIL — ownership 3 điểm (0 shingle cả 2 cặp + cost không lấn + token-level đúng 1 + ReSearch literal 0) + transition 2 đầu verify trực tiếp DB (ch0 §1.8 + ch6 §6.10 nguyên văn) + name-drop 32 tên |
+| `c7-r3-cardcheck.mjs` + `c7-r3-cells.json` | card-check vòng 1: **154/154 ô/khối probe** (131 ô F chuẩn 11 hệ + 23 khối phụ hệ/mảng) — 0 ô thiếu/mỏng → KHÔNG đụng worklist cụm mở rộng |
+| `c7-r3-patch.mjs` | 8 vá P1–P8 · guard idempotent (lần 2 thoát 'ĐÃ VÁ', byte không đổi) · backup — diff backup↔body đúng 7 dòng đổi (P7+P8 chung dòng §7.10) |
+| `c7-r3-verify.mjs` → `c7-r3-verify-output.txt` | **146 PASS / 0 FAIL** (11 nhóm) — tái chạy độc lập lần 2 sau vá vẫn 146/0 |
+| `c7-r3-backups/body-before-patch.md` | body trước vá 6.421 từ (45.780 bytes) — rollback |
+
+### Bảng vá P1–P8 (chỉ tái dùng [1]–[125] — 0 nguồn mới, 0 renumber)
+| # | mục | bracket | loại | cơ sở (bài gốc tự trích) |
+|---|---|---|---|---|
+| P1 | §7.3 future | [28] → [18, 28] | thiếu | b6 §Future trích [8]→[18] cho efficient-structures/defer; [7]→[28] chỉ neo temporal-causal |
+| P2 | §7.4 when-how | [12, 3] → [12, 3, 37] | thiếu | b3 dòng 428 trích [2,4]→[3],[37] cho when-and-how |
+| P3 | §7.4 Ahead | [12, 3, 37] → [12, 37] | thừa | b3 §Future chỉ trích [1,4]→[12],[37]; [3] chỉ neo knowledge-density/crude-threshold (đã neo riêng 2 câu "honest edges") |
+| P4 | §7.7 education | (không bracket) → thêm [108] | thiếu | b11 trích [7]→[108] cho educational adaptive-scaffolding |
+| P5 | §7.9 adaptation | [65, 14] → [65] | thừa | b4 trích [10]→[65] cho dynamic-adaptation; [8]→[14] chỉ neo iterative-refinement + individual-optimization |
+| P6 | §7.10 navigation | [24] → [24, 12] | thiếu | b1 trích [2]→[12] cho navigation-decides; [3]→[24] chỉ neo cycle-định nghĩa |
+| P7 | §7.10 gap-narrows | [16] → [16, 21, 12] | thiếu | b1 trích [1,2]→[21],[12] cho strategic-implementation-narrows; [5]→[16] chỉ neo frameworks-score-lower |
+| P8 | §7.10 road-ahead | [21, 12, 24] → [21, 12] | thừa | b1 §Future trích [1,2]→[21],[12]; [3]→[24] chỉ neo limitations (đã neo riêng câu "What remains hard") |
+
+Delta lượt: {3:−1 · 12:+2 · 14:−1 · 18:+1 · 21:+1 · 24:−1 · 37:+1 · 108:+1} — net +3.
+
+### Ghi chú kỹ thuật đợt 4
+- **Appendix KHÔNG đồng bộ (khác P20 ch6):** 8 vá chỉ đụng [1]–[125]; 18 chú giải khối ch7 đều
+  mô tả mảng nguồn mới — đọc đối chiếu từng chú giải, không chú giải nào dính mảng bị vá →
+  appendix + refs **BYTE-IDENTICAL cấu trúc đợt 3** (verify nhóm 9).
+- **Name-drop 32 tên 0 nhắc**, kể cả dạng cụm khái niệm ("monte carlo planning"/"inner
+  monologue"/"theory of mind" — body diễn ý qua "planning tasks"/"hypothesis-driven gathering",
+  không cần phân biệt case); 3 ngoại lệ đúng chỗ: BitDecoding-FP4 [139] · ESSI [141] nêu tên ·
+  QuantStream3D chỉ trích thuần "geometry-aligned" [140].
+- 3 needle numcheck theo dạng viết body: "K=1, 3, 5, and 10" · "40 to 60 percent" (feed dạng số) ·
+  "0.7-0.8" (feed "between 0.7 and 0.8") — tiền lệ ch6 ghi sổ.
+- "ch6" nội bộ tư liệu = Self-Reflection order 5 (20.443 từ chốt) — verify dùng patch-probe
+  c6-đợt-4 byte-stability ("at savings of up to 60% of the tokens"); không nhầm order 6 = ch7.
+- Content-map giữ nguyên (A10/A12): MegaRAG [84] 1 lượt §7.9 · GPTCache [142] · b10[4]→[18].
+- Counter từ: match(/\S+/g) cộng +3 token bracket (6.424) — khớp cả trim/split.
+
+### Trạng thái toàn sách sau đợt 4
+References **143 nguyên vẹn byte** · appendix **7 khối nguyên vẹn** (18 chú giải khớp title
+18/18 + 6 datasets) · body 7 chương **7.184/6.357/11.321/12.346/21.020/20.443/6.424** + preface
+929 · **0 trích treo toàn sách** · trích body:ch7 336 lượt/53 nguồn trong band.
+
+**Sau đợt 4 → đợt 5:** mở rộng cụm 1 Routing §7.1 (b2) + §7.2 (b5) + §7.3 (b6) — core cụm 4.602,
+đích **+3.000–3.400** (band trần 3.500/đợt khuôn ch5/ch6; 20 khối worklist A1.1–A1.9 + B1.1–B1.5
++ B2.1–B2.6, đích từng mục bảng 2.3: 1.800–1.900 / 1.100–1.200 / 1.400–1.500; 衜 dự trữ cụm 1
+giữ cho đợt 11b). Sau đợt 5 body kỳ vọng 9.400–9.800.

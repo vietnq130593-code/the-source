@@ -356,7 +356,7 @@ bảng 2.3 (heading cụ thể chốt khi viết skeleton đợt 2 theo giọng 
       quét cross-chapter (chưa ghi DB)
 - [x] Đợt 2 — body 12 mục theo card, 5.500–6.500
 - [x] Đợt 3 — dồn [126]+ một lần, verify đánh số
-- [ ] Đợt 4 — rà biên tập viên + numcheck + card-check vòng 1 + audit ownership
+- [x] Đợt 4 — rà biên tập viên + numcheck + card-check vòng 1 + audit ownership
 - [ ] Đợt 5 — mở rộng 1: cụm Routing +3.000–3.400
 - [ ] Đợt 6 — mở rộng 2: cụm mid-chain FLARE + Search-o1 +3.000–3.400
 - [ ] Đợt 7 — mở rộng 3: cụm DRAGIN (bài lớn nhất) +2.500–2.800

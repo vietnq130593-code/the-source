@@ -1,0 +1,148 @@
+  PASS  body trong băng đợt 4 (5.500-6.800) — 6424 từ (6.421 trước vá +3 bracket-token)
+  PASS  body đúng 6.424 sau vá (6.421 + 3 token bracket) — 6424
+  PASS  12 heading §7.1-§7.12 đúng thứ tự — 1,2,3,4,5,6,7,8,9,10,11,12
+  PASS  intro trước §7.1 có nội dung ~280 — 274 từ
+  PASS  0 heading ###
+  PASS  0 placeholder {{ch7-
+  PASS  0 ký tự Việt/CJK
+  PASS  0 TODO/XXX/undefined/NaN
+  PASS  công thức cosine fenced còn nguyên
+  PASS  13 mục từ đúng phân bổ sau vá (intro+12) — 274/514/321/402/586/760/421/504/536/349/766/730/261
+  PASS  tổng trích 336 lượt / 53 nguồn — 336 lượt / 53 nguồn (333 trước vá + 3: P1+1 P2+1 P4+1 P7+2 − P3−1 P5−1 P8−1)
+  PASS  mọi trích trong [1]-[143]
+  PASS  delta lượt đúng kế hoạch vá: {3:−1, 12:+2, 14:−1, 18:+1, 21:+1, 24:−1, 37:+1, 108:+1} — {"3":-1,"12":2,"14":-1,"18":1,"21":1,"24":-1,"37":1,"108":1} — P2 thêm [37] vào bracket đã có [12]; P5 bỏ [14] giữ [65]
+  PASS  51 lượt nguồn mới [126]-[143] KHÔNG đổi sau vá — 51 lượt
+  PASS  lượt từng nguồn mới khớp key-map đợt 3 (±0) — {"126":3,"127":2,"128":1,"129":7,"130":3,"131":3,"132":1,"133":2,"134":1,"135":1,"136":1,"137":3,"138":2,"139":4,"140":1,"141":11,"142":2,"143":3}
+  PASS  first-appearance [126]→[143] tăng dần (KHÔNG lệch — vá chỉ đụng [1]-[125]) — 126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143
+  PASS  0 trích treo body (mọi [n] có entry refs 143)
+  PASS  18 nguồn mới đều dùng đủ
+  PASS  TRIO [14] §7.1 (b2[1]) + trích thuần [14] §7.9 (b4[8])
+  PASS  MemOnce [23] §7.2 + §7.11
+  PASS  b12'[8]'→[5] CommunityKG-RAG §7.11: 'community structures to refine similarity assessments [5]'
+  PASS  MegaRAG [84] §7.9 name-evidence 1-2 câu
+  PASS  Simple-Is-Effective [3] 6 mục (§7.1 §7.2 §7.4 §7.5 §7.7 §7.9)
+  PASS  b1[1]→[21] §7.10 (60-70%/70%/60% kèm [21])
+  PASS  b6[3]→[75] §7.3 (CEO trace + margins)
+  PASS  b10[4]→[18] §7.11 (40-60% calibrated)
+  PASS  b2[8]→[41] §7.1 (power systems + topic modelling anchored)
+  PASS  GPTCache content-map [142]: 'high query similarity [142]' (KHÔNG phải MemOnce [23])
+  PASS  3 nguồn 2-bài-1-số: [130] §7.6+§7.10 · [139] §7.11 · [141] §7.11
+  PASS  phân bổ trích từng mục sau vá (§7.3 +1 · §7.4 +0 · §7.7 +1 · §7.9 −1 · §7.10 +2) — 40/25/22/31/45/20/39/18/23/33/40/0
+  PASS  intro + §7.12 tổng hợp 0 trích
+  PASS  P1 áp đúng (sau 1 lần + trước biến mất)
+  PASS  P2 áp đúng (sau 1 lần + trước biến mất)
+  PASS  P3 áp đúng (sau 1 lần + trước biến mất)
+  PASS  P4 áp đúng (sau 1 lần + trước biến mất)
+  PASS  P5 áp đúng (sau 1 lần + trước biến mất)
+  PASS  P6 áp đúng (sau 1 lần + trước biến mất)
+  PASS  P7 áp đúng (sau 1 lần + trước biến mất)
+  PASS  P8 áp đúng (sau 1 lần + trước biến mất)
+  PASS  P5: [14] §7.9 còn 2 lượt hợp lệ (iterative-refinement + component-level)
+  PASS  P3: [3] §7.4 còn 7 lượt hợp lệ (when-how + IRCoT×2 + waste + real-money + honest-edges×2 — tổng citesOf)
+  PASS  P8: [24] §7.10 còn 2 lượt hợp lệ (cycle-def + what-remains-hard)
+  PASS  §7.1 Question-Complexity-Router: 13/13 ô/khối baseline
+  PASS  §7.2 Self-Route: 12/12 ô/khối baseline
+  PASS  §7.3 StructRAG: 14/14 ô/khối baseline
+  PASS  §7.4 FLARE (card chính b3): 15/15 ô/khối baseline
+  PASS  §7.5 DRAGIN (card chính + so sánh + token-level): 14/14 ô/khối baseline
+  PASS  §7.6 Search-o1: 14/14 ô/khối baseline
+  PASS  §7.7 Adaptive-Retrieval-Depth: 14/14 ô/khối baseline
+  PASS  §7.8 Self-Ask-vs-ReAct (card cặp): 13/13 ô/khối baseline
+  PASS  §7.9 Agentic-Retrieval-Frameworks: 11/11 ô/khối baseline
+  PASS  §7.10 ReSearch/Sparse-Reading (card chính deep research — KHÔNG name-drop): 16/16 ô/khối baseline
+  PASS  §7.11 Semantic-Caching (b10+b12 hợp nhất): 18/18 ô/khối baseline
+  PASS  154/154 ô/khối baseline (131 ô F + 23 khối phụ hệ/mảng) — 154/154
+  PASS  tổng ô F theo card = 131 (chuẩn 131 — 0 ô thiếu → KHÔNG ghi worklist cụm)
+  PASS  7 phụ hệ đúng mục: IRCoT+budget §7.4 · determinants §7.2 · pause-resume §7.6 · subgraph §7.9 · orchestration §7.10 · threshold-opt §7.11 · education §7.7
+  PASS  số chốt: §7.1 latency 40-60% [14] — body:✓ b2:✓
+  PASS  số chốt: §7.4 ops 40-60% [12] — body:✓ b3:✓
+  PASS  số chốt: §7.5 gen-time 40-60% [12] — body:✓ b7:✓
+  PASS  số chốt: §7.11 calibrated 40-60% [18] — body:✓ b10:✓
+  PASS  số chốt: §7.11 high-similarity 40-60% [142] — body:✓ b12:✓
+  PASS  số chốt: §7.4 resources '40 to 60 percent' (feed dạng số) — body:✓ b3:✓
+  PASS  số chốt: §7.1 single-hop 20-30% [14] — body:✓ b2:✓
+  PASS  số chốt: §7.3 margins 20-30% [75,13] — body:✓ b6:✓
+  PASS  số chốt: §7.5 FLARE gen-time 20-30% [3] — body:✓ b7:✓
+  PASS  số chốt: 2 con 35% (enterprise [8] + IoT [44]) — body:✓ b2:✓
+  PASS  số chốt: dải 0.7-0.8 (b10/[18]) — body:✓ b10:✓
+  PASS  số chốt: dải 0.7-0.9 (b12/[141]) — body:✓ b12:✓
+  PASS  số chốt: 3-5 times (§7.1 + ledger §7.12) — body:✓ b2:✓
+  PASS  số chốt: CobbleAI 40% [22] — body:✓ b2:✓
+  PASS  số chốt: adaptive 40% [6] §7.7 — body:✓ b11:✓
+  PASS  số chốt: Self-Ask 40% fewer [24] §7.8 — body:✓ b9:✓
+  PASS  số chốt: §7.10 60-70% [21] — body:✓ b1:✓
+  PASS  số chốt: §7.10 up to 70% [21] — body:✓ b1:✓
+  PASS  số chốt: §7.10 up to 60% [21] — body:✓ b1:✓
+  PASS  số chốt: §7.4 2-5% [12] — body:✓ b3:✓
+  PASS  số chốt: §7.4 $0.10 [12]/[37] — body:✓ b3:✓
+  PASS  số chốt: §7.4 $1.00 [37] — body:✓ b3:✓
+  PASS  số chốt: §7.4 $200,000-$300,000 [12] — body:✓ b3:✓
+  PASS  số chốt: §7.5 hybrid up to 30% [12] — body:✓ b7:✓
+  PASS  số chốt: §7.8 95%/65%/78%/82% [24] — body:✓ b9:✓
+  PASS  số chốt: §7.3 10,000+ benchmark — body:✓ b6:✓
+  PASS  số chốt: §7.3 K=1, 3, 5, and 10 (feed K=1,3,5,10) — body:✓ b6:✓
+  PASS  số chốt: §7.11 cosine -1 to 1 — body:✓ b12:✓
+  PASS  '40-60%' đúng 6 string (5 claim + 1 ledger §7.12)
+  PASS  '40 to 60 percent' đúng 1 (§7.4 resources)
+  PASS  '20-30%' đúng 3 (§7.1 · §7.3 · §7.5)
+  PASS  '35%' đúng 2 lượt §7.1 (enterprise + IoT mỗi con 1 lần)
+  PASS  2 dải KHÔNG gộp: 0.7-0.8 đúng 1 · 0.7-0.9 đúng 1
+  PASS  '3-5 times' đúng 2 (§7.1 + §7.12 ledger)
+  PASS  chống lặp ch3 §4.3: 0 '50-60%' · 0 '90%' · 0 '50-70%'
+  PASS  chống lặp ch6 §6.1: 0 'token savings'
+  PASS  STAR-RAG 28%/22% ch2 sở hữu — ch7: 0/0
+  PASS  §7.10 bộ số [21] không lặp ch3: 60-70%/70%/60% đúng 1 mỗi con
+  PASS  0/32 name-drop cấm (kể cả cụm khái niệm inner monologue/theory of mind/monte carlo — 0 lượt)
+  PASS  literal 'ReSearch' = 0 toàn body (dương tính giả đợt 1)
+  PASS  3 ngoại lệ được phép nêu tên: BitDecoding-FP4 · ESSI (QuantStream3D mô tả 'geometry-aligned' kèm [140])
+  PASS  MegaRAG nêu đúng 1 lượt §7.9 · Talk2Doc 1 lượt §7.9 · TRIO 1 lượt §7.1
+  PASS  §7.4 KHÔNG nhắc DRAGIN + KHÔNG 'Forward-Looking'
+  PASS  §7.4 'token-level' đúng 1 lần (liệt kê chỉ báo)
+  PASS  §7.4 tham chiếu ngắn §7.5 đúng 1 câu
+  PASS  §7.5 sở hữu 'Forward-Looking Active Retrieval' + token-level sâu
+  PASS  cost KHÔNG lấn: §7.4 0 'generation time' + 0 '20-30%'
+  PASS  cost KHÔNG lấn: §7.5 0 $0.10 / 2-5% / $200,000
+  PASS  0 shingle 10-từ §7.4 ↔ §7.5 (tái chạy probe đợt 2) — thực 0
+  PASS  §7.11 b10 trước (định lượng: 0.7-0.8 + calibrated + memory + protocols)
+  PASS  §7.11 b12 sau (matching: công thức + SAE; precision: 0.7-0.9 + false-positives; implementation: overhead + KV + agent-adaptive)
+  PASS  2 mảng phân rõ: 0.7-0.8 chỉ b10 · 0.7-0.9 chỉ b12
+  PASS  2 con 40-60% đúng 2 nguồn riêng: [18] b10-half + [142] b12-half
+  PASS  0 shingle 10-từ giữa 2 mảng b10/b12 §7.11 (tái chạy probe đợt 2) — thực 0
+  PASS  ReSearch xuyên: 'research-read-synthesis' chỉ §7.10 (1 lần), các mục khác 0 cơ chế lặp
+  PASS  mầm 1: ch0 §1.8 — 'routers, active retrieval, and agentic control' đúng 1 lần (intro)
+  PASS  mầm 2: ch6 §6.10 — 'from correcting retrieval to deciding retrieval' đúng 1 lần
+  PASS  mầm 3: ch6 §6.5 — 'how much retrieval to attempt before the loop even starts' đúng 1 lần
+  PASS  ch6 §6.10 (DB) kết bằng lời hứa routers/active/agentic — nguyên vẹn
+  PASS  ch0 §1.8 (DB) hứa ch7 nguyên văn
+  PASS  §7.12 transition ch8 đúng 1 hướng 'measuring RAG'
+  PASS  0 'measuring RAG' ngoài §7.12
+  PASS  refs 143 mục liên tục [1]-[143] không trùng
+  PASS  refs BYTE-IDENTICAL với cấu trúc đợt 3 (references-125 + khối ch7)
+  PASS  appendix BYTE-IDENTICAL với cấu trúc đợt 3 (appendix-6chuong + khối ch7 — đợt 4 không đụng)
+  PASS  appendix 7 khối chương đúng thứ tự
+  PASS  18 chú giải [126]-[143] khớp title refs 18/18 (byte)
+  PASS  6 nhóm datasets khối ch7 (Routing · Active-retrieval cost · Mid-chain · Decomposition · Deep-research · Depth+caching)
+  PASS  appendix 0 trích treo
+  PASS  body ch0 "The RAG Evolution Map" nguyên vẹn 7.184 từ — 7184
+  PASS  body ch1 "Query Transformation — Fix" nguyên vẹn 6.357 từ — 6357
+  PASS  body ch2 "Fusion & Rerank — Merging " nguyên vẹn 11.321 từ — 11321
+  PASS  body ch3 "Retrieval Units & Contextu" nguyên vẹn 12.346 từ — 12346
+  PASS  body ch4 "Summary Trees & Knowledge " nguyên vẹn 21.020 từ — 21020
+  PASS  body ch5 "Self-Reflection & Retrieva" nguyên vẹn 20.443 từ — 20443
+  PASS  body ch6 "Routers, Active Retrieval " nguyên vẹn 6.424 từ — 6424
+  PASS  preface nguyên vẹn 929 từ — 929
+  PASS  0 trích treo toàn sách (7 body + preface + appendix)
+  PASS  chapter #6 title khớp 'Routers' + order 6
+  PASS  10 section đúng bộ (preface + 7 body + references + appendix)
+  PASS  ch0 nguyên vẹn (50036 chars — snapshot c6 đợt 4) — 50036
+  PASS  ch1 nguyên vẹn (42782 chars — snapshot c6 đợt 4) — 42782
+  PASS  ch2 nguyên vẹn (82425 chars — snapshot c6 đợt 4) — 82425
+  PASS  ch3 nguyên vẹn (73682 chars — snapshot c6 đợt 4) — 73682
+  PASS  ch5 nguyên vẹn (143222 chars — snapshot c6 đợt 4) — 143222
+  PASS  ch6 (Self-Reflection, order 5 — 'ch6' nội bộ) 20.443 từ chốt + 2 patch-probe c6-đợt-4 còn đúng (byte-stability)
+  PASS  backup body-before-patch khớp body trước vá (6.421 từ)
+  PASS  diff backup↔body: đúng 7 dòng đổi = 8 vá (P7+P8 cùng dòng §7.10) — 7 dòng (31·35·47·79·95·101·113) — P7+P8 chung dòng 113
+  PASS  patch lần 2 thoát idempotent (không ghi lại)
+  PASS  body byte không đổi sau patch lần 2
+
+════ KẾT QUẢ ĐỢT 4 VERIFY: 146 PASS / 0 FAIL ════

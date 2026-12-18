@@ -1,0 +1,1070 @@
+[
+ [
+  "§7.1 Question-Complexity-Router",
+  [
+   [
+    "ô1",
+    [
+     "classify each question as answerable from parametric knowledge alone, with a single retrieval hop, or only across multiple hops"
+    ]
+   ],
+   [
+    "ô2",
+    [
+     "refine the task, optimise each component individually, retrieve only when the task calls for it"
+    ]
+   ],
+   [
+    "ô4",
+    [
+     "Multi-hop questions misroute at 3-5 times the rate of single-hop",
+     "early misclassification cascades as complexity grows"
+    ]
+   ],
+   [
+    "ô6",
+    [
+     "power-law distribution"
+    ]
+   ],
+   [
+    "ô8",
+    [
+     "cuts latency by 40-60%",
+     "still save 20-30%"
+    ]
+   ],
+   [
+    "ô9",
+    [
+     "up to 35% while holding acceptable accuracy",
+     "20-60% band set by the complexity distribution"
+    ]
+   ],
+   [
+    "ô10",
+    [
+     "route multi-hop questions more accurately than flat text retrieval"
+    ]
+   ],
+   [
+    "ô11",
+    [
+     "larger, well-structured knowledge bases enable more accurate routing"
+    ]
+   ],
+   [
+    "ô12",
+    [
+     "structured technical domains such as power systems and IoT security benefit most",
+     "trained on domain-specific data clearly outperform general ones",
+     "heterogeneous-evidence domains like dermatology demand finer mechanisms"
+    ]
+   ],
+   [
+    "ô13",
+    [
+     "look simple but demand deep domain knowledge",
+     "binary retrieve-or-not decision rather than the continuum"
+    ]
+   ],
+   [
+    "ô14",
+    [
+     "lacks standardised benchmarks for routing accuracy"
+    ]
+   ],
+   [
+    "ô15",
+    [
+     "Modular evaluation across text, tables, and graphs"
+    ]
+   ],
+   [
+    "emerging",
+    [
+     "topic modelling anchored on a knowledge graph",
+     "community structures for multi-hop fact-checking",
+     "graph probing adapting retrieval granularity to complexity",
+     "tutoring systems distributing routing decisions across specialised agents",
+     "self-improving routers that learn from their own misroutes",
+     "up to 40% savings without hurting learning outcomes",
+     "35% on compliance queries",
+     "community structures give the router better context"
+    ]
+   ]
+  ]
+ ],
+ [
+  "§7.2 Self-Route",
+  [
+   [
+    "ô1",
+    [
+     "self-route decides between retrieval and long-context processing per query",
+     "threshold set by task complexity, context relevance, and model architecture"
+    ]
+   ],
+   [
+    "ô2",
+    [
+     "Static answers fail on both sides"
+    ]
+   ],
+   [
+    "ô4",
+    [
+     "avoid context drift",
+     "drift probability rising sharply with reasoning steps"
+    ]
+   ],
+   [
+    "ô6",
+    [
+     "optimal-transport principles replace the dense L×L attention matrices with linear operations"
+    ]
+   ],
+   [
+    "ô8",
+    [
+     "quadratic cost in context length",
+     "double the context, quadruple the computation"
+    ]
+   ],
+   [
+    "ô9",
+    [
+     "preserving the ability to identify and use relevant information"
+    ]
+   ],
+   [
+    "ô10",
+    [
+     "attention mass disperses",
+     "retrieval accuracy degrades as the pool of candidate sources expands"
+    ]
+   ],
+   [
+    "ô11",
+    [
+     "token-level KV caches from growing linearly in GPU memory"
+    ]
+   ],
+   [
+    "ô12",
+    [
+     "Domain familiarity comes third"
+    ]
+   ],
+   [
+    "ô13",
+    [
+     "propagates knowledge-base errors under a false reliability"
+    ]
+   ],
+   [
+    "ô14",
+    [
+     "FLOPs, dilution ratio, drift probability"
+    ]
+   ],
+   [
+    "subsyst-threshold-determinants",
+    [
+     "Task complexity comes first",
+     "Model architecture comes second",
+     "memory organisation and failure attribution",
+     "hierarchical prompting and dynamic re-planning",
+     "real time"
+    ]
+   ]
+  ]
+ ],
+ [
+  "§7.3 StructRAG",
+  [
+   [
+    "ô1",
+    [
+     "tables, graphs, or lists, chosen from the semantic and structural characteristics"
+    ]
+   ],
+   [
+    "ô2",
+    [
+     "semantically close but structurally wrong"
+    ]
+   ],
+   [
+    "ô3",
+    [
+     "gatekeeper over both sides",
+     "costs processing time and memory"
+    ]
+   ],
+   [
+    "ô4",
+    [
+     "comparative questions pull tabular structure, relationship questions pull graphs"
+    ]
+   ],
+   [
+    "ô5",
+    [
+     "multi-hop paths invisible to flat retrieval"
+    ]
+   ],
+   [
+    "ô6",
+    [
+     "semantically relevant and structurally appropriate propagates fewer errors"
+    ]
+   ],
+   [
+    "ô8",
+    [
+     "Maintaining several structural representations costs"
+    ]
+   ],
+   [
+    "ô9",
+    [
+     "answer sits in a single passage the overhead buys nothing"
+    ]
+   ],
+   [
+    "ô10",
+    [
+     "margins of 20-30% on complex benchmarks"
+    ]
+   ],
+   [
+    "ô11",
+    [
+     "deferring structural construction until a query needs it"
+    ]
+   ],
+   [
+    "ô12",
+    [
+     "tailored deployments in telecommunications and education"
+    ]
+   ],
+   [
+    "ô13",
+    [
+     "do not always match human intuition",
+     "unlike the training data mis-routes"
+    ]
+   ],
+   [
+    "ô14",
+    [
+     "structural routing accuracy",
+     "K=1, 3, 5, and 10"
+    ]
+   ],
+   [
+    "ô15",
+    [
+     "10,000+ questions"
+    ]
+   ]
+  ]
+ ],
+ [
+  "§7.4 FLARE (card chính b3)",
+  [
+   [
+    "ô1",
+    [
+     "reasons first, self-contained",
+     "Retrieve After Reasoning"
+    ]
+   ],
+   [
+    "ô2",
+    [
+     "from IRCoT's retrieve everything to retrieve only when necessary"
+    ]
+   ],
+   [
+    "ô4",
+    [
+     "Confidence below a predetermined threshold triggers retrieval"
+    ]
+   ],
+   [
+    "ô6",
+    [
+     "prediction probability distributions, token-level confidence scores, and consistency checks"
+    ]
+   ],
+   [
+    "ô8",
+    [
+     "multiple model calls into vector databases or knowledge graphs"
+    ]
+   ],
+   [
+    "ô9",
+    [
+     "fall by 40-60% against IRCoT",
+     "$200,000-$300,000"
+    ]
+   ],
+   [
+    "ô10",
+    [
+     "within 2-5% of IRCoT's performance"
+    ]
+   ],
+   [
+    "ô11",
+    [
+     "extremely high knowledge density"
+    ]
+   ],
+   [
+    "ô12",
+    [
+     "technical documentation, standardised domains"
+    ]
+   ],
+   [
+    "ô13",
+    [
+     "binary threshold is crude",
+     "fuzzy-boundary or fast-moving domains"
+    ]
+   ],
+   [
+    "ô14",
+    [
+     "scored across reasoning quality and computational efficiency together"
+    ]
+   ],
+   [
+    "ô15",
+    [
+     "mathematical problem solving, scientific question answering, multi-hop logical inference"
+    ]
+   ],
+   [
+    "subsyst-IRCoT",
+    [
+     "retrieve at each stage of the reasoning chain",
+     "N retrieval operations",
+     "scales linearly with depth",
+     "diminishing returns as redundant information accumulates"
+    ]
+   ],
+   [
+    "subsyst-budget",
+    [
+     "hard ceiling caps the worst case",
+     "$0.10 per operation and a $1.00 budget",
+     "at most ten retrievals per query",
+     "diminishing-returns adjustment"
+    ]
+   ],
+   [
+    "ownership-pointer",
+    [
+     "the one Section 7.5 takes up in depth"
+    ]
+   ]
+  ]
+ ],
+ [
+  "§7.5 DRAGIN (card chính + so sánh + token-level)",
+  [
+   [
+    "ô1",
+    [
+     "Dynamic Retrieval and Generation with Iterative Navigation",
+     "audit itself mid-stream"
+    ]
+   ],
+   [
+    "ô2",
+    [
+     "interleaves the generation process with periodic self-assessment and retrieval cycles"
+    ]
+   ],
+   [
+    "ô4",
+    [
+     "generate a preliminary segment",
+     "formulate an internal query from the specific needs"
+    ]
+   ],
+   [
+    "ô6",
+    [
+     "Forward-Looking Active Retrieval",
+     "local signal of knowledge deficiency"
+    ]
+   ],
+   [
+    "ô8",
+    [
+     "adds 40-60% to generation time"
+    ]
+   ],
+   [
+    "ô9",
+    [
+     "adds 20-30% through continuous monitoring",
+     "conservative self-assessment over-retrieves"
+    ]
+   ],
+   [
+    "ô10",
+    [
+     "neither approach wins outright"
+    ]
+   ],
+   [
+    "ô11",
+    [
+     "long-form generation may need many cycles"
+    ]
+   ],
+   [
+    "ô12",
+    [
+     "suited to conceptual gaps"
+    ]
+   ],
+   [
+    "ô13",
+    [
+     "calibrating the reflection threshold between thoroughness and efficiency"
+    ]
+   ],
+   [
+    "ô14",
+    [
+     "latency, throughput, and resource utilisation"
+    ]
+   ],
+   [
+    "ô15",
+    [
+     "fact-consistency and temporal-reasoning benchmarks"
+    ]
+   ],
+   [
+    "comparative-ownership",
+    [
+     "Strategic judgment against triggered signal",
+     "Cheap monitoring against conservative thresholds",
+     "conceptual gaps, contextual inconsistencies"
+    ]
+   ],
+   [
+    "future-hybrid",
+    [
+     "cut computational overhead by up to 30%",
+     "bias amplification, information manipulation, fairness-aware retrieval"
+    ]
+   ]
+  ]
+ ],
+ [
+  "§7.6 Search-o1",
+  [
+   [
+    "ô1",
+    [
+     "pause-reason-search-resume architecture",
+     "critical reasoning junctures"
+    ]
+   ],
+   [
+    "ô2",
+    [
+     "inside the reasoning chain itself"
+    ]
+   ],
+   [
+    "ô4",
+    [
+     "deduplication, truncation, reranking",
+     "reintegrate at the exact point of interruption"
+    ]
+   ],
+   [
+    "ô6",
+    [
+     "genuine uncertainty detection"
+    ]
+   ],
+   [
+    "ô8",
+    [
+     "costs additional processing time and resources",
+     "straining real-time and resource-constrained deployment"
+    ]
+   ],
+   [
+    "ô9",
+    [
+     "attribution debate"
+    ]
+   ],
+   [
+    "ô10",
+    [
+     "statistically significant"
+    ]
+   ],
+   [
+    "ô11",
+    [
+     "better search algorithms, improved caching, selective strategies"
+    ]
+   ],
+   [
+    "ô12",
+    [
+     "reasoning impasse the advantage is pronounced",
+     "creative or open-ended reasoning gains little"
+    ]
+   ],
+   [
+    "ô13",
+    [
+     "search bias"
+    ]
+   ],
+   [
+    "ô14",
+    [
+     "reasoning accuracy, error recovery rate, computational efficiency"
+    ]
+   ],
+   [
+    "ô15",
+    [
+     "multi-step factual and logical benchmarks"
+    ]
+   ],
+   [
+    "subsyst-pause-resume",
+    [
+     "extract a search query from the ongoing context",
+     "monitor the emerging thought for indicators of uncertainty"
+    ]
+   ],
+   [
+    "comparative",
+    [
+     "plan-then-act paradigm",
+     "error recovery mid-chain is robustness",
+     "too early and ages"
+    ]
+   ]
+  ]
+ ],
+ [
+  "§7.7 Adaptive-Retrieval-Depth",
+  [
+   [
+    "ô1",
+    [
+     "fixed depth answers wrongly in both directions"
+    ]
+   ],
+   [
+    "ô2",
+    [
+     "starves complex questions of information",
+     "burns computation on simple ones"
+    ]
+   ],
+   [
+    "ô4",
+    [
+     "early stopping criteria",
+     "consecutive expansion steps yield nothing semantically relevant"
+    ]
+   ],
+   [
+    "ô6",
+    [
+     "conceptual hops",
+     "structural complexity (entity relationships involved)",
+     "lexical complexity"
+    ]
+   ],
+   [
+    "ô8",
+    [
+     "time spent analysing complexity can eat the efficiency"
+    ]
+   ],
+   [
+    "ô9",
+    [
+     "up to 40% while maintaining or improving answer accuracy"
+    ]
+   ],
+   [
+    "ô10",
+    [
+     "weakly relevant relations whose noise obscures"
+    ]
+   ],
+   [
+    "ô11",
+    [
+     "nested, domain-specific hierarchies",
+     "dense and sparse graph regions"
+    ]
+   ],
+   [
+    "ô12",
+    [
+     "telecommunications, IoT security, and enterprise knowledge management"
+    ]
+   ],
+   [
+    "ô13",
+    [
+     "what human cognition notices"
+    ]
+   ],
+   [
+    "ô14",
+    [
+     "graph traversal distance, entity hop count, community density"
+    ]
+   ],
+   [
+    "ô15",
+    [
+     "performance and computational cost together remain an open build"
+    ]
+   ],
+   [
+    "measuring",
+    [
+     "average path length",
+     "questions spanning multiple knowledge communities needing deeper retrieval",
+     "historical query patterns"
+    ]
+   ],
+   [
+    "future",
+    [
+     "complexity assessment as a learning problem",
+     "education sizing retrieval depth to the student"
+    ]
+   ]
+  ]
+ ],
+ [
+  "§7.8 Self-Ask-vs-ReAct (card cặp)",
+  [
+   [
+    "ô1",
+    [
+     "Press et al. in 2022",
+     "Yao et al. in 2022",
+     "thought-action-observation cycle"
+    ]
+   ],
+   [
+    "ô2",
+    [
+     "reductionist",
+     "scientific methodology",
+     "quality assurance"
+    ]
+   ],
+   [
+    "ô4",
+    [
+     "identify the main question, decompose it, answer each sub-question sequentially, synthesise"
+    ]
+   ],
+   [
+    "ô8",
+    [
+     "every search action costing processing time"
+    ]
+   ],
+   [
+    "ô9",
+    [
+     "40% fewer computational resources than ReAct"
+    ]
+   ],
+   [
+    "ô10",
+    [
+     "95% accuracy on individual sub-questions collapses to 65%",
+     "78% against Self-Ask's 65%",
+     "82% overall"
+    ]
+   ],
+   [
+    "ô11",
+    [
+     "verification cycles grow expensive"
+    ]
+   ],
+   [
+    "ô12",
+    [
+     "scientific research, legal analysis",
+     "financial analysis, emergency response"
+    ]
+   ],
+   [
+    "ô13",
+    [
+     "one misread symptom cascades",
+     "information overload from too many retrievals"
+    ]
+   ],
+   [
+    "ô14",
+    [
+     "error-propagation rates, and robustness to incomplete information"
+    ]
+   ],
+   [
+    "ô15",
+    [
+     "decision-making under uncertainty"
+    ]
+   ],
+   [
+    "iricot-ref",
+    [
+     "Section 7.4's exhaustive baseline"
+    ]
+   ],
+   [
+    "robotics-95",
+    [
+     "robotics work grounds the same question in physical environments"
+    ]
+   ]
+  ]
+ ],
+ [
+  "§7.9 Agentic-Retrieval-Frameworks",
+  [
+   [
+    "ô1",
+    [
+     "MegaRAG",
+     "navigation instead of matching"
+    ]
+   ],
+   [
+    "ô2",
+    [
+     "iterative refinement and task-specific optimisation"
+    ]
+   ],
+   [
+    "ô4",
+    [
+     "specialised modules for reasoning and scene-graph understanding"
+    ]
+   ],
+   [
+    "ô5",
+    [
+     "temporal-causal relationships encode directly into the structure"
+    ]
+   ],
+   [
+    "ô6",
+    [
+     "weighted representations",
+     "Talk2Doc"
+    ]
+   ],
+   [
+    "ô10",
+    [
+     "verifiable, structurally connected evidence"
+    ]
+   ],
+   [
+    "ô11",
+    [
+     "very large knowledge graphs strain retrieval efficiency"
+    ]
+   ],
+   [
+    "ô12",
+    [
+     "dermatology"
+    ]
+   ],
+   [
+    "ô13",
+    [
+     "flexibility against structural integrity"
+    ]
+   ],
+   [
+    "subsyst-subgraph",
+    [
+     "contextually relevant information shaped by the relational structure",
+     "relational dependencies give depth and completeness",
+     "symptom-condition-treatment"
+    ]
+   ],
+   [
+    "synergy",
+    [
+     "adjusts granularity between broad context and specific detail",
+     "relational exploration"
+    ]
+   ]
+  ]
+ ],
+ [
+  "§7.10 ReSearch/Sparse-Reading (card chính deep research — KHÔNG name-drop)",
+  [
+   [
+    "ô1",
+    [
+     "research-read-synthesis cycle"
+    ]
+   ],
+   [
+    "ô2",
+    [
+     "balancing thorough investigation against computational and time constraints"
+    ]
+   ],
+   [
+    "ô4",
+    [
+     "research (identifying and accessing sources), reading (comprehending them), synthesis (integrating the insights)"
+    ]
+   ],
+   [
+    "ô5",
+    [
+     "semantic similarity scoring, keyword matching, or knowledge-graph-based filtering"
+    ]
+   ],
+   [
+    "ô6",
+    [
+     "Relevance identification locates the portions of a document"
+    ]
+   ],
+   [
+    "ô8",
+    [
+     "latency shrinks enough for real-time use"
+    ]
+   ],
+   [
+    "ô9",
+    [
+     "60-70% of processing time and token consumption",
+     "falls by up to 70%",
+     "up to 60% of the performance"
+    ]
+   ],
+   [
+    "ô10",
+    [
+     "evidence quality holds or improves"
+    ]
+   ],
+   [
+    "ô11",
+    [
+     "larger knowledge bases no longer cost proportionally more"
+    ]
+   ],
+   [
+    "ô12",
+    [
+     "competitive across a wide range of questions at a fraction of the resources"
+    ]
+   ],
+   [
+    "ô13",
+    [
+     "webpages, documents, repositories, and tool responses",
+     "poorly defined research questions"
+    ]
+   ],
+   [
+    "ô14",
+    [
+     "token efficiency (relevant information per token processed), latency, evidence quality, research depth, scalability"
+    ]
+   ],
+   [
+    "ô15",
+    [
+     "still needed to benchmark progress honestly"
+    ]
+   ],
+   [
+    "subsyst-orchestration",
+    [
+     "simplifies implementation, avoids coordination overhead",
+     "specialised expertise, parallel processing, diverse perspectives",
+     "role allocation"
+    ]
+   ],
+   [
+    "planning",
+    [
+     "strategic planning sizes information-gathering",
+     "metacognitive awareness",
+     "hypothesis-driven gathering"
+    ]
+   ],
+   [
+    "knowledge-guided",
+    [
+     "semantic relationships rather than keywords alone",
+     "multi-hop planning builds each retrieval step on the last"
+    ]
+   ]
+  ]
+ ],
+ [
+  "§7.11 Semantic-Caching (b10+b12 hợp nhất)",
+  [
+   [
+    "ô1",
+    [
+     "match concepts rather than strings"
+    ]
+   ],
+   [
+    "ô2",
+    [
+     "two phrasings of one question never match literally"
+    ]
+   ],
+   [
+    "ô4",
+    [
+     "vector embedding",
+     "cosine similarity or a comparable distance metric"
+    ]
+   ],
+   [
+    "ô5",
+    [
+     "store representations, not just text"
+    ]
+   ],
+   [
+    "ô6",
+    [
+     "similarity = (A · B) / (||A|| × ||B||)",
+     "runs from -1 to 1"
+    ]
+   ],
+   [
+    "ô8",
+    [
+     "overhead only cache hits repay"
+    ]
+   ],
+   [
+    "ô9",
+    [
+     "40-60% when similarity thresholds are properly calibrated",
+     "up to 40-60% in applications with high query similarity"
+    ]
+   ],
+   [
+    "ô10",
+    [
+     "Lower thresholds raise hit rates and risk off-topic responses"
+    ]
+   ],
+   [
+    "ô11",
+    [
+     "BitDecoding-FP4",
+     "MemOnce"
+    ]
+   ],
+   [
+    "ô12",
+    [
+     "customer support, education"
+    ]
+   ],
+   [
+    "ô13",
+    [
+     "false positives",
+     "eat the gains if inefficiently implemented"
+    ]
+   ],
+   [
+    "ô14",
+    [
+     "0.7-0.8",
+     "0.7-0.9"
+    ]
+   ],
+   [
+    "ô15",
+    [
+     "standardised protocols for semantic caching do not yet provide"
+    ]
+   ],
+   [
+    "subsyst-threshold-opt",
+    [
+     "adjust dynamically to query complexity",
+     "dynamic adjustment by query complexity and domain specificity",
+     "multi-turn conversations warrant tighter thresholds"
+    ]
+   ],
+   [
+    "kg-integration",
+    [
+     "semantic network surrounding cached responses",
+     "community structures identify clusters of related concepts",
+     "multimodal graphs widen the space"
+    ]
+   ],
+   [
+    "sae",
+    [
+     "decompose model activations into interpretable features"
+    ]
+   ],
+   [
+    "memory-arch",
+    [
+     "geometry-aligned quantisation preserves the structural relationships",
+     "reusable compressed representations match new inputs without recomputation"
+    ]
+   ],
+   [
+    "future",
+    [
+     "structure-aware graph retrieval to give matching structured evidence",
+     "continual learning to validate cached responses",
+     "agent-adaptive serving"
+    ]
+   ]
+  ]
+ ]
+]
