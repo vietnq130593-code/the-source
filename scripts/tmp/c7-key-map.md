@@ -244,3 +244,78 @@ knowledge graph" §7.1 emerging).
   card-check vòng 1 + **audit ownership 3 điểm** (verify đợt 2 đã đặt probe sẵn) + transition audit.
 - Lưu ý đợt 3: 4 ứng viên refs-only (b3[8] · b3[9] · b9[6] · b5[4]→[121]) KHÔNG đánh số — chờ
   đợt mở rộng/衜 có nhà tự nhiên mới vào.
+
+---
+
+## ĐỢT 3 (18/12/2026) — chốt [126]–[143] map MỘT lần (c7-r2-finalize.mjs · verify 58 PASS / 0 FAIL)
+
+Đồng bộ References + Appendix + body:ch7 trong MỘT lần ghi (thứ tự khuôn c6-r2: body → references
+→ appendix; guard idempotent + backup 3 section vào `c7-r2-backups/`). Map group-based
+`{{ch7-n}}` → `[125+n]` theo first-appearance 1→18 thẳng → **[126]–[143] liên tục**. Body
+**±0 từ (6.421 trước = sau)**. Tổng trích body sau map **333 lượt / 53 nguồn** (282 tái dùng
+giữ số thật + 51 mới). Idempotent: finalize lần 2 thoát 'ĐÃ GHI', 3 section byte không đổi.
+
+### Sản phẩm đợt 3
+| tư liệu | nội dung |
+|---|---|
+| `c7-r2-precheck.mjs` | **24 PASS**: body == draft đợt 2 (byte) · 6.421 từ · placeholder 51 lượt/18 nguồn first-appearance 1→18 · cơ cấu bracket đo thực **solo 34 · grpStart 4 · grpEnd 3 · mid 1 · pair 4 · bare 0** (46 nhóm bracket chứa đúng 51 lượt) · phân bổ §7.1:3 · §7.2:3 · §7.6:17 · §7.9:1 · §7.10:6 · §7.11:21 (intro/§7.12: 0) · khối chèn 18 mục + 18 chú giải + 0 Việt/CJK · 18 nguồn mới **0 title/0 DOI trùng refs cũ** (88 DOI/125 title) · 13 DOI đúng danh sách · trích tái dùng 282 lượt/35 nguồn · 0 treo · 0 trích >[125] |
+| `c7-r2-refs-block.md` + `c7-r2-appendix-block.md` (viết + pre-check xong bởi tiến trình chính — KHÔNG sửa) | refs: heading `## Chapter 7 — Routers, Active Retrieval & Agentic RAG` + 18 entry [126]–[143] liên tục (13 DOI · 5 không DOI) · appendix: heading + đoạn mở + `### Annotated sources` (18 chú giải `**[n] Title.**` khớp refs 18/18 byte) + `### Datasets and evaluation metrics` (6 đoạn bold-topic) |
+| `c7-r2-finalize.mjs` (khuôn c6-r2-finalize, giữ đầu đủ thứ tự guard) | validate khối chèn (heading + 18 mục + 18 chú giải khớp title + 13 DOI đúng danh sách + 0 CJK) → đọc DB 3 section → guard idempotent → validate body (6.421 · 51 lượt/18 nguồn · first-appearance 1→18 · trích ≤[125] 0 treo) → refs0 125 liên tục + CHƯA có "## Chapter 7" (có → throw) · appendix0 CHƯA có → map group-based [125+n] (46 nhóm/51 lượt + 0 trần) → body1 ±0 từ → kiểm 18 nguồn [126]–[143]/51 lượt/0 ngoài [1]–[143] → refs1 = refs0.trimEnd()+"\n\n"+block (143 liên tục không trùng) · appendix1 ghép → backup 3 section → **GHI MỘT LẦN 3 section** → verify sau ghi byte-khớp 3/3 + chapter title /Routers/ order 6 |
+| `c7-r2-verify.mjs` → `c7-r2-verify-output.txt` | **58 PASS / 0 FAIL** (6 nhóm: refs 14 · appendix 11 · body 24 · toàn sách 5 · diff 2 · idempotent 2): refs 143 liên tục/không trùng + khối ch7 đúng 1 lần + 13 DOI đúng + 5 không DOI đúng [131,139,140,141,143] + DOI toàn sách 101 distinct + appendix 7 khối + 18 chú giải khớp 18/18 + chú giải cũ nguyên vẹn (spot-check [1] khối Ch1 · [109] khối Ch6) + body 6.421 ±0 + 0 placeholder + 333/53 + spot-check nhà 6/6 + 0 treo toàn sách + 7 chương đúng 7.184/6.357/11.321/12.346/21.020/20.443/6.421 + preface 929 + **diff backup↔DB đúng 51 chỗ, chỉ placeholder thành số [125+n]** + finalize lần 2 'ĐÃ GHI' 3 section byte không đổi |
+| `c7-r2-backups/` | `body-before-map.md` (6.421 từ + 51 placeholder) · `references-125.md` · `appendix-6chuong.md` — rollback: ghi lại file tương ứng nếu cần |
+
+### Bảng 18 số [126]–[143] (placeholder → nguồn gốc → title rút gọn → nhà · lượt)
+| số | placeholder | nguồn gốc | title rút gọn (venue · DOI) | nhà | lượt |
+|---|---|---|---|---|---|
+| [126] | {{ch7-1}} | b2[13] Autonomous-Agents-TCS | Autonomous Agents Based on LLMs: Reasoning Strategies and Multi-Agent Interaction (Transactions on Computing Science 2026 · DOI) | §7.1 | 3 |
+| [127] | {{ch7-2}} | b5[8] Self-Verification-Limits | On the Self-Verification Limitations of LLMs on Reasoning and Planning Tasks (arXiv 2024 · DOI) | §7.2 | 2 |
+| [128] | {{ch7-3}} | b5[7] Agentic-Workflows-Robotic | Agentic Workflows for Improving LLM Reasoning in Robotic Object-Centered Planning (Robotics 2025 · DOI) | §7.2 | 1 |
+| [129] | {{ch7-4}} | b8[1] LATS | Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models (arXiv 2023 · DOI) | §7.6 | 7 |
+| [130] | {{ch7-5}} | **b1[6]=b8[5] Inner Monologue — 2 bài 1 số** | Inner Monologue: Embodied Reasoning through Planning with Language Models (arXiv 2022 · DOI) | §7.6 + §7.10 | 3 |
+| [131] | {{ch7-6}} | b8[3] DeepStress | DeepStress: Stress-Testing Deep Search Agents (Hugging Face Papers 2026 · không DOI) | §7.6 | 3 |
+| [132] | {{ch7-7}} | b8[2] RAP-world-model | Reasoning with Language Model is Planning with World Model (EMNLP 2023 · DOI) | §7.6 | 1 |
+| [133] | {{ch7-8}} | b8[4] Monte-Carlo-Planning | Monte Carlo Planning with LLM for Text-Based Game Agents (ICLR 2025 · DOI) | §7.6 | 2 |
+| [134] | {{ch7-9}} | b8[8] Memory-Management | Research on Memory Management and Dynamic Reasoning Methods for Intelligent Agents Based on LLMs (Engineering Advances 2026 · DOI) | §7.6 | 1 |
+| [135] | {{ch7-10}} | b8[6] NavGPT | NavGPT: Explicit Reasoning in Vision-and-Language Navigation with LLMs (AAAI 2024 · DOI) | §7.6 | 1 |
+| [136] | {{ch7-11}} | b4[9] SG2 | Schema-Guided Scene-Graph Reasoning Based on Multi-Agent LLM System (AAAI 2025 · DOI) | §7.9 | 1 |
+| [137] | {{ch7-12}} | b1[4] LRPLAN | LRPLAN: Multi-Agent Collaboration of LLM and Reasoning Models for Planning with Implicit & Explicit Constraints (Findings of EMNLP 2025 · DOI) | §7.10 | 3 |
+| [138] | {{ch7-13}} | b1[7] Theory-of-Mind | Theory of Mind for Multi-Agent Collaboration via LLMs (EMNLP 2023 · DOI) | §7.10 | 2 |
+| [139] | {{ch7-14}} | **b10[10]=b12[4] BitDecoding-FP4 — 2 bài 1 số** | BitDecoding-FP4: Native FP4 KV Cache Decoding via Algorithm-System Co-Design (Hugging Face Papers 2026 · không DOI) | §7.11 | 4 |
+| [140] | {{ch7-15}} | b10[7] QuantStream3D | QuantStream3D: Geometry-Aligned Low-Bit KV Cache Quantization for Streaming Visual Geometry Transformers (arXiv 2026 · không DOI) | §7.11 | 1 |
+| [141] | {{ch7-16}} | **b10[6]=b12[1] ESSI — 2 bài 1 số** | ESSI: Computationally Efficient Semantic Search for Sparse Autoencoder Concepts (arXiv 2026 · không DOI) | §7.11 | 11 |
+| [142] | {{ch7-17}} | b12[2] → GPTCache (content-map) | GPTCache: An Open-Source Semantic Cache for LLM Applications Enabling Faster Answers and Safer Inference (NLPOSS Workshop @ EMNLP 2023 · DOI) | §7.11 | 2 |
+| [143] | {{ch7-18}} | b12[5] Evolving-Infra | Evolving Infra: Agent-Adaptive LLM Serving at Scale (Hugging Face Papers 2026 · không DOI) | §7.11 | 3 |
+
+### Cơ cấu map + DOI + điểm đặc biệt
+- **Cơ cấu map:** 51 lượt = **grp 51** (46 nhóm bracket: solo 34 · grpStart 4 · grpEnd 3 ·
+  mid 1 · pair 4) + **bare 0** · diff backup↔DB: đúng 51 chỗ đổi, mỗi chỗ 1 placeholder →
+  đúng số [125+n], phần còn lại byte-khớp · lượt từng nguồn {126:3 · 127:2 · 128:1 · 129:7 ·
+  130:3 · 131:3 · 132:1 · 133:2 · 134:1 · 135:1 · 136:1 · 137:3 · 138:2 · 139:4 · 140:1 ·
+  141:11 · 142:2 · 143:3}.
+- **DOI:** 13 entry có DOI [126]-[130], [132]-[138], [142] · 5 entry không DOI [131], [139],
+  [140], [141], [143] (3 Hugging Face Papers 2026 + 2 arXiv 2026) — không bịa DOI · DOI toàn
+  sách **101 distinct** (88 cũ + 13 mới), 0 trùng.
+- **3 nguồn 2-bài-chung-1-số:** [130] Inner Monologue b1[6]=b8[5] (mid-chain §7.6 +
+  deep-research §7.10) · [139] BitDecoding-FP4 b10[10]=b12[4] (cặp caching §7.11) · [141]
+  ESSI b10[6]=b12[1] (cặp caching §7.11 — nhiều lượt nhất 11).
+- **GPTCache content-map [142]:** citation lấy từ nhãn b10[4] (nhãn GPTCache), câu trích nằm ở
+  b12[2]; b12[2] nhãn MemOnce trùng nguồn [23] đã có — nội dung câu "up to 40-60% high
+  query-similarity" map theo GPTCache → [142], nhãn MemOnce tái dùng [23] riêng (verify đợt 2
+  probe §7.2+§7.11) · 0 name-drop.
+- **3 ứng viên refs-only KHÔNG đánh số:** b3[8] Time-Varying-Graph · b3[9] Hierarchical-Agentic ·
+  b9[6] Evidence-Governed — còn **衜** dự trữ (đợt 5–10 mở rộng / 11b nếu có nhà tự nhiên) ·
+  riêng b5[4] What-Must-a-Model-Tell nếu dùng → tái dùng [121] (0 trích body b5).
+
+### Trạng thái toàn sách sau đợt 3
+References **143 mục liên tục [1]–[143]** không trùng (7 khối chương đúng thứ tự) · appendix
+**7 khối chương** — khối ch7: 18 chú giải khớp title 18/18 + 6 nhóm datasets (Routing
+benchmarks · Active-retrieval cost instruments · Mid-chain search evaluation · Decomposition
+benchmarks · Deep-research efficiency instruments · Depth and caching instruments), chú giải cũ
+nguyên vẹn (prefix trimEnd + spot-check [1]/[109] đúng khối) · body 7 chương
+**7.184/6.357/11.321/12.346/21.020/20.443/6.421** + preface 929 · body:ch7 333 trích/53 nguồn,
+[126]–[143] first-appearance tăng dần, spot-check nhà 6/6 · **0 trích treo toàn sách**
+(7 body + preface + appendix) · 0 Việt/CJK mọi section ghi đợt này.
+
+**Sau đợt 3 → đợt 4:** rà biên tập viên + numcheck + card-check vòng 1 + audit ownership
+3 điểm (verify đợt 2 đã đặt probe sẵn) + transition audit (chuẩn đối chiếu = đích bảng 2.3
+từng mục).

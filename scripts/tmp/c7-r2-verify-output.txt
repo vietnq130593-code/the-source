@@ -1,0 +1,67 @@
+══ 1. REFERENCES — đánh số liên tục toàn sách [1]-[143] ══
+  PASS refs 143 mục — 143 mục
+  PASS refs liên tục 1-143 mỗi số 1 lần
+  PASS refs không số trùng
+  PASS refs 7 khối chương đúng thứ tự — Ch1 Ch2 Ch3 Ch4 Ch5 Ch6 Ch7
+  PASS khối ch7 đúng title — Routers, Active Retrieval & Agentic RAG
+  PASS '## Chapter 7 — Routers' xuất hiện đúng 1 lần trong references
+  PASS khối ch7 = đúng 18 mục [126]-[143]
+  PASS refs 0 ký tự Việt/CJK
+  PASS refs phần cũ [1]-[125] nguyên vẹn (prefix sau trimEnd)
+  PASS 18 entry ch7 đủ 'Title — Venue (Year)' — 18/18
+  PASS 13 entry có DOI đúng danh sách ([126-130,132-138,142] — không bịa DOI cho 5 entry còn lại) — DOI: [126,127,128,129,130,132,133,134,135,136,137,138,142] · không DOI: [131,139,140,141,143]
+  PASS DOI toàn sách không trùng (88 cũ + 13 mới = 101 distinct) — 101 lượt / 101 distinct
+  PASS 3 entry 'Hugging Face Papers (2026)' ([131,139,143])
+  PASS 2 entry 'arXiv (2026)' không DOI ([140,141])
+══ 2. APPENDIX — khối ch7 + chú giải khớp References ══
+  PASS appendix 7 khối chương — 1,2,3,4,5,6,7
+  PASS '## Chapter 7' xuất hiện đúng 1 lần trong appendix
+  PASS appendix phần cũ 6 chương nguyên vẹn (prefix sau trimEnd)
+  PASS khối ch7 có '### Annotated sources' + '### Datasets and evaluation metrics'
+  PASS 18 chú giải [126]-[143] đúng thứ tự
+  PASS 18/18 chú giải title khớp ĐÚNG chuỗi refs — 18/18
+  PASS datasets 6 đoạn bold (Routing benchmarks · Active-retrieval cost · Mid-chain · Decomposition · Deep-research · Depth+caching) — 6 đoạn
+  PASS appendix khối ch7 0 ký tự Việt/CJK
+  PASS appendix 0 trích treo (sau chèn [126]-[143])
+  PASS spot-check chú giải cũ [1] còn đúng vị trí (khối Chapter 1) — @499
+  PASS spot-check chú giải cũ [109] còn đúng vị trí (khối Chapter 6) — @61202
+══ 3. BODY CH7 — map [126]-[143], ±0 từ, spot-check vị trí nhà ══
+  PASS body 6.421 từ (giữ nguyên ±0) — 6421 từ
+  PASS 0 placeholder {{ch7-}}
+  PASS 0 ký tự Việt/CJK
+  PASS 0 TODO/XXX/undefined/NaN
+  PASS 12 heading 7.1→7.12 đúng thứ tự — 1,2,3,4,5,6,7,8,9,10,11,12
+  PASS byte-khớp backup (map chỉ thay placeholder trong bracket) — re-apply group-map lên backup == body trong DB
+  PASS trích 333 lượt / 53 nguồn (282 tái dùng + 51 mới) — 333 lượt / 53 nguồn
+  PASS 0 trích treo (đối chiếu refs 143)
+  PASS 0 trích ngoài [1]-[143]
+  PASS 51 lượt trích mới [126]-[143] — 51 lượt
+  PASS đủ 18 nguồn mới [126]-[143]
+  PASS thứ tự xuất hiện đầu [126]→[143] tăng dần — 126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143
+  lượt/nguồn mới: {"126":3,"127":2,"128":1,"129":7,"130":3,"131":3,"132":1,"133":2,"134":1,"135":1,"136":1,"137":3,"138":2,"139":4,"140":1,"141":11,"142":2,"143":3}
+  PASS lượt từng nguồn khớp precheck
+  PASS [141] ESSI nhiều lượt nhất (2 bài b10[6]=b12[1] chung 1 số — 11 lượt) — 11 lượt
+  PASS [129] LATS nhì (7 lượt) — 7 lượt
+  PASS tổng lượt 18 nguồn = 51 (bảo toàn 100% placeholder)
+  PASS [126] lần đầu nằm trong §7.1 (đúng vị trí nhà mapping) — @2226
+  PASS [127] lần đầu nằm trong §7.2 (đúng vị trí nhà mapping) — @6599
+  PASS [129] lần đầu nằm trong §7.6 (đúng vị trí nhà mapping) — @19984
+  PASS [136] lần đầu nằm trong §7.9 (đúng vị trí nhà mapping) — @31414
+  PASS [137] lần đầu nằm trong §7.10 (đúng vị trí nhà mapping) — @36653
+  PASS [139] lần đầu nằm trong §7.11 (đúng vị trí nhà mapping) — @40369
+  PASS '40-60%' vẫn 6 string (5 claim + 1 ledger — map không đụng prose) — 6 string
+  PASS 2 dải ngưỡng không gộp: '0.7-0.8' đúng 1 (b10/[18]) · '0.7-0.9' đúng 1 (b12/[141])
+══ 4. TOÀN SÁCH — 0 trích treo + số từ 7 chương ══
+  PASS 0 trích treo toàn sách (7 body chương + preface)
+  PASS 10 section đúng bộ (preface + 7 body + references + appendix) — 10 section
+  PASS số từ 7 chương (order 0-6) đúng 7.184/6.357/11.321/12.346/21.020/20.443/6.421 — 7184/6357/11321/12346/21020/20443/6421
+  PASS preface nguyên vẹn 929 từ — 929 từ
+  PASS chapter #6 title khớp 'Routers' + order 6 — "Routers, Active Retrieval & Agentic RAG"
+══ 5. DIFF body trước/sau (backup body-before-map.md) ══
+  PASS diff: đúng 51 chỗ đổi — mỗi chỗ 1 placeholder — 51 chỗ
+  PASS diff: chỉ placeholder thành đúng số [125+n], 0 chỗ lạ — 51/51 khớp [125+n]
+══ 6. IDEMPOTENT — finalize lần 2 ══
+  PASS finalize lần 2 thoát 'ĐÃ GHI' (không ghi lại) — ĐÃ GHI đợt 3 rồi (body không còn {{ch7-n}}) — thoát idempotent, không ghi lại
+  PASS 3 section byte không đổi sau lần 2 (body + references + appendix)
+
+════ KẾT QUẢ: 58 PASS / 0 FAIL ════
