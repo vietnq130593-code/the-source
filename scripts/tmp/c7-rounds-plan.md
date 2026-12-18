@@ -354,7 +354,7 @@ bảng 2.3 (heading cụ thể chốt khi viết skeleton đợt 2 theo giọng 
 
 - [x] Đợt 1 — rà nguyên liệu + card 11 hệ + worklist gắn đích từ + ownership 2 cặp +
       quét cross-chapter (chưa ghi DB)
-- [ ] Đợt 2 — body 12 mục theo card, 5.500–6.500
+- [x] Đợt 2 — body 12 mục theo card, 5.500–6.500
 - [ ] Đợt 3 — dồn [126]+ một lần, verify đánh số
 - [ ] Đợt 4 — rà biên tập viên + numcheck + card-check vòng 1 + audit ownership
 - [ ] Đợt 5 — mở rộng 1: cụm Routing +3.000–3.400

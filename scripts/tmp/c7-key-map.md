@@ -119,3 +119,128 @@ ch6 §6.10 + ch6 §6.5 stopping-point.
 - Ghi DB: `c7-r1-draft.md` → `c7-r1-finalize.mjs` guard idempotent + backup + rollback (khuôn
   c6-r1); verify `c7-r1-verify.mjs` (khuôn c6-r1: cấu trúc + trích + probes 11 hệ + phụ hệ +
   chống lặp số kép + ownership probes).
+
+---
+
+## ĐỢT 2 (18/12/2026) — body 12 mục §7.1–§7.12 ghi DB (c7-r1-finalize.mjs · verify 116 PASS / 0 FAIL)
+
+Body:ch7 = **6.421 từ** (band đợt 2 5.500–6.500 · floor worklist 5.480–6.090 — vượt floor vì 131 ô F
+baseline đủ sâu mọi hệ + 7 phụ hệ tầng đoạn; nội dung quyết định trong band; đích cuối vẫn bảng 2.3,
+đợt 5–10 mở rộng từ actual). Chapter #6 "Routers, Active Retrieval & Agentic RAG" nguyên vẹn;
+References/Appendix KHÔNG đụng (refs vẫn 125). Section body:ch7 tạo MỚI (upsert — trước đợt 2 = 0 từ).
+
+### Sản phẩm đợt 2
+| tư liệu | nội dung |
+|---|---|
+| `c7-r1-part1..4.md` → `c7-r1-draft.md` | part1 intro+§7.1–§7.3 · part2 §7.4–§7.6 · part3 §7.7–§7.9 · part4 §7.10–§7.12 — body 12 mục viết THEO card: intro KHÔNG heading "The One-Size-Fits-All Problem" đón 3 mầm hẹn · 1 artifact thật (b12 ô 6 công thức fenced `similarity = (A · B) / (||A|| × ||B||)`) · English toàn văn · 0 ký tự Việt/CJK · 0 heading ### · 12 heading `## 7.N` đúng thứ tự |
+| `c7-r1-finalize.mjs` (khuôn c6-r1) | guard: cấu trúc 12 mục + placeholder 1..18 first-appearance + 0 Việt/CJK + band 5.500–6.500 + trích không treo/không vượt [125] + idempotent 3 nhánh (byte-khớp → thoát; đã ghi LỆCH draft → cảnh báo ghi bản sửa; >0 từ thiếu §7.12 → dừng điều tra) + backup `c7-r1-body-backup.md` (0 từ) + upsert MỘT section body:ch7 + verify sau ghi (byte-khớp ĐÚNG) + chapter title /Routers/ order 6 |
+| `c7-r1-verify.mjs` → `c7-r1-verify-output.txt` | **116 PASS / 0 FAIL**: DB byte-khớp + 13 mục trong dung sai skeleton ±15% + cấu trúc + **131 ô F đủ baseline (probe từng ô từng hệ)** + 7 phụ hệ đúng mục + ownership 3 điểm + 3 mầm hẹn mỗi mầm 1 lần + trích (282 lượt tái dùng 35 nguồn ≤[125] · 0 treo · placeholder 51 lượt/18 nguồn first-appearance) + 9 điểm map đặc biệt + số kép (40-60% 5 claim · 20-30% 3 claim · 2 con 35% · 2 dải 0.7-x · FLARE 2 tên mở rộng) + 20 tên 0-bằng-chứng 0 name-drop + DB nguyên vẹn (refs 125 · body 6 chương 7.184/6.357/11.321/12.346/21.020/20.443) + idempotent lần 2 + **0 shingle 10-từ §7.4↔§7.5 + 0 shingle 2 mảng b10/b12 §7.11** |
+
+### Phân bố actual từng mục (từ · lượt trích — verify dùng cả từ heading, ±15% dung sai)
+| mục | skeleton đợt 2 | actual | ghi chú |
+|---|---|---|---|
+| intro | 260–290 | **274** · 0 trích | 3 mầm hẹn đúng 1 lần mỗi mầm |
+| §7.1 | 400–450 | **514** · 40 | +14% — 12 ô F + mảng emerging/applications dày |
+| §7.2 | 250–280 | **321** · 25 | +15% — 11 ô F + phụ hệ threshold determinants 3 yếu tố |
+| §7.3 | 310–350 | **401** · 21 | +15% — 14 ô F (đầy nhất chương) |
+| §7.4 | 490–540 | **586** · 31 | +9% — 12 ô F + IRCoT baseline + budget control |
+| §7.5 | 690–760 | **760** · 45 | trong range — 12 ô F + mọi mảng so sánh + token-level |
+| §7.6 | 420–470 | **421** · 20 | trong range — 12 ô F + pause-resume pattern |
+| §7.7 | 400–440 | **503** · 38 | +14% — 12 ô F + measuring complexity |
+| §7.8 | 440–490 | **536** · 18 | +9% — 11 ô F card cặp |
+| §7.9 | 320–350 | **350** · 24 | trong range — 9 ô F + subgraph tầng đoạn |
+| §7.10 | 680–750 | **764** · 31 | +2% — 13 ô F + orchestration + planning |
+| §7.11 | 600–670 | **730** · 40 | +9% — 13 ô F + 2 mảng b10/b12 + công thức + threshold-opt |
+| §7.12 | 220–250 | **261** · 0 | +4% — chốt + transition ch8, tổng hợp không trích mới |
+| | | **6.421** | band 5.500–6.500 ĐẠT |
+
+### MAPPING {{ch7-n}} → nguồn gốc (18 nguồn MỚI — đợt 3 map [126]+ MỘT lần THEO ĐÚNG THỨ TỰ NÀY)
+| placeholder | nguồn gốc | nhà tự nhiên trong body | ghi chú |
+|---|---|---|---|
+| {{ch7-1}} | b2[13] Autonomous-Agents-TCS | §7.1 error 3-5× + power-law + self-improving | |
+| {{ch7-2}} | b5[8] Self-Verification-Limits | §7.2 drift probability + open-ended | |
+| {{ch7-3}} | b5[7] Agentic-Workflows-Robotic | §7.2 propagate errors false reliability | |
+| {{ch7-4}} | b8[1] LATS | §7.6 architecture + statistically significant | |
+| {{ch7-5}} | b1[6]=b8[5] Inner Monologue | §7.6 finer granularity + §7.10 planning | **2 bài chung 1 số** — 0 name-drop (chỉ trích thuần) |
+| {{ch7-6}} | b8[3] DeepStress | §7.6 mid-chain recovery + overhead | |
+| {{ch7-7}} | b8[2] RAP-world-model | §7.6 benchmarks math+planning | |
+| {{ch7-8}} | b8[4] Monte-Carlo-Planning | §7.6 generalizability + efficiency future | |
+| {{ch7-9}} | b8[8] Memory-Management | §7.6 search bias | |
+| {{ch7-10}} | b8[6] NavGPT | §7.6 multimodal future | |
+| {{ch7-11}} | b4[9] SG2 | §7.9 scene-graph multi-agent modules | 0 name-drop |
+| {{ch7-12}} | b1[4] LRPLAN | §7.10 single-agent + budget-constrained | 0 name-drop |
+| {{ch7-13}} | b1[7] Theory-of-Mind | §7.10 multi-agent role allocation | 0 name-drop |
+| {{ch7-14}} | b10[10]=b12[4] BitDecoding-FP4 | §7.11 KV quantization (được phép nêu tên) | **2 bài chung 1 số** |
+| {{ch7-15}} | b10[7] QuantStream3D | §7.11 geometry-aligned quantization | được phép nêu tên |
+| {{ch7-16}} | b10[6]=b12[1] ESSI | §7.11 dynamic thresholds + matching + SAE | **2 bài chung 1 số** — được phép nêu tên |
+| {{ch7-17}} | b12[2] → GPTCache (content-map) | §7.11 "up to 40-60% high query similarity" | **LƯU Ý ĐỢT 3**: nhãn b10[4] là GPTCache nhưng câu b10[4] ("Modular benchmarks like mmRAG... properly calibrated") map theo nội dung → [18]; GPTCache thực enters qua b12[2] ("Quantitative studies... up to 40-60%... [2]" — nhãn MemOnce, map theo nội dung GPTCache); 0 name-drop |
+| {{ch7-18}} | b12[5] Evolving-Infra | §7.11 dynamic adjustment + agent-adaptive serving | 0 name-drop |
+
+**Ứng viên MỚI KHÔNG dùng đợt 2 (refs-only trong nguyên liệu — cấm trích treo; đợt 3 KHÔNG đánh số,
+để dành 衜 dự trữ nếu đợt 5–10/11b cần):** b3[8] Time-Varying-Graph · b3[9] Hierarchical-Agentic
+(0 trích body b3 — dự trữ cụm 2) · b9[6] Evidence-Governed (0 trích body b9 — dự trữ cụm 4) ·
+b5[4] What-Must-a-Model-Tell → [121] tái dùng nếu dùng (0 trích body b5).
+
+### Tái dùng [1]–[125] (282 lượt / 35 nguồn — giữ số thật trong body)
+[1] ICEI · [3] Simple-Is-Effective · [4] StructuGraphRAG · [5] CommunityKG-RAG · [6] STAR-RAG ·
+[8] enterprise-KG · [9] SimGRAG · [12] ToG2.0 · [13] TruthfulRAG · [14] TRIO · [15] mKG-RAG ·
+[16] Agentic-AI-Architectures · [18] mmRAG · [20] Incentivizing-Self-Learning · [21] Read-Less ·
+[22] CobbleAI · [23] MemOnce · [24] Survey-of-Agentic-Reasoning · [28] Temporal-Causal ·
+[29] Beyond-Leaderboard · [37] FRAG · [39] ReCAP · [40] KA-RAG · [41] KG-Anchored · [44] IoT ·
+[61] Talk2Doc · [65] SkinMind · [75] ToR-RAG · [81] Multi-Armed-Bandit · [83] Topology-Hub-OT ·
+[84] MegaRAG · [95] Embodied-Harness · [97] Tutoring · [108] Best-Practices-KG · [115] Telecom.
+
+Điểm map đặc biệt đã verify đúng chỗ: TRIO [14] §7.1 (b2[1]) + §7.9 (b4[8]) · b1[1]→[21] §7.10 ·
+b6[3]→[75] §7.3 · b10[4]→[18] §7.11 · MemOnce [23] §7.2+§7.11 (b5[2]/b10[8]/b12[2,3]) ·
+Simple-Is-Effective [3] 6 mục (b2[6]/b3[2]/b4[2,3]/b5[10]/b7[2,3]/b11[4]) · b12 trích "[8]" → [5]
+CommunityKG-RAG §7.11 (refs b12 thiếu entry [8] — map theo title, verify probe "community
+structures to refine similarity assessments [5]") · MegaRAG [84] §7.9 (1 câu name-evidence) ·
+**b2[8] → [41] KG-Anchored** (b2 refs thiếu entry [7]/[8]; [8] map theo title KG-Anchored power
+system documents — dùng cho cả "power systems" §7.1 domain + "topic modelling anchored on a
+knowledge graph" §7.1 emerging).
+
+### OWNERSHIP 3 ĐIỂM — trạng thái sau đợt 2 (verify probe từng điểm)
+1. **Cặp FLARE b3/b7 GIỮ**: §7.4 card chính (IRCoT baseline N-ops + 40-60% ops [12] + 2-5% +
+   $0.10/$1.00/10-ops [37] + $200-300K [12]) — 0 "DRAGIN", 0 "Forward-Looking", "token-level"
+   đúng 1 (liệt kê chỉ báo) + 1 câu tham chiếu ngắn "the one Section 7.5 takes up in depth";
+   §7.5 sở hữu DRAGIN card + MỌI so sánh (scope/granularity/computational/knowledge-types +
+   "neither approach wins outright") + token-level sâu (b7 "Forward-Looking Active Retrieval" —
+   khác b3 "Retrieve After Reasoning", giữ nguyên văn từng nguồn) + cost b7 (+40-60%/+20-30%/30%
+   hybrid chỉ §7.5); **0 shingle 10-từ §7.4↔§7.5**.
+2. **Cặp caching b10/b12 GIỮ**: §7.11 hợp nhất 2 mảng phân rõ — b10 trước (định lượng: sweet spot
+   0.7-0.8 [18] + 40-60% calibrated [18] + memory + protocols), b12 sau (matching: vector + công
+   thức cosine artifact + SAE; precision: 0.7-0.9 + off-topic/false-positives; implementation:
+   overhead + KV-quantization + agent-adaptive); 2 con 40-60% đúng 2 nguồn riêng ([18] vs
+   {{ch7-17}} GPTCache); 2 dải 0.7-x không gộp; **0 shingle 10-từ giữa 2 mảng**.
+3. **ReSearch GIỮ**: literal "ReSearch" = 0 toàn body; mảng research-read-synthesis/sparse
+   reading sâu duy nhất §7.10 (1 cụm "research-read-synthesis"); các mục khác 0 cơ chế lặp;
+   0 name-drop 20 tên 0-bằng-chứng (PseudoAct/GPTCache/ToR-RAG/Inner Monologue/LATS/NavGPT/
+   DeepStress/RAP/Monte-Carlo/SG2/LRPLAN/Theory-of-Mind/Evolving-Infra/Self-Verification-Limits/
+   Autonomous-Agents-TCS/Agentic-Workflows-Robotic — chỉ trích thuần placeholder).
+
+### 3 MẦM HẸN intro (mỗi mầm đúng 1 lần — verify probe)
+1. ch0 §1.8 intervention map: "routers, active retrieval, and agentic control" ✓
+2. ch6 §6.10 handoff: "from correcting retrieval to deciding retrieval" ✓
+3. ch6 §6.5 stopping point: "how much retrieval to attempt before the loop even starts is a
+   routing question" ✓ (diễn lại bằng từ khác để tránh shingle chéo ch6 — 7 từ chung < 10)
+§7.12 transition ch8 đúng 1 hướng: "Chapter 8's opening material: measuring RAG" ✓
+
+### Số kép + số đặc thù đã khóa đợt 2 (numcheck đợt 4 đối chiếu lại)
+- "40-60%" 6 lần string = 5 claim (§7.1 latency [14] · §7.4 ops [12] · §7.5 gen-time [12] ·
+  §7.11 calibrated [18] + §7.11 high-similarity {{ch7-17}}) + 1 ledger re-quote §7.12 (không trích
+  mới); §7.4 dòng "resources" viết "40 to 60 percent" để giữ 1 string/claim.
+- "20-30%" đúng 3 (§7.1 [14] · §7.3 [75,13] · §7.5 [3]) · 2 con 35% (enterprise [8] vs IoT [44])
+  mỗi con 1 lần · dải 0.7-0.8 đúng 1 + 0.7-0.9 đúng 1 · 3-5 times §7.1 + ledger §7.12 ·
+  CobbleAI 40% [22] + adaptive 40% [6] khác nguồn · §7.10 60-70%/70%/60% [21] — 0 lặp ch3
+  (50-60%/90%/50-70%) + 0 lặp ch6 ("token savings").
+
+### Đợt kế (3): dồn 18 placeholder → [126]+ MỘT lần
+- Input: bảng mapping trên + `c7-r0-refs.txt` (gộp trùng title/DOI; Inner Monologue 2 bài 1 số ·
+  BitDecoding-FP4 2 bài 1 số · ESSI 2 bài 1 số; khớp first-appearance → đánh [126]…[143] liên tục)
+  — khuôn c6-r2/c5-r2-finalize.
+- Đồng bộ References + Appendix ch7 + body trong MỘT lần ghi; verify đánh số liên tục toàn sách
+  [1]–[143], 0 trích treo, chú giải khớp, first-appearance đúng.
+- Sau đợt 3: đợt 4 rà biên tập viên (chuẩn đối chiếu = đích bảng 2.3 từng mục) + numcheck +
+  card-check vòng 1 + **audit ownership 3 điểm** (verify đợt 2 đã đặt probe sẵn) + transition audit.
+- Lưu ý đợt 3: 4 ứng viên refs-only (b3[8] · b3[9] · b9[6] · b5[4]→[121]) KHÔNG đánh số — chờ
+  đợt mở rộng/衜 có nhà tự nhiên mới vào.

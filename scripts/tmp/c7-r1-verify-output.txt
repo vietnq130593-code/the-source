@@ -1,0 +1,118 @@
+PASS — body:ch7 = draft byte-khớp
+PASS — tổng từ 6421 trong band 5.500-6.500
+PASS — §7.1 514 từ trong dung sai skeleton ±15%
+PASS — §7.2 321 từ trong dung sai skeleton ±15%
+PASS — §7.3 401 từ trong dung sai skeleton ±15%
+PASS — §7.4 586 từ trong dung sai skeleton ±15%
+PASS — §7.5 760 từ trong dung sai skeleton ±15%
+PASS — §7.6 421 từ trong dung sai skeleton ±15%
+PASS — §7.7 503 từ trong dung sai skeleton ±15%
+PASS — §7.8 536 từ trong dung sai skeleton ±15%
+PASS — §7.9 350 từ trong dung sai skeleton ±15%
+PASS — §7.10 764 từ trong dung sai skeleton ±15%
+PASS — §7.11 730 từ trong dung sai skeleton ±15%
+PASS — §7.12 261 từ trong dung sai skeleton ±15%
+PASS — intro 274 từ trong 260-290
+PASS — intro KHÔNG heading (mở chương văn xuôi)
+PASS — 12 heading ## 7.1→7.12 đúng thứ tự
+PASS — 0 heading ### (chuẩn body sách)
+PASS — 0 ký tự Việt/CJK
+PASS — mở chương 'The One-Size-Fits-All Problem': one-size-fits-all có mặt
+PASS — §7.1 Question-Complexity-Router: 13/13 ô/khối baseline
+PASS — §7.2 Self-Route: 12/12 ô/khối baseline
+PASS — §7.3 StructRAG: 14/14 ô/khối baseline
+PASS — §7.4 FLARE (card chính b3): 15/15 ô/khối baseline
+PASS — §7.5 DRAGIN (card chính + so sánh + token-level): 14/14 ô/khối baseline
+PASS — §7.6 Search-o1: 14/14 ô/khối baseline
+PASS — §7.7 Adaptive-Retrieval-Depth: 14/14 ô/khối baseline
+PASS — §7.8 Self-Ask-vs-ReAct (card cặp): 13/13 ô/khối baseline
+PASS — §7.9 Agentic-Retrieval-Frameworks: 11/11 ô/khối baseline
+PASS — §7.10 ReSearch/Sparse-Reading (card chính deep research — KHÔNG name-drop): 16/16 ô/khối baseline
+PASS — §7.11 Semantic-Caching (b10+b12 hợp nhất): 18/18 ô/khối baseline
+PASS — tổng ô F theo card = 131 (chuẩn 131)
+PASS — §7.1 probe ≥ 12 ô F (thực 13, gồm cả phụ hệ/mảng)
+PASS — §7.2 probe ≥ 11 ô F (thực 12, gồm cả phụ hệ/mảng)
+PASS — §7.3 probe ≥ 14 ô F (thực 14, gồm cả phụ hệ/mảng)
+PASS — §7.4 probe ≥ 12 ô F (thực 15, gồm cả phụ hệ/mảng)
+PASS — §7.5 probe ≥ 12 ô F (thực 14, gồm cả phụ hệ/mảng)
+PASS — §7.6 probe ≥ 12 ô F (thực 14, gồm cả phụ hệ/mảng)
+PASS — §7.7 probe ≥ 12 ô F (thực 14, gồm cả phụ hệ/mảng)
+PASS — §7.8 probe ≥ 11 ô F (thực 13, gồm cả phụ hệ/mảng)
+PASS — §7.9 probe ≥ 9 ô F (thực 11, gồm cả phụ hệ/mảng)
+PASS — §7.10 probe ≥ 13 ô F (thực 16, gồm cả phụ hệ/mảng)
+PASS — §7.11 probe ≥ 13 ô F (thực 18, gồm cả phụ hệ/mảng)
+PASS — §7.4 KHÔNG nhắc DRAGIN (so sánh thuộc §7.5)
+PASS — §7.4 KHÔNG dùng tên mở rộng b7 'Forward-Looking'
+PASS — §7.4 'token-level' đúng 1 lần (chỉ liệt kê chỉ báo)
+PASS — §7.4 tham chiếu ngắn về §7.5 đúng 1 câu
+PASS — §7.5 có tên mở rộng b7 'Forward-Looking Active Retrieval'
+PASS — §7.5 sở hữu token-level sâu (token by token + token-level)
+PASS — §7.4 KHÔNG lặp số cost b7 (không có 'generation time' + '20-30%')
+PASS — §7.5 KHÔNG lặp số cost b3 (không $0.10 / 2-5% / $200,000)
+PASS — 0 shingle 10-từ giữa §7.4 ↔ §7.5 (thực 0)
+PASS — §7.11 phần b10 (định lượng) có sweet spot 0.7-0.8 + calibrated
+PASS — §7.11 phần b12 (matching/precision) có công thức + dải 0.7-0.9
+PASS — §7.11 hai mảng phân rõ (b10 trước, b12 sau; 0.7-0.8 chỉ ở b10, 0.7-0.9 chỉ ở b12)
+PASS — 0 shingle 10-từ giữa 2 mảng b10/b12 trong §7.11 (thực 0)
+PASS — 'ReSearch' literal = 0 toàn body (dương tính giả đợt 1)
+PASS — 'research-read-synthesis' chỉ ở §7.10 (1 lần)
+PASS — mầm 1: ch0 §1.8 intervention map — 'routers, active retrieval, and agentic control'
+PASS — mầm 2: ch6 §6.10 handoff — 'from correcting retrieval to deciding retrieval'
+PASS — mầm 3: ch6 §6.5 stopping point — routing question
+PASS — intro 260-290 từ
+PASS — §7.12 transition ch8 đúng 1 hướng (measuring RAG ở §7.12)
+PASS — mọi trích ≤ 125 (không đụng [126]+)
+PASS — 0 trích treo (mọi [n] có entry trong references)
+PASS — placeholder {{ch7-n}} đủ 1..18 (18 nguồn, 51 lượt)
+PASS — placeholder đúng thứ tự first-appearance 1..18
+PASS — TRIO [14] ở §7.1 (b2[1]→[14])
+PASS — b1[1]→[21] ở §7.10 (60-70%/70%/60% kèm [21])
+PASS — b6[3]→[75] ở §7.3 (CEO trace + margins kèm [75])
+PASS — MemOnce [23] ở §7.11 (b12[2,3]→[23])
+PASS — Simple-is-Effective [3] tái dùng (≥3 mục)
+PASS — b12 '[8]'→[5] CommunityKG-RAG ở §7.11 (map theo title)
+PASS — MegaRAG [84] ở §7.9 (1-2 câu)
+PASS — b4[8]→[14] TRIO ở §7.9
+PASS — b10[4]→[18] mmRAG ở §7.11 (40-60% calibrated)
+PASS — '40-60%' §7.1 đúng 1 (latency no-retrieval [14])
+PASS — '40-60%' §7.4 đúng 1 (retrieval-ops so IRCoT [12]; resources viết '40 to 60 percent')
+PASS — '40-60%' §7.5 đúng 1 (DRAGIN gen-time [12])
+PASS — '40-60%' §7.11 đúng 2 — b10 calibrated [18] + b12 high-similarity (2 nguồn khác nhau)
+PASS — '20-30%' 3 claim ch7: §7.1 single-hop [14] · §7.3 margins [75,13] · §7.5 FLARE gen-time [3]
+PASS — b2 2 con 35% khác nhau mỗi con 1 lần (enterprise [8] vs IoT [44])
+PASS — 2 dải ngưỡng KHÔNG gộp: 0.7-0.8 đúng 1 (b10) · 0.7-0.9 đúng 1 (b12)
+PASS — FLARE 2 tên mở rộng đúng nguồn: 'Retrieve After Reasoning' §7.4 · 'Forward-Looking' §7.5
+PASS — ch3 §4.3 số liệu KHÔNG lặp (0.50-60%/90%/50-70%) + ch6 'token savings' KHÔNG dùng
+PASS — "PseudoAct" 0 name-drop
+PASS — "GPTCache" 0 name-drop
+PASS — "ToR-RAG" 0 name-drop
+PASS — "RouteLLM" 0 name-drop
+PASS — "Search-R1" 0 name-drop
+PASS — "DeepResearcher" 0 name-drop
+PASS — "Reflexion" 0 name-drop
+PASS — "LangGraph" 0 name-drop
+PASS — "LangChain" 0 name-drop
+PASS — "Self-RAG" 0 name-drop
+PASS — "CoVe" 0 name-drop
+PASS — "Adaptive-RAG" 0 name-drop
+PASS — "MIRIX" 0 name-drop
+PASS — "MemFolder" 0 name-drop
+PASS — "HiVe-Mem" 0 name-drop
+PASS — "Inner Monologue" 0 name-drop
+PASS — "RAG-Fusion" 0 name-drop
+PASS — "KAPING" 0 name-drop
+PASS — "SubgraphRAG" 0 name-drop
+PASS — "GNN-RAG" 0 name-drop
+PASS — References 125 mục liên tục [1]-[125]
+PASS — body ch0 "The RAG Evolution Map" nguyên vẹn 7184 từ
+PASS — body ch1 "Query Transformation — Fixing " nguyên vẹn 6357 từ
+PASS — body ch2 "Fusion & Rerank — Merging Retr" nguyên vẹn 11321 từ
+PASS — body ch3 "Retrieval Units & Contextual E" nguyên vẹn 12346 từ
+PASS — body ch4 "Summary Trees & Knowledge Grap" nguyên vẹn 21020 từ
+PASS — body ch5 "Self-Reflection & Retrieval Er" nguyên vẹn 20443 từ
+PASS — chapter #6 title khớp 'Routers' + order 6
+PASS — 10 section đúng bộ (preface + 7 body + references + appendix), không section nào khác bị đổi
+PASS — finalize lần 2 thoát idempotent (không ghi lại)
+PASS — body byte không đổi sau lần 2
+
+══ KẾT QUẢ: 116 PASS / 0 FAIL ══
