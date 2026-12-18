@@ -359,7 +359,8 @@ bảng 2.3 (heading cụ thể chốt khi viết skeleton đợt 2 theo giọng 
 - [x] Đợt 4 — rà biên tập viên + numcheck + card-check vòng 1 + audit ownership
 - [x] Đợt 5 — mở rộng 1: cụm Routing +3.000–3.400 (thực hiện 20 khối: +3.134 · §7.1 1.833 ·
       §7.2 1.120 · §7.3 1.418 · body 9.558 · verify 112 PASS/0 FAIL)
-- [ ] Đợt 6 — mở rộng 2: cụm mid-chain FLARE + Search-o1 +3.000–3.400
+- [x] Đợt 6 — mở rộng 2: cụm mid-chain FLARE + Search-o1 +3.000–3.400 (thực hiện 13 khối: +3.262 ·
+      §7.4 2.318 · §7.6 1.951 · body 12.820 · verify 128 PASS/0 FAIL)
 - [ ] Đợt 7 — mở rộng 3: cụm DRAGIN (bài lớn nhất) +2.500–2.800
 - [ ] Đợt 8 — mở rộng 4: cụm agentic decomposition +2.500–2.900
 - [ ] Đợt 9 — mở rộng 5: cụm deep research sparse reading +2.500–2.800

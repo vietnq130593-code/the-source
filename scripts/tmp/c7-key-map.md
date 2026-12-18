@@ -447,3 +447,68 @@ References **143 nguyên vẹn byte** · appendix **7 khối nguyên vẹn** · 
 đích từng mục bảng 2.3: §7.4 586→2.200–2.350 · §7.6 504→1.900–2.000). Ownership cặp FLARE: §7.4
 chỉ mảng card chính b3 (baseline IRCoT + cost + budget control), KHÔNG đụng mảng so sánh +
 token-level confidence của b7 (§7.5 sở hữu, đợt 7). Sau đợt 6 body kỳ vọng ~12.550–12.850.
+
+## ĐỢT 6 (18/12/2026) — mở rộng 2: cụm mid-chain §7.4 FLARE (b3) + §7.6 Search-o1 (b8) (c7-r5-finalize.mjs · verify 128 PASS / 0 FAIL)
+
+TB lệnh "Tiến hành đợt 6". 13 khối worklist cụm 2 (C1.1–C1.8 §7.4 + E1.1–E1.5 §7.6 · core cụm
+4.418) triển khai theo cột claim + cột trích từng khối; splice HAI VÙNG (§7.4 thay · §7.5 NGUYÊN
+VĂN chen giữa · §7.6 thay — head/§7.5/tail byte-identical); khuôn đợt 5 c7-r4-*. Kết quả band:
+
+| mục | trước → sau | band CỨNG | khối (per-block thực) |
+|---|---|---|---|
+| §7.4 FLARE Retrieval After Reasoning | 586 → **2.318** | 2.200–2.350 | 8 khối: 285/277/299/288/295/286/280/302 |
+| §7.6 Search-o1 Interrupting the Chain | 421 → **1.951** | 1.900–2.000 | 5 khối: 391/404/377/396/377 |
+
+Delta cụm **+3.262** (band +3.000–3.400) · body **9.558 → 12.820** (kỳ vọng 12.550–12.950 · băng
+kế hoạch 11.500–13.300). Trích vùng 51 → **155 lượt (+104)**: §7.4 92 lượt/3 nguồn · §7.6 63/8 —
+toàn body **459 → 563 lượt / 53 nguồn** (0 nguồn mới, 0 renumber; refs [1]–[143] + appendix
+BYTE-IDENTICAL cấu trúc đợt 3). 0 bracket [136]+ trong vùng; first-appearance [126]–[143] BẤT
+BIẾN monotonic toàn body: [129]–[135] first ĐỀU @§7.6 đúng thứ tự tăng dần, lượt [129] 7→22 ·
+[130] 3→7 (gồm §7.10 ×1 giữ) · [131] 3→11 · [132] 1→3 · [133] 2→6 · [134] 1→3 · [135] 1→2 ·
+[126]–[128] giữ 10/4/3 · [136]–[143] giữ nguyên ±0 (first @§7.9/§7.10/§7.11 không đổi mục).
+
+### Sản phẩm đợt 6
+| tư liệu | nội dung |
+|---|---|
+| `c7-r5-dump.mjs` → `c7-r5-body.md` + `c7-r5-cur-s74/75/76.md` | dump baseline body 9.558 từ + snapshot 3 mục (586/760/421) — §7.5 tham chiếu ownership, KHÔNG đụng |
+| `c7-r5-draft.md` | vùng mở rộng 2 mục (13 khối theo worklist, 32 câu skeleton đan quanh prose mới; §7.5 không nằm trong draft) |
+| `c7-r5-draftcheck.cjs` | pre-check draft trước splice (2 heading đúng tên + pool + band + claims 13/13 + ownership + 衜 + skeleton 32/32 + shingle 3 cặp) |
+| `c7-r5-finalize.mjs` | guard idempotent (lần 2 thoát 'ĐÃ MỞ RỘNG', byte không đổi) + backup `c7-r5-backups/body-before-expand.md` (9.558 từ) + splice 2 VÙNG (head + draft§7.4 + §7.5 DB nguyên văn + draft§7.6 + tail) + verify-sau-ghi byte-khớp |
+| `c7-r5-verify.mjs` → `c7-r5-verify-output.txt` | **128 PASS / 0 FAIL** (14 nhóm: cấu trúc · vùng không đụng head/§7.5/tail/refs/appendix byte-identical · band per-section CỨNG + per-block ±10% · pool + 0 treo · first-appearance · skeleton 32 + 14 anchor · claims + số vùng · name-drop + giữ mức · 衜 · shingle 6 chương cũ + §7.1–§7.3 + §7.5 + §7.7–§7.12 + nội bộ 3 cặp · 0 Việt/CJK · toàn sách (refs 143 + 7 chương + preface + byte-stable 6 chương cũ) · idempotent · trích delta) |
+| `c7-r5-numcheck.mjs` → `c7-r5-number-raw.txt` | **9/9 số** vùng thấy nguyên văn b3 (chuẩn hoá dash/comma; lọc heading/crossref "Section 7.5"/tên "Search-o1") + **10/10 probe số card cụm 2** (40-60% ops · 2-5% · 40-to-60-percent dạng chữ · $0.10 ×2 · $1.00 · ten-retrievals dạng chữ · one-million/five-million dạng chữ · $200,000-$300,000 · N-steps) + **§7.6 = 0 con số dữ liệu** (b8 không có số trong body — giữ đúng mức "không có số %") |
+
+### Ghi chú kỹ thuật đợt 6
+1. **Thứ tự khối §7.4 theo skeleton (quy tắc đợt 5 ghi chú 2 — anchor 1 câu + vị trí tăng dần
+   thắng thứ tự liệt kê worklist):** C1.7 comparative (câu "Aggregated, the arithmetic turns
+   vivid") đặt SAU C1.4 TRƯỚC C1.5/C1.6 vì câu skeleton neo trước câu quality; 8 khối đủ nội
+   dung worklist, chỉ hoán vị vị trí theo skeleton. §7.6 khối theo đúng worklist (E1.4/E1.5 tách
+   từ 1 đoạn skeleton cũ — objections trước, forward work sau).
+2. **Ownership cặp FLARE GIỮ (audit bắt buộc):** §7.4 chỉ mảng card chính b3 — 0 DRAGIN · 0
+   Forward-Looking · "token-level" đúng 1 (liệt kê chỉ báo) · tham chiếu ngắn "Section 7.5" đúng
+   1 câu; §7.5 byte-identical 760 từ giữa 2 vùng splice; **0 shingle §7.4↔§7.5**. Cost b3
+   (40-60% ops · 2-5% · $0.10/$1.00/10-ops · $200-300K) chỉ ở §7.4; cost b7 (+40-60% gen-time ·
+   +20-30% gen-time · 30% hybrid) giữ nguyên §7.5, 0 lặp.
+3. 衜 cụm 2 KHÔNG TIÊU — 3 chủ đề giữ mức câu cho đợt 11b: (1) b3[8] Time-Varying-Graph
+   risk-constrained repair — 0 từ khoá (time-varying/risk-constrained/operational graph/repair);
+   (2) b3[9] Hierarchical-Agentic task planning — 0 'hierarchical'; (3) b8[2] world-model
+   planning — [132] chỉ dùng góc benchmark math+planning, 0 'world model'. Cả 3 chờ nhà tự
+   nhiên 11b (b3[8]/b3[9] vẫn refs-only chưa đánh số).
+4. 32/32 câu skeleton đợt 2–4 nguyên văn + thứ tự tương đối giữ; per-block ±10% ước thiết kế
+   (275–293 → 247–323 · 380–399 → 342–439) — khối §7.6 #2 = 404 hơi vượt ước 399 nhưng trong
+   băng ±10% (khuôn đợt 5: "mọi khối trong băng mở rộng của giới hạn").
+5. Shingle 0 toàn diện: vùng mới ↔ 6 chương cũ từng chương + §7.1–§7.3 (đợt 5) + §7.5 (ownership)
+   + §7.7–§7.12 + nội bộ 3 cặp (§7.4↔§7.5 · §7.6↔§7.5 · §7.4↔§7.6).
+6. Giữ mức tên: FLARE §7.4 7 lượt (6 skeleton + 1 prose mới) · IRCoT §7.4 10 (8 skeleton + 2) ·
+   Search-o1 §7.6 giữ 3 (0 name thêm — [129] trích thuần) · intro roadmap (FLARE/DRAGIN/Search-o1
+   mỗi mục 1 câu đợt 2) + ledger §7.12 KHÔNG đụng.
+
+### Trạng thái toàn sách sau đợt 6
+References **143 nguyên vẹn byte** · appendix **7 khối nguyên vẹn** · body 7 chương
+**7.184/6.357/11.321/12.346/21.020/20.443/12.820** + preface 929 · **0 trích treo toàn sách**
+(143 nguồn dùng) · 6 chương cũ byte-stable (50036/42782/73682/82425/143222/138387 chars).
+
+**Sau đợt 6 → đợt 7:** mở rộng cụm 3 DRAGIN §7.5 (b7 — bài lớn nhất chương, core 3.403), đích
+**+2.500–2.800** (band trần 3.500/đợt; 6 khối worklist; đích bảng 2.3: §7.5 760 → 3.100–3.300).
+§7.5 sở hữu DRAGIN card chính + MỌI mảng so sánh DRAGIN-vs-FLARE + FLARE token-level confidence
+sâu đúng 1 lần + cost b7 (+40-60%/+20-30% gen-time · 30% hybrid) — hiện đã có 760 từ skeleton,
+mở rộng trên nền đó. Sau đợt 7 body kỳ vọng ~15.400–15.700.
