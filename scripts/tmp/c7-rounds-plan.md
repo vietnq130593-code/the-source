@@ -352,7 +352,7 @@ bảng 2.3 (heading cụ thể chốt khi viết skeleton đợt 2 theo giọng 
 
 ## 8. CHECKLIST THEO DÕI
 
-- [ ] Đợt 1 — rà nguyên liệu + card 11 hệ + worklist gắn đích từ + ownership 2 cặp +
+- [x] Đợt 1 — rà nguyên liệu + card 11 hệ + worklist gắn đích từ + ownership 2 cặp +
       quét cross-chapter (chưa ghi DB)
 - [ ] Đợt 2 — body 12 mục theo card, 5.500–6.500
 - [ ] Đợt 3 — dồn [126]+ một lần, verify đánh số

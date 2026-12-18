@@ -1,0 +1,130 @@
+════ ĐỢT 1 CH7 — VERIFY (dump ±0 · card 11×15 · worklist đích · ownership · cross-chapter · 0-ghi-DB) ════
+── 1. Dump 12 bài ±0 + refs sách + edited chapters ──
+PASS file c7-r0-bodies.txt tồn tại
+PASS file c7-r0-structure.txt tồn tại
+PASS file c7-r0-refs.txt tồn tại
+PASS file c7-r0-edited-chapters.txt tồn tại
+PASS file c7-r0-crosschapter.txt tồn tại
+PASS file c7-r0-worklist.md tồn tại
+PASS file c7-key-map.md tồn tại
+PASS dump đủ 12 bài đúng thứ tự 1–12 — [1,2,3,4,5,6,7,8,9,10,11,12]
+PASS 12 bài khớp c7-plan-measure.txt (title + core/toàn) — 12/12
+PASS DB đọc lại: đủ 12 bài gốc — 12
+PASS DB: 12 bài title + core + toàn bộ ±0 từng bài — 12/12
+PASS DB: tổng core 24.364 ±0 — 24364
+PASS DB: tổng toàn bộ 31.520 ±0 — 31520
+PASS DB: duy nhất toàn bài (thước kế hoạch) 108 ±0 — 108
+PASS bodies.txt: 12 tag CORE/TOÀN BỘ ghi ±0 — 12/12
+PASS References sách 125 mục (dump + DB) — dump 125 · DB 125
+PASS edited-chapters: đủ 6 chương order 0–5 — [[0,7184],[1,6357],[2,11321],[3,12346],[4,21020],[5,20443]]
+── 2. Structure heading con ──
+PASS structure: 12 bài có block header — 12
+PASS structure: heading con từng bài = 10·9·8·5·5·6·6·5·5·6·5·6 — [10,9,8,5,5,6,6,5,5,6,5,6]
+PASS structure: tổng 76 heading con (kế hoạch ghi ~85 — lệch đã ghi chú) — 76
+PASS structure: số dòng heading từng bài khớp block header — 12/12
+PASS structure: dòng TỔNG ghi core 24364 + 108
+── 3. Card 11 hệ × 15 ô + 7 hệ phụ ──
+PASS cards-internal có phần CHƯƠNG 7 (APPEND cuối file)
+PASS bảng tóm tắt: 11 hàng hệ chính × 15 ô — 11 hàng
+PASS mỗi hàng đủ 15 ô F/N — 11/11
+PASS tổng ô F = 131 — 131
+PASS tổng ô N = 34 — 34
+PASS 131 + 34 = 165 = 11 hệ × 15 ô
+PASS 11 card chi tiết (#### 1..11) — 11
+PASS mỗi card chi tiết đủ 15 dòng ô — 11/11
+PASS mỗi card ô đánh số 1→15 đúng thứ tự — 11/11
+PASS mọi ô N ghi "nguồn không hỗ trợ" — 11/11
+PASS spot-check trích nguyên văn nằm trong DUMP (mỗi hệ ≥2) — 22/22
+PASS spot-check trích nguyên văn nằm trong CARD — 22/22
+PASS hệ phụ "IRCoT (baseline)" có mặt (bằng chứng + vị trí + mức)
+PASS hệ phụ "Subgraph retrieval strategies" có mặt (bằng chứng + vị trí + mức)
+PASS hệ phụ "Single-agent vs multi-agent orchestration" có mặt (bằng chứng + vị trí + mức)
+PASS hệ phụ "Threshold determinants" có mặt (bằng chứng + vị trí + mức)
+PASS hệ phụ "Pause-reason-search-resume pattern" có mặt (bằng chứng + vị trí + mức)
+PASS hệ phụ "Budget-controlled retrieval" có mặt (bằng chứng + vị trí + mức)
+PASS hệ phụ "Similarity-threshold optimization" có mặt (bằng chứng + vị trí + mức)
+PASS card Self-Ask-vs-ReAct là card cặp (khuôn GNN vs PPR)
+PASS card Semantic-Caching nuôi từ 2 bài (b10+b12)
+PASS 1 ô artifact thật: công thức cosine trong card
+PASS 4 ô F* văn xuôi đánh dấu — 4
+── 4. Ownership 3 điểm ──
+PASS quy tắc 1 (FLARE b3/b7) trong QUYẾT ĐỊNH
+PASS quy tắc 2 (caching b10/b12) trong QUYẾT ĐỊNH
+PASS quy tắc 3 (ReSearch xuyên chương) trong QUYẾT ĐỊNH
+PASS token-level confidence + so sánh DRAGIN-vs-FLARE về §7.5
+PASS số cost phân mảng: b3 ở §7.4 không lặp §7.5
+PASS heading-con ownership mapping có mặt
+PASS phân mảng heading: b7 3 heading → §7.5; b3 4 heading → §7.4
+PASS phân mảng b10/b12 heading → 2 phần §7.11
+PASS worklist: ownership 3 điểm ở header + từng cụm
+── 5. Worklist đích từ ──
+PASS worklist có bảng phân bổ (## 0.)
+PASS cụm ". CỤM 1"
+PASS cụm ". CỤM 2"
+PASS cụm ". CỤM 3"
+PASS cụm ". CỤM 4"
+PASS cụm ". CỤM 5"
+PASS cụm ". CỤM 6"
+PASS 6 cụm core: 4.602+4.418+3.403+3.707+3.330+4.904 — [4602,4418,3403,3707,3330,4904]
+PASS 6 cụm core cộng = 24.364 — 24364
+PASS bảng 0: đích 12 mục + intro khớp bảng 2.3 kế hoạch — 13/13
+PASS §7.1: block sum 1800–1890 trong band 1800–1900 — 9 khối
+PASS §7.2: block sum 1100–1190 trong band 1100–1200 — 5 khối
+PASS §7.3: block sum 1404–1494 trong band 1400–1500 — 6 khối
+PASS §7.4: block sum 2200–2344 trong band 2200–2350 — 8 khối
+PASS §7.6: block sum 1900–1995 trong band 1900–2000 — 5 khối
+PASS §7.5: block sum 3102–3294 trong band 3100–3300 — 6 khối
+PASS §7.8: block sum 2000–2095 trong band 2000–2100 — 5 khối
+PASS §7.9: block sum 1450–1545 trong band 1450–1550 — 5 khối
+PASS §7.10: block sum 3050–3240 trong band 3050–3250 — 10 khối
+PASS §7.7: block sum 1800–1895 trong band 1800–1900 — 5 khối
+PASS §7.11: block sum 2700–2892 trong band 2700–2900 — 12 khối
+PASS tổng block 11 mục + §7.12 = 23.056–24.524 (khớp band 23.050–24.600) — 22506+550 – 23874+650
+PASS tổng khối ### của 11 mục = 78 (map 76 heading + §7.12 chốt 2 khối) — 76 + 2 khối §7.12
+PASS §7.12: 2 khối chốt 275–325 → 550–650
+PASS 衜 dự trữ đủ 6 cụm — 7
+PASS phần skeleton đợt 2 có mặt
+PASS phần đợt 3 có mặt (108 → 15–25 nguồn [126]+)
+PASS phần đợt 4 có mặt (numcheck + card-check + audit + transition)
+PASS phần dự trữ 衜 cho đợt 11b
+── 6. Cross-chapter 11 hệ ──
+PASS crosschapter: bảng 11 hệ (11 dòng đánh số) — 11 hàng
+PASS entry hệ "Question-Complexity-Router"
+PASS entry hệ "Self-Route"
+PASS entry hệ "StructRAG"
+PASS entry hệ "FLARE"
+PASS entry hệ "DRAGIN"
+PASS entry hệ "Search-o1"
+PASS entry hệ "Adaptive-Retrieval-Depth"
+PASS entry hệ "Self-Ask-vs-ReAct"
+PASS entry hệ "Agentic-Retrieval-Frameworks"
+PASS entry hệ "ReSearch/Sparse-Reading"
+PASS entry hệ "Semantic-Caching"
+PASS quyết định khuôn GraphRAG: card chính ch7 + chỗ cũ giữ nguyên
+PASS khuôn mức: name-mention vs đoạn cơ chế ghi rõ
+PASS 3 mầm hẹn transition (ch0 §1.8 + ch6 §6.5 + ch6 §6.10)
+PASS 7 cờ shingle đợt 11 — 10
+── 7. DB nguyên vẹn ──
+PASS body:ch7 = 0 từ (đợt 1 KHÔNG ghi DB) — thực tế 0
+PASS body ch0 nguyên vẹn = 7184 từ — thực tế 7184
+PASS body ch1 nguyên vẹn = 6357 từ — thực tế 6357
+PASS body ch2 nguyên vẹn = 11321 từ — thực tế 11321
+PASS body ch3 nguyên vẹn = 12346 từ — thực tế 12346
+PASS body ch4 nguyên vẹn = 21020 từ — thực tế 21020
+PASS body ch5 nguyên vẹn = 20443 từ — thực tế 20443
+── 8. cards-internal ch0–ch6 nguyên vẹn ──
+PASS cards-internal: toàn bộ nội dung cũ (ch0–ch6, 620 dòng) là PREFIX nguyên vẹn — 621 dòng cũ
+PASS cards-internal: phần mới bắt đầu đúng sau block cũ + dấu ---
+PASS marker chương cũ không đổi: CHƯƠNG 5/6 + ĐỢT 7 HỆ + PHASE 7
+PASS marker ch5/ch6 giữ đúng số lượng (6 + 6 mục) — 6 + 6
+── 9. Checklist đợt 1 + key-map ──
+PASS c7-rounds-plan.md §8: ô Đợt 1 đã [x]
+PASS c7-rounds-plan.md §8: các đợt 2–12 chưa tick — 11
+PASS c7-key-map.md: header chapterId + order 6 + display Chapter 7
+PASS c7-key-map.md: 12 bài + core 24.364/31.520 + body 0 từ
+PASS c7-key-map.md: khoán sàn 22.000/trần 25.000/đích 23.300–24.900
+PASS c7-key-map.md: refs state [1]–[125] + [126]+ đợt 3
+PASS c7-key-map.md: ownership 3 điểm + cross-chapter + bảng 12 đợt
+PASS c7-key-map.md: phần ĐỢT 1 (18/12/2026) đủ
+
+════ KẾT QUẢ: 118 PASS / 0 FAIL ════

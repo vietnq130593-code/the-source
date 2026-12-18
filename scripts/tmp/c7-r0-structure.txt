@@ -1,0 +1,103 @@
+
+@@@@ [01] Sparse Reading: Optimizing the Retrieval Phase in Deep Research Systems — body 3363 từ · 7 nguồn duy nhất (45 lượt) · 10 heading con (core, đã loại References/Appendix)
+  ## Introduction — 228 từ
+  ## The Research-Read-Synthesis Cycle in Deep Research — 258 từ
+  ## The Retrieval Phase: Efficiency Bottleneck — 327 từ
+  ## Sparse Reading: Mechanism and Benefits — 356 từ
+  ## Knowledge-Guided Retrieval for Enhanced Depth — 307 từ
+  ## Planning and Reasoning Integration — 338 từ
+  ## Single-Agent vs. Multi-Agent Approaches — 400 từ
+  ## Performance Evaluation of Budget-Constrained Systems — 365 từ
+  ## Future Directions and Limitations — 352 từ
+  ## Conclusion — 359 từ
+
+@@@@ [02] Optimizing Retrieval-Augmented Generation: Question Complexity Routing and the Efficiency-Accuracy Trade-off — body 1979 từ · 11 nguồn duy nhất (18 lượt) · 9 heading con (core, đã loại References/Appendix)
+  ## Introduction to Retrieval-Augmented Generation and Routing Challenges — 160 từ
+  ## Computational Savings of Question Complexity-Based Routing — 246 từ
+  ## Mechanisms of Routing Error Propagation Across Complexity Levels — 244 từ
+  ## Factors Influencing Routing Efficiency and Accuracy Trade-offs — 211 từ
+  ## Emerging Techniques for Improved Routing Decision Making — 189 từ
+  ## Application-Specific Routing Performance Variations — 202 từ
+  ## Limitations and Unresolved Challenges in Question Complexity Routing — 190 từ
+  ## Future Directions and Research Opportunities — 183 từ
+  ## Conclusion — 217 từ
+
+@@@@ [03] The Cost-Effectiveness of FLARE: Selective Retrieval in Multi-Step Reasoning — body 2423 từ · 3 nguồn duy nhất (44 lượt) · 8 heading con (core, đã loại References/Appendix)
+  ## The Retrieval-Augmented Generation Paradigm — 242 từ
+  ## IRCoT: Retrieve at Every Step Approach — 257 từ
+  ## FLARE: Retrieve After Reasoning Approach — 257 từ
+  ## Mechanisms of Cost Reduction in FLARE — 263 từ
+  ## Maintaining Multi-Step Reasoning Quality — 316 từ
+  ## Budget Control Through Active Loops — 320 từ
+  ## Comparative Effectiveness and Trade-offs — 336 từ
+  ## Future Directions and Limitations — 362 từ
+
+@@@@ [04] Beyond Flat Text Retrieval: How Agentic Frameworks and Subgraph Strategies Are Revolutionizing Knowledge Access — body 1666 từ · 8 nguồn duy nhất (16 lượt) · 5 heading con (core, đã loại References/Appendix)
+  ## Limitations of Traditional Retrieval Methods — 305 từ
+  ## Agentic Retrieval Frameworks: Enhanced Knowledge Navigation — 287 từ
+  ## Subgraph Retrieval Strategies: Structured Knowledge Exploitation — 288 từ
+  ## Synergistic Advantages of Combined Approaches — 341 từ
+  ## Applications and Future Directions — 310 từ
+
+@@@@ [05] The Self-Route Mechanism: Optimizing Cost-Quality Trade-offs in Long-Context LLMs — body 1330 từ · 4 nguồn duy nhất (6 lượt) · 5 heading con (core, đã loại References/Appendix)
+  ## The Cost-Quality Dilemma in Long-Context LLMs — 243 từ
+  ## Mechanisms of Self-Route Optimization — 251 từ
+  ## Threshold Determinants for Route Selection — 246 từ
+  ## Controversies and Limitations — 227 từ
+  ## Future Applications and Research Directions — 220 từ
+
+@@@@ [06] StructRAG's Structural Routing: How Selecting the Right Data Structure Transforms Retrieval Performance — body 1527 từ · 10 nguồn duy nhất (25 lượt) · 6 heading con (core, đã loại References/Appendix)
+  ## The Limitations of Flat Retrieval in Structured RAG — 266 từ
+  ## Structural Routing Mechanisms in StructRAG — 256 từ
+  ## Learning Structural Routing from Data — 262 từ
+  ## Comparative Performance: Structured vs. Flat Retrieval — 228 từ
+  ## Controversies and Limitations in Structural Routing — 237 từ
+  ## Future Directions and Applications — 214 từ
+
+@@@@ [07] Self-Reflection in Retrieval-Augmented Generation: DRAGIN vs. FLARE in Dynamic Knowledge Acquisition — body 3680 từ · 7 nguồn duy nhất (73 lượt) · 6 heading con (core, đã loại References/Appendix)
+  ## Retrieval-Augmented Generation: Current Paradigms and Limitations — 391 từ
+  ## DRAGIN: Self-Reflection for Dynamic Retrieval — 497 từ
+  ## FLARE: Token-Level Confidence Assessment — 514 từ
+  ## Comparative Analysis: DRAGIN vs. FLARE — 633 từ
+  ## Computational Trade-offs and Implementation Challenges — 645 từ
+  ## Future Directions and Potential Applications — 693 từ
+
+@@@@ [08] The Pause-Reason-Search-Resume Mechanism: Evaluating Search-o1's Mid-Chain Intervention in Reasoning Models — body 2055 từ · 8 nguồn duy nhất (38 lượt) · 5 heading con (core, đã loại References/Appendix)
+  ## The Architecture of Search-o1 and Its Integration Mechanism — 325 từ
+  ## Comparative Analysis with Traditional Agentic Search Approaches — 378 từ
+  ## Evidence of Genuine Reasoning Quality Improvement — 430 từ
+  ## Controversies and Limitations of the Approach — 428 từ
+  ## Future Applications and Research Directions — 434 từ
+
+@@@@ [09] Self-Ask vs. ReAct: Divergent Paths in Reasoning Decomposition and Vulnerability to Misdirection — body 2183 từ · 1 nguồn duy nhất (24 lượt) · 5 heading con (core, đã loại References/Appendix)
+  ## Context and Problem: Reasoning Decomposition in AI Agents — 303 từ
+  ## Mechanistic Differences: Self-Ask vs. ReAct vs. IRCoT — 452 từ
+  ## Comparative Analysis: Vulnerability to Misdirection — 473 từ
+  ## Controversies and Debates in Reasoning Decomposition — 442 từ
+  ## Future Applications and Limitations — 450 từ
+
+@@@@ [10] Semantic Caching in LLM Systems: Quantifying Efficiency Through Similarity Thresholds — body 1678 từ · 9 nguồn duy nhất (17 lượt) · 6 heading con (core, đã loại References/Appendix)
+  ## The Computational Challenge of Query Similarity in LLM Systems — 248 từ
+  ## Semantic Caching Mechanisms and Knowledge Graph Integration — 294 từ
+  ## Quantifying Efficiency Gains Through Semantic Similarity Thresholds — 292 từ
+  ## Technical Implementation Challenges and Memory Architecture Considerations — 268 từ
+  ## Optimizing Similarity Thresholds: A Balancing Act — 251 từ
+  ## Future Directions and Practical Implementation Considerations — 255 từ
+
+@@@@ [11] Adaptive Retrieval Depth in Large-Scale RAG Systems: Balancing Efficiency and Complexity — body 2052 từ · 9 nguồn duy nhất (44 lượt) · 5 heading con (core, đã loại References/Appendix)
+  ## The Challenge of Fixed Retrieval Depth in Large-Scale RAG Systems — 313 từ
+  ## Adaptive Retrieval Depth: Mechanisms and Benefits — 369 từ
+  ## Measuring Question Complexity: Dimensions and Approaches — 391 từ
+  ## Controversies and Limitations in Adaptive Retrieval Depth — 384 từ
+  ## Future Directions and Applications — 410 từ
+
+@@@@ [12] Semantic Caching for LLMs: Balancing Efficiency and Precision in Query Matching — body 1387 từ · 8 nguồn duy nhất (20 lượt) · 6 heading con (core, đã loại References/Appendix)
+  ## The Challenge of Semantic Caching in LLM Systems — 190 từ
+  ## Mechanisms of Semantic Similarity Detection — 236 từ
+  ## Quantifying Computational Savings through Semantic Caching — 225 từ
+  ## Determining Optimal Similarity Thresholds — 255 từ
+  ## Trade-offs and Implementation Challenges — 230 từ
+  ## Future Directions and Applications — 187 từ
+
+TỔNG 12 bài: core 24364 · toàn bộ 31520 · trích body 370 lượt / 85 duy nhất-từng-bài · duy nhất toàn bài (thước kế hoạch) 108 (kỳ vọng 108 ±0) · heading con core: 10+9+8+5+5+6+6+5+5+6+5+6 = 76 (kế hoạch ghi "~85" — đếm dư heading Appendix/Datasets 10/12 bài)
+BODY CH7: 0 từ (0 — chưa ghi)

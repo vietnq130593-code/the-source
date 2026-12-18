@@ -1,0 +1,95 @@
+C7-R0 CROSS-CHAPTER — QUÉT 11 HỆ CHÍNH (+ ALIAS) TRONG BODY 6 CHƯƠNG ĐÃ BIÊN TẬP (18/12/2026)
+
+Input: `c7-r0-edited-chapters.txt` (body 6 chương order 0–5: ch0 7.184 · ch1 6.357 · ch2 11.321 ·
+ch3 12.346 · ch4 21.020 · ch5 20.443 từ — dump c7-r0-dump.mjs, CHỈ ĐỌC DB).
+Phương pháp: grep alias từng hệ (case-insensitive) trên toàn văn 6 chương; mỗi hit đối chiếu
+vị trí mục § theo bản đồ heading trong file dump. Khuôn quyết định: GraphRAG ch5 — "card chính
+nằm ch7, chỗ cũ giữ tham chiếu ngắn, KHÔNG đụng chương cũ" (kế hoạch §2.4 tầng 3).
+
+Kết quả đếm thô (grep -i trên 6 chương): FLARE 0 · DRAGIN 0 · Search-o1 0 · Self-Route 0 ·
+Self-Ask 0 · ReAct 0 · StructRAG 1 · question complexity 0 · adaptive retrieval 1 ·
+retrieval depth 2 · sparse reading 5 · semantic cach* 0 · GPTCache 0 · IRCoT 0 · ReSearch 0 ·
+deep research 0 · routing 29 · router 7 · agentic 13.
+
+════ BẢNG 11 HỆ CHÍNH — NƠI NHẮC · MỨC HIỆN TẠI · QUYẾT ĐỊNH ════
+
+| # | hệ (§ nhà ch7) | alias quét | nơi nhắc trong ch0–ch5 | mức hiện tại | quyết định đợt 1 |
+|---|---|---|---|---|---|
+| 1 | Question-Complexity-Router (§7.1) | question complexity / routing / router | KHÔNG có tên hệ; khái niệm routing rải: ch0 §1.5–1.6 (intervention map + spectrum), ch3 §4.3 (routing giữa đơn vị truy xuất), ch6 §6.10 (bàn giao) | khái niệm lướt — 0 hệ cụ thể | card chính ch7 §7.1 (b2 nuôi); ch3 §4.3 giữ nguyên (góc unit-tier: digest-vs-chunk); ch7 KHÔNG đụng chương cũ |
+| 2 | Self-Route (§7.2) | Self-Route / self-route | 0 hit toàn 6 chương | chưa vào sách (tầng 3 checklist) | card chính ch7 §7.2 (b5); nghĩa vụ đón lời hẹn ch6 §6.5 (xem mục HẸN) |
+| 3 | StructRAG (§7.3) | StructRAG | ch0 §1.5: "systems such as LazyGraphRAG and StructRAG, which select their knowledge representation according to the task at hand" [7] | 1 câu name-mention lướt (0 cơ chế) | card chính ch7 §7.3; ch0 §1.5 GIỮ NGUYÊN tham chiếu ngắn — không xung đột (chưa có đoạn sâu ở chỗ cũ), KHÔNG đụng ch0 |
+| 4 | FLARE (§7.4) | FLARE / active retrieval | 0 hit (ch6 N-rà đợt 1 ch6 xác nhận 0 trong nguyên liệu ch6; body ch0–ch5 cũng 0) | chưa vào sách | card chính ch7 §7.4 (b3: IRCoT baseline + cost + budget loop); góc so sánh + token-level confidence thuộc §7.5 (quy tắc ownership 1) |
+| 5 | DRAGIN (§7.5) | DRAGIN | 0 hit | chưa vào sách | card chính ch7 §7.5 (b7) — bài lớn nhất chương 3.403 core, đợt mở rộng riêng (đợt 7) |
+| 6 | Search-o1 (§7.6) | Search-o1 / pause-reason | 0 hit | chưa vào sách | card chính ch7 §7.6 (b8) |
+| 7 | Adaptive-Retrieval-Depth (§7.7) | adaptive retrieval / retrieval depth | "adaptive retrieval" 1 hit ch3 §4.3 [20] (unit-tier: "adaptive retrieval selects the strategy per query type from accumulated performance data"); "retrieval depth" 2 hit khác nghĩa: ch1 §2.5 [42] (chronology của historical KG — KHÔNG phải hệ), ch2 §3.2 [57] (RRF decay — KHÔNG phải hệ) | 1 câu cơ chế ở ch3 §4.3 (góc unit-tier); 2 hit còn lại khác nghĩa — không tính | card chính ch7 §7.7 (b11: depth/hop trong KG); ch3 §4.3 GIỮ NGUYÊN; CỜ đợt 11: shingle rà câu "selects the strategy per query type" — §7.7 phải viết theo khung KG-traversal-depth của b11, không lặp khung unit-tier ch3 |
+| 8 | Self-Ask-vs-ReAct (§7.8) | Self-Ask / ReAct | 0 hit cả hai tên | chưa vào sách | card cặp chính ch7 §7.8 (b9, khuôn GNN-vs-PPR ch5 §5.8); liên quan gián tiếp: ch1 §2.3 có đoạn PseudoAct mức 2 (serialization → plan-first, FEVER 20.93) và ch2 §3.8 [49, 29] "agent frameworks delegating the rerank decision... to a planner" — ch7 §7.8 KHÔNG diễn lại 2 mảng đó |
+| 9 | Agentic-Retrieval-Frameworks (§7.9) | agentic retrieval / agentic | ch0 §1.2 [12] ("the agentic position, where the graph is walked by decision rather than by lookup"), ch0 §1.5 [16, 19] ("Recent agentic architectures implement all three at multiple points"), ch0 §1.6 [24] (vị trí spectrum: "Agentic retrieval is the newest and most expensive position"), ch2 §3.8 [49, 29] (planner delegation), ch6 §6.10 (bàn giao) | có đoạn khái niệm về VỊ TRÍ "agentic retrieval" trên spectrum (ch0) — không phải card hệ cụ thể | card chính ch7 §7.9 (b4: frameworks + subgraph; MegaRAG [84] tái dùng — 2 name-evidence trong b4); ch0 giữ nguyên vai trò "spectrum position"; KHÔNG đụng ch0/ch2 |
+| 10 | ReSearch/Sparse-Reading (§7.10) | sparse reading / ReSearch / deep research | "sparse reading" 5 hit: ch0 §1.6 [21] (token economics: "Token-efficient sparse reading attacks this directly"), ch3 §4.3 heading + 2 đoạn [21] (economics of reading: "cutting token consumption 50-60% while holding roughly 90%... 50-70%" + hybrid sparse-first-fallback), ch3 §4.9 (1 câu khép), ch6 §6.1 [21] (cặp reflection + "token savings of up to 60%"). "ReSearch"/"deep research" 0 hit. LƯU Ý: "ReSearch" 206 lượt trong kế hoạch = đếm case-insensitive từ thường "research" (dương tính giả — xem cards-internal ch7 mục N) | có đoạn cơ chế ở ch3 §4.3 (góc reading-units); ch0/ch6 1-2 câu | card chính ch7 §7.10 (b1: deep research + research-read-synthesis + budget-constrained single-agent); ch3 §4.3 GIỮ NGUYÊN (góc unit-reading); CỜ đợt 11: ch7 §7.10 KHÔNG lặp nguyên văn "sparse first, with a fallback to full reading" + không dùng lại cụm số 50-60%/90%/50-70% của ch3 §4.3 — số liệu b1 riêng: 70% token-reduction, 60-70% processing-time, 60%-of-performance [b1[1]→[21]] |
+| 11 | Semantic-Caching (§7.11) | semantic cach* / GPTCache | 0 hit cả hai | chưa vào sách | card chính ch7 §7.11 (b10+b12 hợp nhất theo ownership 2); liên quan gián tiếp: ch0 §1.6 MemOnce [23] ("repeated questions over the same knowledge, where the second visit is cheaper than the first") — góc memory-centric lineage, KHÔNG phải caching; §7.11 nhắc MemOnce [23] (b5[2]§7.2, b10[8]/b12[2,3]§7.11) tối đa 1-2 câu, không diễn lại economics ch0 §1.6 |
+
+Tổng: 11/11 hệ có entry. 8/11 hệ 0 hit trong ch0–ch5 (lần đầu vào sách tại ch7 — đúng tầng 3
+checklist); 3 hệ có diện chạm (StructRAG name-mention ch0 §1.5; adaptive-retrieval + sparse-reading
+đoạn ch3 §4.3; agentic-retrieval khái niệm ch0 §1.6) — quyết định nhất quán: card chính ch7,
+chỗ cũ giữ nguyên tham chiếu ngắn, KHÔNG đụng chương cũ. Không chỗ cũ nào có "đoạn sâu đủ
+xung đột" với card ch7 (ch3 §4.3 là đoạn cơ chế nhưng ở GÓC KHÁC — unit-tier reading —
+nên không cần dời; chỉ cần CỜ shingle đợt 11, không có cờ "deep-conflict" nào).
+
+════ HẸN SẴN (nghĩa vụ transition của đợt 2 intro + đợt 4 audit) ════
+
+1. **ch0 §1.8 ( Intervention Map cuối chương — line 130 dump):** "Chapter 7 governs how much
+   retrieval happens at all — routers, active retrieval, agentic control." → intro ch7 (đợt 2,
+   ~280 từ "The One-Size-Fits-All Problem") PHẢI đón đúng 3 trục này theo thứ tự tên chương.
+2. **ch6 §6.5 (Speculative RAG stopping point — line 780):** "The boundary against the next
+   chapter is worth drawing here: how much retrieval to attempt before any loop starts is a
+   routing question — Chapter 7's question, while what this section owns is the economic
+   threshold at which a loop already running should stop." + [75] "adaptive stopping criteria
+   setting iteration depth from query complexity and resources" → §7.2 (Self-Route) + §7.7
+   (adaptive depth) đón mầm này; đợt 4 kiểm tra câu hẹn được nhắc đúng 1 lần (tham chiếu,
+   không diễn lại economics §6.5).
+3. **ch6 §6.10 (line 842):** "Routers, active retrieval, and agentic control govern how much
+   retrieval happens at all — which query deserves the deep path, which can be answered from
+   what is in hand, when the system should act on its own judgment and when to stop and ask.
+   The mirror showed the system its own errors; routing is what lets it act before the errors
+   happen. That handoff — from correcting retrieval to deciding retrieval — is the intervention
+   Chapter 1 promised next, and the one this chapter's confidence instruments were quietly
+   building toward." → intro ch7 mở bằng đúng handoff này (đợt 2); đợt 4 audit transition
+   §6.10→ch7 + §7.12→ch8 (Measuring) theo worklist.
+
+════ MẢNG LIÊN QUAN KHÁC (không thuộc 11 hệ — ghi để đợt 2/11 tránh lặp) ════
+
+- **ch1 §2.3 PseudoAct [49] mức 2** (đoạn serialization → plan-first + FEVER +20.93 điểm tuyệt
+  đối): PseudoAct 0 nhắc trong 12 bài ch7 → giữ nguyên ch1, ch7 KHÔNG đưa thêm (hủy ghi chú
+  "card chính ch7" của ch6 đợt 1 — 0 bằng chứng nguyên liệu ch7, khuôn Talk2Doc Phase 0).
+- **ch2 §3.3 [68] active probing** (fusion weighting tự dò nguồn) + **ch2 §3.8 [49, 29] planner
+  delegation** + **ch2 §3.6 TagRAG/ToR-RAG [10, 75]**: các mảng này thuộc chương nhà; ch7 chỉ
+  trích thuần đúng số tái dùng, không diễn lại.
+- **ch3 §4.8 SkinMind [65] probing loop** + **ch6 §6.6 [65] multi-hop relation probing** +
+  **ch6 §6.6 [119] remasking / [123] scaling laws / [121] confidence interfaces**: ch6 sở hữu
+  các mảng confidence-instrument này; ch7 (b2[12]/b4[10] SkinMind graph probing cho routing
+  granularity) tối đa 1–2 câu/điểm đúng nội dung nguồn, không lặp cơ chế ch6.
+- **ch6 §6.1 [21] sparse reading + reflection (60% token savings)**: ch6 sở hữu claim "pairing
+  60%"; ch7 §7.10 dùng số liệu b1 riêng (70% token reduction · 60-70% processing time ·
+  60%-of-performance) — KHÔNG lặp claim "60% token savings" của ch6.
+- **MemOnce [23]**: ch0 §1.6 sở hữu economics "written once, read many times"; §7.2/§7.11
+  chỉ dùng MemOnce làm ngữ cảnh memory-architecture (1–2 câu, trích [23]).
+- **MegaRAG**: 0 hit trong ch0–ch5 body; [84] đã có trong References từ ch4 → §7.9 name-drop
+  hợp lệ 1–2 câu (2 name-evidence b4) kèm tái dùng [84] (đợt 3 map).
+- **IRCoT**: 0 hit ch0–ch5 → lần đầu vào sách tại §7.4 (tầng đoạn baseline), §7.8 chỉ so sánh.
+
+════ CỜ ĐỢT 11 (shingle watchlist — rà lặp chéo khi cổng sàn) ════
+
+1. §7.7 "adaptive depth" vs ch3 §4.3 "adaptive retrieval selects the strategy per query type"
+   (khác góc nhưng dễ trôi câu — rà bắt buộc).
+2. §7.10 sparse-reading vs ch3 §4.3 (số liệu 50-60%/90%/50-70% + câu hybrid fallback thuộc ch3;
+   b1 dùng 70%/60-70%/60% — rà để không lẫn họ số liệu cùng nguồn [21]).
+3. §7.10 vs ch6 §6.1 (claim "60% token savings" ch6 sở hữu — ch7 không dùng lại).
+4. §7.2/§7.11 MemOnce vs ch0 §1.6 (economics câu "written once and read many times" ch0 sở hữu).
+5. §7.6 rerank-processing (dedup/truncate/rerank) vs ch2 §3.x (không công thức, không bảng
+   reranker — chỉ tên bước quy trình).
+6. §7.9 subgraph strategies vs ch5 §5.8 GNN/PPR (không diễn lại KAPING/GNN-RAG/SubgraphRAG).
+7. ReSearch xuyên chương: mọi mảng research-read-synthesis ở §7.1–§7.9/§7.11 chỉ tham chiếu
+   ngắn về §7.10 (quy tắc 3 ownership; tên hệ "ReSearch" 0 evidence — không name-drop).
+
+Kết luận chốt: cross-chapter SẠCH — 11 hệ chính chưa có card sâu nào ở ch0–ch5; 3 diện chạm
+đều góc-khác/giữ-nguyên; 0 chương cũ cần sửa; 7 cờ shingle giao cho đợt 11. Đây là input cho
+worklist (nh nghĩa vụ transition đợt 2/4) và cards-internal ch7 (mục QUYẾT ĐỊNH CROSS-CHAPTER).
