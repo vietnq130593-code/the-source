@@ -385,3 +385,65 @@ References **143 nguyên vẹn byte** · appendix **7 khối nguyên vẹn** (18
 đích **+3.000–3.400** (band trần 3.500/đợt khuôn ch5/ch6; 20 khối worklist A1.1–A1.9 + B1.1–B1.5
 + B2.1–B2.6, đích từng mục bảng 2.3: 1.800–1.900 / 1.100–1.200 / 1.400–1.500; 衜 dự trữ cụm 1
 giữ cho đợt 11b). Sau đợt 5 body kỳ vọng 9.400–9.800.
+
+## ĐỢT 5 (18/12/2026) — mở rộng 1: cụm Routing §7.1 (b2) + §7.2 (b5) + §7.3 (b6) (c7-r4-finalize.mjs · verify 112 PASS / 0 FAIL)
+
+TB lệnh "Tiến hành đợt 5". 20 khối worklist cụm 1 (A1.1–A1.9 + B1.1–B1.5 + B2.1–B2.6 · core cụm
+4.602) triển khai theo cột claim + cột trích từng khối; splice MỘT vùng liên tục §7.1→§7.3 (head
+intro + tail §7.4–§7.12 byte-identical); khuôn ch6 đợt 5 c6-r4-*. Kết quả band:
+
+| mục | trước → sau | band CỨNG | khối (per-block thực) |
+|---|---|---|---|
+| §7.1 Question Complexity Routing | 514 → **1.833** | 1.800–1.900 | 9 khối: 224/198/210/194/220/210/185/189/195 |
+| §7.2 Self-Route | 321 → **1.120** | 1.100–1.200 | 5 khối: 254/211/199/229/219 |
+| §7.3 StructRAG | 402 → **1.418** | 1.400–1.500 | 6 khối: 247/213/254/226/235/236 |
+
+Delta cụm **+3.134** (band +3.000–3.400) · body **6.424 → 9.558** (kỳ vọng 9.400–9.800 · băng
+kế hoạch 8.500–9.900). Trích vùng 87 → **210 lượt (+123)**: §7.1 84 lượt/13 nguồn · §7.2 63/9 ·
+§7.3 63/10 — toàn body **336 → 459 lượt / 53 nguồn** (0 nguồn mới, 0 renumber; refs [1]–[143] +
+appendix BYTE-IDENTICAL cấu trúc đợt 3). 0 bracket [129]+ trong vùng; first-appearance [126]–[143]
+BẤT BIẾN monotonic toàn body: [126] §7.1 (lượt 3→10) · [127] §7.2 (2→4) · [128] §7.2 sau [127]
+(1→3) · [129]–[143] giữ nguyên 48 lượt ±0.
+
+### Sản phẩm đợt 5
+| tư liệu | nội dung |
+|---|---|
+| `c7-r4-dump.mjs` → `c7-r4-body.md` + `c7-r4-cur-s71/72/73.md` | dump baseline body 6.424 từ + snapshot 3 mục trước mở rộng (514/321/402) |
+| `c7-r4-draft.md` | vùng mở rộng §7.1–§7.3 (20 khối theo worklist, 36 câu skeleton đan quanh prose mới) |
+| `c7-r4-draftcheck.cjs` | pre-check draft trước khi splice (3 heading đúng tên + pool trích + band) |
+| `c7-r4-finalize.mjs` | guard idempotent (lần 2 thoát 'ĐÃ MỞ RỘNG', byte không đổi) + backup `c7-r4-backups/body-before-expand.md` (6.424 từ) + splice 1 vùng + verify-sau-ghi |
+| `c7-r4-verify.mjs` → `c7-r4-verify-output.txt` | **112 PASS / 0 FAIL** (14 nhóm: cấu trúc · vùng không đụng byte-identical · band per-section CỨNG + per-block ±10% · pool trích + 0 treo · first-appearance · 36 câu skeleton + 17 anchor · claims-một-lần + numcheck vùng · name-drop 32 + giữ mức · 衜 3 chủ đề · shingle 10-từ (6 chương cũ + nội bộ 3 cặp) · 0 Việt/CJK · toàn sách (refs + 7 chương + preface + byte-stable 50036/42782/73682/82425/143222/138387) · idempotent · trích delta) |
+| `c7-r4-numcheck.mjs` → `c7-r4-number-raw.txt` | **13/13 số** vùng thấy nguyên văn b2/b5/b6 (chuẩn hoá dash/comma) + 13/13 đúng bài nuôi mục + **12/12 probe số card cụm 1** + claims-một-lần vùng (40-60% 1 · 20-30% 2 · 35% 2 · up-to-40% 1 · 3-5 1 · 20-60% 1 · chống lặp ch3/ch6/STAR-RAG = 0) |
+| `c7-r4-diag.mjs` | chẩn đoán gián đoạn gateway giữa finalize và vòng vá verify (xem ghi chú 1) |
+
+### Ghi chú kỹ thuật đợt 5
+1. **Gián đoạn gateway "context deadline exceeded"** (lỗi giả — subagent đã chạy trọn ghi DB):
+   verify-output.txt bản đầu 103/8 là sản phẩm PHIÊN BẢN SCRIPT CŨ — 8 FAIL tách làm 2 loại:
+   (a) 7 kỳ vọng cũ trong script (diff toàn-dòng vs head/tail từng-dòng · byte-stable theo order
+   thiếu 1 chương · lượt [126]/[127]/[128] đoán 9/3/3 vs thực 10/4/3 · anchor CobbleAI/20-60%/20-30%
+   thứ tự chuỗi cũ · 'up to 40% while maintaining' §7.7 — thực tế là "up to 40% while maintaining
+   or improving answer accuracy" của b11 [6], nguồn khác CobbleAI [22]) — đã sửa đúng trong script;
+   (b) 1 lỗi thật: anchor "3 threshold factors" NỐI 2 câu skeleton thành 1 chuỗi (prose đan giữa
+   "Three factors set the threshold." và "Task complexity comes first:…" là HỢP PHÁP khuôn c6-r5
+   "đan quanh") — tách đôi anchor → chạy lại **112/0**. DB body KHÔNG đụng giữa 2 lần verify
+   (finalize idempotent xác nhận byte không đổi).
+2. Quy tắc anchor rút kinh nghiệm: mỗi anchor = MỘT câu skeleton nguyên văn + vị trí tăng dần —
+   không nối nhiều câu làm một chuỗi (đợt 6 trở đi áp dụng).
+3. 衜 dự trữ cụm 1 KHÔNG TIÊU — 3 chủ đề giữ nguyên mức câu, chờ đợt 11b: (1) tutoring multi-LLM
+   orchestration (b2[11]→[97]) · (2) IoT compliance workflow chi tiết (b2[5]→[44]) · (3) RL
+   self-learning/Incentivizing-Self-Learning (b5[3]→[20]) — 0 từ khoá chạm toàn vùng.
+4. 36/36 câu skeleton đợt 2–4 nguyên văn + thứ tự tương đối giữ; per-block ±10% ước thiết kế
+   worklist (200–210 / 220–238 / 234–249/khối) — mọi khối trong băng mở rộng của giới hạn.
+5. Shingle 0: vùng mới ↔ 6 chương cũ từng chương = 0 + nội bộ §7.1↔§7.2↔§7.3 từng cặp = 0
+   (shingle 10-từ, khuôn c7-r3-audit).
+
+### Trạng thái toàn sách sau đợt 5
+References **143 nguyên vẹn byte** · appendix **7 khối nguyên vẹn** · body 7 chương
+**7.184/6.357/11.321/12.346/21.020/20.443/9.558** + preface 929 · **0 trích treo toàn sách**
+(143 nguồn dùng) · 6 chương cũ byte-stable (50036/42782/73682/82425/143222/138387 chars).
+
+**Sau đợt 5 → đợt 6:** mở rộng cụm 2 mid-chain §7.4 FLARE (b3) + §7.6 Search-o1 (b8) — core cụm
+4.418, đích **+3.000–3.400** (band trần 3.500/đợt; 13 khối worklist §7.4 8 khối + §7.6 5 khối;
+đích từng mục bảng 2.3: §7.4 586→2.200–2.350 · §7.6 504→1.900–2.000). Ownership cặp FLARE: §7.4
+chỉ mảng card chính b3 (baseline IRCoT + cost + budget control), KHÔNG đụng mảng so sánh +
+token-level confidence của b7 (§7.5 sở hữu, đợt 7). Sau đợt 6 body kỳ vọng ~12.550–12.850.
