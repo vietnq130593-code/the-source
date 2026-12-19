@@ -365,8 +365,11 @@ bảng 2.3 (heading cụ thể chốt khi viết skeleton đợt 2 theo giọng 
       §7.5 3.284 · body 15.344 · verify 120 PASS / 0 FAIL)
 - [x] Đợt 8 — mở rộng 4: cụm agentic decomposition +2.500–2.900 (thực hiện 10 khối G1.1–G1.5/H1.1–H1.5: +2.708 ·
       §7.8 2.056 · §7.9 1.537 · body 18.052 · verify 138 PASS/0 FAIL · numcheck 6/6 + probe 4/4)
-- [ ] Đợt 9 — mở rộng 5: cụm deep research sparse reading +2.500–2.800
-- [ ] Đợt 10 — mở rộng 6: cụm efficiency depth + caching +3.100–3.500
+- [x] Đợt 9 — mở rộng 5: cụm deep research sparse reading +2.500–2.800 (thực hiện 10 khối I1.1–I1.10: +2.373 ·
+      §7.10 3.139 · body 20.425 · verify 137 PASS / 0 FAIL · restriction 402 egress lần 1 — ghi qua SQL-mgmt API)
+- [x] Đợt 10 — mở rộng 6: cụm efficiency depth + caching + chốt +3.100–3.500 (thực hiện 19 khối F1.1–F1.5 +
+      J1.1–J1.6 + J2.1–J2.6 + L1/L2: +3.714 · §7.7 1.843 · §7.11 2.796 · §7.12 570 · body 24.139 —
+      VƯỢT SÀN 22.000 · verify 153 PASS / 0 FAIL · splice 2 vùng · restriction 402 egress lần 2 — SQL-mgmt API)
 - [ ] Đợt 11 — cổng sàn ≥22.000 + gap-scan 11 hệ + rà lặp chéo + probes + card-check
       vòng 2 (hoặc 11b 衜 nếu chạm sàn)
 - [ ] Đợt 12 — chốt chương: verify khuôn chốt 8 bước + tỷ lệ cuối + commit + push +

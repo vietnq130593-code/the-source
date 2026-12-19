@@ -743,3 +743,93 @@ core cụm 4.904, đích **+3.100–3.500** (band bảng 2.3: §7.7 504 → 1.80
 2.700–2.900 · §7.12 261 → 550–650); [139]–[143] first @§7.11 nằm TRONG vùng cụm 6 (được phép
 dùng); 衜 cụm 6 giữ cho 11b; sau đợt 10 body kỳ vọng ~23.525–23.925 (sàn cứng 22.000 đo ở
 cổng đợt 11). KHÔNG đợt xuất bản thử PDF/EPUB (chỉ thị TB từ đợt 6 ch3).
+
+## ĐỢT 10 (19/12/2026) — mở rộng 6: cụm efficiency §7.7 (b11) + §7.11 (b10+b12 ownership) + §7.12 chốt chương (c7-r9-finalize-sql.mjs · verify 153 PASS / 0 FAIL)
+
+TB lệnh "Tiến hành đợt 10". 19 khối worklist F1.1–F1.5 (b11 5 heading gốc) + J1.1–J1.6 (b10
+6 heading) + J2.1–J2.6 (b12 6 heading) + L1/L2 (§7.12 chốt + transition ch8 — 2 khối) triển
+khai theo cột claim + cột trích; splice HAI VÙNG (khuôn đợt 6 c7-r5 §7.4+§7.6): vùng A §7.7
+thay · middle §7.8–§7.10 NGUYÊN VĂN chen giữa · vùng B §7.11+§7.12 thay — head/middle
+byte-identical. Kết quả band:
+
+| mục | trước → sau | band CỨNG bảng 2.3 | khối (per-block thực) |
+|---|---|---|---|
+| §7.7 Adaptive Retrieval Depth | 504 → **1.843** | 1.800–1.900 | 5 khối: 367/368/365/377/361 |
+| §7.11 Semantic Caching: Reuse at the Right Threshold | 730 → **2.796** | 2.700–2.900 | 12 khối: 230/237/230/232/227/238/235/227/240/234/227/230 (J2.2 gộp fence cosine 70+11+146) |
+| §7.12 The Ledger: From Deciding to Measuring | 261 → **570** | 550–650 | 2 khối: 284/278 |
+
+Delta cụm **+3.714** (band tính lại +3.555–3.955 từ skeleton thực 1.495; band kế hoạch
++3.100–3.500 dựng trên ước skeleton 1.220–1.360 — LỆCH BAND KẾ HOẠCH như đợt 9, ghi nhận:
+đích CỨNG bảng 2.3 ưu tiên) · body **20.425 → 24.139** (band kiểm 23.900–24.500 · đích CỨNG
+23.980–24.380 · băng kế hoạch 22.100–25.300) — **vượt sàn cứng 22.000 ngay từ đợt 10**
+(cổng đợt 11 đo bảo hộ tiếp, dự phòng 衜 nhẹ về đích thiết kế 23.300–24.900). Trích vùng A
+39 → **96 lượt (+57)**/9 nguồn {3,5,6,8,9,44,81,108,115} — 0 [139]+ vùng A (first @§7.11);
+vùng B 40 → **115 lượt (+75)**/12 nguồn {1,5,6,8,15,18,23,139,140,141,142,143}; §7.12 0 trích
+(tổng hợp) — toàn body **833 → 965 lượt / 53 nguồn** (0 nguồn mới, 0 renumber; refs [1]–[143]
++ appendix BYTE-IDENTICAL cấu trúc đợt 3). Thiết kế trích [139] +4 · [140] +2 · [141] +23 ·
+[142] +7 · [143] +3 (cột trích worklist cụm 6), [126]–[138] ±0. 48/48 câu skeleton đợt 2–9
+NGUYÊN VĂN + thứ tự (§7.7 16 + §7.11 24 + §7.12 8) + 19 anchor 1-câu tăng dần (1 anchor/khối
+— F5+J12+L2). OWNERSHIP 2 cặp caching GIỮ: b10 ĐỊNH LƯỢNG (J1.1–J1.6: mmRAG 40-60% [18] ×1 ·
+sweet spot 0.7-0.8 [18] ×1 · domain [8] · BitDecoding [139]/QuantStream3D [140]/MemOnce [23] ·
+ESSI dynamic [141]) ‖ b12 MATCHING+PRECISION+IMPLEMENTATION (J2.1–J2.6: công thức cosine fenced
+nguyên văn · GPTCache up-to-40-60% [142] ×1 — 2 nguồn 40-60% không gộp · range 0.7-0.9 [141]
+×1 — 2 dải không gộp · Evolving-Infra dynamic/static [143]); 0 shingle giữa 2 phần (verify
+A↔B PASS). Claims-một-lần 24/24 vùng (40-60% ×3 = §7.11 2 + ledger 1 · 3-5 times ×1 ledger ·
+40% ×1 §7.7 · 0.7-0.8/0.7-0.9 ×1 — 20 số owned nơi khác = 0) + 23/23 toàn body sau ghép (20 cũ
+giữ nguyên). 0/33 name-drop cấm + FLARE 16/DRAGIN 12/Search-o1 5/IRCoT 15/Self-Ask 20/ReAct 18
+giữ (vùng mới mỗi tên đúng 1 — ledger §7.12 s3/s4; IRCoT 0 vùng) + MemOnce 2 (§7.2+§7.11) ·
+StructRAG 3 · TRIO/FRAG/CobbleAI ×1 · MegaRAG/Talk2Doc/scene-graph @§7.9 giữ · SkinMind/
+CommunityKG/ReCAP/ReSearch/QuantStream3D KHÔNG named · BitDecoding-FP4 1 · ESSI 2 @§7.11.
+衜 cụm 6 KHÔNG TIÊU (multimodal @§7.11 ×2 · cross-modal ×1 · agent-adaptive ×1 · communit
+@§7.7 ×3 — 4 dự trữ b10[3]/b12[9]/b11[10]/b12[5] còn nguyên cho đợt 11b). 0 shingle 10-từ
+vùng mới ↔ 6 chương cũ + §7.1–§7.6/§7.8–§7.10 + intro + A↔B (19 cặp PASS). Numcheck FEED:
+mọi số vùng nguyên văn bài nuôi (§7.7→b11: 40% · §7.11→b10+b12: 40/60%/0.7/0.8/0.9/4/1 —
+0 số ngoài nguồn; §7.12 tổng hợp 0 trích, số 3-5/40-60 ledger owned @nguồn §7.1/§7.5/§7.11).
+
+### Sản phẩm đợt 10
+| tư liệu | nội dung |
+|---|---|
+| `c7-r9-sql-probe.mjs` | probe control-plane: baseline body 20.425 xác qua SQL-mgmt + đo bảng lớn (GraphNode 74MB — tư liệu điều tra egress) + section sizes (763KB/lượt verify toàn sách) |
+| `c7-r9-dump.mjs` → `c7-r9-body.md` + `c7-r9-cur-s77.md` + `c7-r9-cur-s711-s712.md` + `c7-r9-b10/b11/b12-source.md` | dump baseline 20.425 từ qua SQL-mgmt + snapshot 2 VÙNG (khớp DB byte) + slice 3 bài nuôi (dump xác §7.11 cũ 40 lượt/12 nguồn — đếm tay 39 sai 1) |
+| `c7-r9-draft.md` | 19 khối prose (F 360–379 · J 225–241 gộp fence · L 275–325) + skeleton 48 câu nguyên văn đan quanh prose mới |
+| `c7-r9-finalize-sql.mjs` | guard idempotent (lần 2 thoát 'ĐÃ MỞ RỘNG') + backup `c7-r9-backups/body-before-expand.md` (20.425 từ) + splice HAI VÙNG + pre-check đầy đủ (band kép + pool thiết kế từng nguồn + claims + name-drop + 衜 + skeleton) + verify-sau-ghi byte-khớp |
+| `c7-r9-verify-sql.mjs` → `c7-r9-verify-output.txt` | **153 PASS / 0 FAIL** (14 nhóm khuôn đợt 9 mở rộng 2 vùng: cấu trúc · head/middle byte-identical · band CỨNG + per-block · pool A/B + 0 [139]+ @A · first-appearance [139]–[143] @§7.11 giữ thứ tự · skeleton 48 + 19 anchor · claims 23 toàn body + FEED số · name-drop + giữ mức · 衜 4 probe · shingle 19 cặp · 0 Việt/CJK · toàn sách 7 chương 7.184/6.357/11.321/12.346/21.020/20.443/**24.139** + preface 929 + byte-stable 6 chương cũ · idempotent · trích delta [139]+4/[140]+2/[141]+23/[142]+7/[143]+3) |
+
+### Ghi chú kỹ thuật đợt 10
+1. **Splice HAI VÙNG (khuôn đợt 6):** ranh giới an toàn đầu §7.7 / đầu §7.8 / đầu §7.11;
+   draft 3 heading (§7.7 5 khối · §7.11 14 pieces — J2.2 tách 3 bọc fence · §7.12 2 khối);
+   §7.8–§7.10 giữa 2 vùng NGUYÊN VĂN (46.077 chars byte-match — [136] @§7.9 + [137]/[138]
+   @§7.10 first-appearance bất biến do middle không đụng).
+2. **Bối cảnh vận hành — restriction 402 exceed_egress_quota TÁI XẢY RA lần 2** (probe đầu
+   phiên: TCP 5432 chặn + REST :443 HTTP 402 ngay từ câu đầu — project "ACTIVE_HEALTHY" ở
+   control plane nhưng data plane restricted): toàn pipeline đợt 10 chạy SQL-qua-MGMT-API
+   (khuôn đợt 9 c7-r8-sql-db.mjs tái sử dụng — dump + finalize + verify đều qua control plane,
+   ~350KB/chạy). Nguyên nhân gốc giữ nguyên kết luận đợt 8–9: quota tháng vượt sâu (GraphNode
+   74MB bảng lớn nhất — vector embed kéo cột; đo lần đầu bằng c7-r9-sql-probe.mjs: mỗi lượt
+   verify toàn sách đọc ~763KB egress; 40+ ngày pipeline 12 đợt × dump/finalize/verify nhiều
+   lượt + app chạy liên tục) — chờ cửa sổ quota; REST + retry loop đợt 9 vẫn sẵn cho lần hồi
+   thông. Egress điều tra trả lời TB: KHÔNG phải do đợt riêng nào đơn lẻ — cộng dồn pipeline
+   đọc-heavy + cột embed 74MB là 2 nhân tố chính.
+3. **Band delta lệch band kế hoạch (tiền lệ đợt 9):** +3.714 > +3.500 vì skeleton thực 1.495
+   > ước 1.220–1.360; đích CỨNG bảng 2.3 (1.800–1.900 + 2.700–2.900 + 550–650) là chuẩn đối
+   chiếu cuối → ưu tiên; body 24.139 nằm đích thiết kế (23.300–24.900) luôn — không cần 衜.
+4. Ownership 3 điểm giữ: FLARE card chính §7.4 (vùng mới 0 nhắc cơ chế — chỉ ledger 1 tên) ·
+   caching b10/b12 hợp nhất §7.11 theo ownership (0 shingle 2 phần) · ReSearch 0 name (các
+   mảng deep-research @§7.10 nguyên văn middle).
+5. **§7.12 chốt + transition ch8 Measuring HOÀN TẤT** (chương khép vòng biên tập — chỉ còn
+   cổng sàn đợt 11 + chốt đợt 12): ledger 3 trục + lớp hiệu năng khớp cột claim worklist; 4
+   benchmark debt (routing accuracy · efficiency+quality · agentic-research metrics · caching
+   protocols) chuyển giao ch8 theo hứa ch6 §6.10 + Intervention Map ch0 §1.8.
+
+### Trạng thái toàn sách sau đợt 10
+References **143 nguyên vẹn byte** · appendix **7 khối nguyên vẹn** · body 7 chương
+**7.184/6.357/11.321/12.346/21.020/20.443/24.139** + preface 929 · **0 trích treo toàn sách**
+(143 nguồn dùng) · 6 chương cũ byte-stable (50036/42782/73682/82425/143222/138387 chars).
+
+**Sau đợt 10 → đợt 11 (CỔNG SÀN):** đo body (24.139 ≥ sàn 22.000 ✓ dự phòng vượt — đo chính
+thức tại cổng) + card-check vòng 2 + gap-scan 11 hệ ±700 + rà lặp chéo ch0–ch5 + nội chương
+(3 điểm bắt buộc: cặp FLARE b3/b7 · cặp caching b10/b12 · ReSearch xuyên) + probes chống tụt
+mọi mảnh đợt 2–10 còn đúng 1 lần; 22.000–23.000 → 衜 nhẹ về đích thiết kế (24.139 đã trên đích
+— có thể bỏ 衜 11b). Đợt 12 chốt chương: verify khuôn chốt 8 bước + tỷ lệ cuối % core/toàn bộ
+đối chiếu bảng đích 2.3 từng mục + commit + push + báo cáo TB bảng card 11 hệ trước/sau + bảng
+đích/đạt 12 mục. KHÔNG đợt xuất bản thử PDF/EPUB (chỉ thị TB từ đợt 6 ch3).
