@@ -41,6 +41,7 @@ import { StatusBadge, TierBadge } from "@/components/app/badges"
 import { fmtDateTimeVN, relTime } from "@/components/app/format"
 import { ChapterPager } from "@/components/app/chapter-pager"
 import { Reader } from "@/components/app/reader"
+import { SnapshotBanner } from "@/components/app/snapshot-banner"
 import {
   type ManuscriptHeading,
   type ManuscriptResponse,
@@ -433,8 +434,19 @@ export function BookEditor({ bookId, onBack }: { bookId: string; onBack: () => v
   const reloadOutline = () => setReloadKey((k) => k + 1)
   const reloadSection = () => setSecTick((t) => t + 1)
 
+  // PHƯƠNG ÁN C (19/12 · phần 2/2) — bản thảo phục vụ từ db/book-snapshot.json:
+  // đọc/pager hoạt động nguyên vẹn; MỌI thao tác lưu (apiPut/apiDelete) và xuất
+  // file bị chặn bằng toast, nút tương ứng disable (export route cũng đã khoá 503).
+  const snapshot = data?.snapshot === true
+  const snapshotToast = () =>
+    toast({ title: "Chế độ snapshot chỉ đọc", description: "Không thể lưu khi kho dữ liệu ngắt kết nối — thao tác biên tập tạm khoá." })
+
   async function save() {
     if (!selectedKey) return
+    if (snapshot) {
+      snapshotToast()
+      return
+    }
     setSaving(true)
     try {
       const res = await apiPut<ManuscriptSaveResponse>(`/api/books/${bookId}/manuscript`, {
@@ -469,6 +481,10 @@ export function BookEditor({ bookId, onBack }: { bookId: string; onBack: () => v
 
   async function resetOverride() {
     if (!selectedKey) return
+    if (snapshot) {
+      snapshotToast()
+      return
+    }
     setResetting(true)
     try {
       await apiDelete(`/api/books/${bookId}/manuscript?key=${encodeURIComponent(selectedKey)}`)
@@ -484,6 +500,12 @@ export function BookEditor({ bookId, onBack }: { bookId: string; onBack: () => v
   }
 
   function download(format: "pdf" | "epub" | "leanpub") {
+    // PHƯƠNG ÁN C — xuất bản cần đọc DB (biên dịch bản thảo); route export đã
+    // khoá 503 khi DB mất kết nối → chặn luôn ở client, khỏi đợi request rơi.
+    if (snapshot) {
+      toast({ title: "Chế độ snapshot chỉ đọc", description: "Xuất bản (PDF/EPUB/Leanpub) tạm khoá khi kho dữ liệu không kết nối được — thử lại sau khi DB khôi phục." })
+      return
+    }
     const a = document.createElement("a")
     a.href = `/api/books/${bookId}/export?format=${format}`
     a.download = ""
@@ -581,6 +603,8 @@ export function BookEditor({ bookId, onBack }: { bookId: string; onBack: () => v
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-4">
+      {/* PHƯƠNG ÁN C — banner amber khi bản thảo đang phục vụ từ snapshot */}
+      {snapshot && <SnapshotBanner snapshotAt={data?.snapshotAt} />}
       {/* ── Thanh công cụ ── */}
       <div className="flex flex-wrap items-center gap-2">
         <Button variant="outline" size="sm" onClick={onBack} className="gap-1.5">
@@ -602,7 +626,7 @@ export function BookEditor({ bookId, onBack }: { bookId: string; onBack: () => v
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button size="sm" className="gap-1.5">
+            <Button size="sm" className="gap-1.5" disabled={snapshot}>
               <FileDown className="size-4" aria-hidden /> Xuất bản thảo
               <ChevronDown className="size-3.5" aria-hidden />
             </Button>
@@ -828,7 +852,13 @@ export function BookEditor({ bookId, onBack }: { bookId: string; onBack: () => v
                   )}
                   {sec.article && sec.article.sources.length > 0 && <SourcesList sources={sec.article.sources} />}
                   <div className="flex flex-wrap items-center gap-2">
-                    <Button size="sm" onClick={() => { setDraft(sec.contentMd); setEditing(true) }} className="gap-1.5">
+                    <Button
+                      size="sm"
+                      onClick={() => { setDraft(sec.contentMd); setEditing(true) }}
+                      className="gap-1.5"
+                      disabled={snapshot}
+                      title={snapshot ? "Chế độ snapshot chỉ đọc — biên tập tạm khoá đến khi DB khôi phục" : undefined}
+                    >
                       <Pencil className="size-3.5" aria-hidden /> Sửa mục này
                     </Button>
                     {sec.status === "edited" && (
@@ -837,7 +867,7 @@ export function BookEditor({ bookId, onBack }: { bookId: string; onBack: () => v
                         size="sm"
                         onClick={() => setResetConfirm(true)}
                         className="gap-1.5"
-                        disabled={resetting}
+                        disabled={resetting || snapshot}
                       >
                         {resetting ? <Loader2 className="size-3.5 animate-spin" aria-hidden /> : <Undo2 className="size-3.5" aria-hidden />}
                         Phục hồi nguyên bản
@@ -902,7 +932,7 @@ export function BookEditor({ bookId, onBack }: { bookId: string; onBack: () => v
                     không bị ghi đè. Ctrl/⌘+S để lưu nhanh.
                   </p>
                   <div className="flex flex-wrap items-center gap-2">
-                    <Button size="sm" onClick={save} disabled={saving} className="gap-1.5">
+                    <Button size="sm" onClick={save} disabled={saving || snapshot} className="gap-1.5">
                       {saving ? <Loader2 className="size-3.5 animate-spin" aria-hidden /> : <Save className="size-3.5" aria-hidden />}
                       Lưu mục
                     </Button>

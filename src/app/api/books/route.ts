@@ -7,7 +7,8 @@
 // trang sách (@300 từ/trang) trả kèm để TB theo dõi tích luỹ trước khi biên tập.
 import { db } from "@/lib/db"
 import { guardApi } from "@/lib/auth"
-import { dbConnectivityMessage, isDbConnectivityError } from "@/lib/db-health"
+import { dbConnectivityMessage, isDbConnectivityError, isDbDownFast, markDbDown } from "@/lib/db-health"
+import { getBooksSnapshotResponse, snapshotAvailable } from "@/lib/book-snapshot"
 import { WORDS_PER_PAGE, type BookCard, type BookChapter, type BookChapterArticle, type BooksResponse } from "@/lib/types"
 
 export const dynamic = "force-dynamic"
@@ -15,6 +16,12 @@ export const dynamic = "force-dynamic"
 export async function GET() {
   const guard = await guardApi()
   if (guard) return guard
+  // PHƯƠNG ÁN C (19/12 · phần 2/2) — fast-fail: đã bắt lỗi kết nối trong 60s qua
+  // (down-cache db-health) + có snapshot → phục vụ giá sách thẳng từ
+  // db/book-snapshot.json, không đợi pool timeout 10s của Prisma.
+  if (isDbDownFast() && snapshotAvailable()) {
+    return Response.json(getBooksSnapshotResponse())
+  }
   try {
     const books = await db.book.findMany({
       where: { status: { not: "archived" } },
@@ -89,7 +96,13 @@ export async function GET() {
   } catch (e) {
     // 19/12 — Supabase 402 exceed_egress_quota + TCP 5432/6543 chặn → pool timeout:
     // trả 503 + thông điệp VI rõ ràng thay vì lỗi Prisma thô; lỗi khác giữ nguyên 500.
+    // PHƯƠNG ÁN C (phần 2/2): bắt lỗi kết nối → markDbDown (down-cache 60s cho các
+    // request kế) + trả giá sách từ db/book-snapshot.json nếu có; thiếu snapshot mới 503.
     if (isDbConnectivityError(e)) {
+      markDbDown()
+      if (snapshotAvailable()) {
+        return Response.json(getBooksSnapshotResponse())
+      }
       return Response.json({ error: dbConnectivityMessage() }, { status: 503 })
     }
     return Response.json({ error: (e as Error).message }, { status: 500 })

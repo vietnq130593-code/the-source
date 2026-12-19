@@ -2,6 +2,8 @@
 import { db } from "@/lib/db"
 import { guardApi } from "@/lib/auth"
 import { doiUrl } from "@/lib/research/doi"
+import { dbConnectivityMessage, isDbConnectivityError, isDbDownFast, markDbDown } from "@/lib/db-health"
+import { getArticleSnapshotResponse, snapshotAvailable } from "@/lib/book-snapshot"
 import type { ArticleDetail } from "@/lib/types"
 
 export const dynamic = "force-dynamic"
@@ -10,6 +12,14 @@ export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }
   const guard = await guardApi()
   if (guard) return guard
   const { slug } = await ctx.params
+  // PHƯƠNG ÁN C (19/12 · phần 2/2) — fast-fail: down-cache báo DB mất kết nối +
+  // có snapshot → phục vụ bài từ db/book-snapshot.json (sources/publish/metrics
+  // rỗng), không đợi pool timeout. Slug không có trong snapshot → 503.
+  if (isDbDownFast() && snapshotAvailable()) {
+    const snap = getArticleSnapshotResponse(slug)
+    if (snap) return Response.json(snap)
+    return Response.json({ error: dbConnectivityMessage() }, { status: 503 })
+  }
   try {
     const article = await db.article.findUnique({
       where: { slug },
@@ -89,6 +99,16 @@ export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }
     }
     return Response.json(detail)
   } catch (e) {
+    // PHƯƠNG ÁN C (phần 2/2): lỗi kết nối → markDbDown (down-cache 60s) + fallback
+    // snapshot (nếu slug có trong bản chụp); không có → 503 + thông điệp VI. Lỗi khác 500 như cũ.
+    if (isDbConnectivityError(e)) {
+      markDbDown()
+      if (snapshotAvailable()) {
+        const snap = getArticleSnapshotResponse(slug)
+        if (snap) return Response.json(snap)
+      }
+      return Response.json({ error: dbConnectivityMessage() }, { status: 503 })
+    }
     return Response.json({ error: (e as Error).message }, { status: 500 })
   }
 }

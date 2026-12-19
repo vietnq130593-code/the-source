@@ -8,6 +8,8 @@
 import { NextRequest } from "next/server"
 import { db } from "@/lib/db"
 import { guardApi } from "@/lib/auth"
+import { dbConnectivityMessage, isDbConnectivityError, isDbDownFast, markDbDown } from "@/lib/db-health"
+import { getManuscriptSnapshotResponse, snapshotAvailable } from "@/lib/book-snapshot"
 import {
   deleteManuscriptSection,
   isValidSectionKey,
@@ -24,6 +26,17 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ bookId: str
   if (guard) return guard
   const { bookId } = await ctx.params
   const key = req.nextUrl.searchParams.get("key")
+  // PHƯƠNG ÁN C (19/12 · phần 2/2) — fast-fail: down-cache báo DB mất kết nối +
+  // có snapshot → phục vụ bản thảo từ db/book-snapshot.json (outline lẫn nội dung
+  // một mục ?key=), không đợi pool timeout. Sách/khóa không có trong snapshot → 503.
+  if (isDbDownFast() && snapshotAvailable()) {
+    if (key && !isValidSectionKey(key)) {
+      return Response.json({ error: "Khóa mục bản thảo không hợp lệ" }, { status: 400 })
+    }
+    const snap = getManuscriptSnapshotResponse(bookId, key ?? undefined)
+    if (snap) return Response.json(snap)
+    return Response.json({ error: dbConnectivityMessage() }, { status: 503 })
+  }
   try {
     if (key) {
       if (!isValidSectionKey(key)) {
@@ -37,6 +50,17 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ bookId: str
     if (!outline) return Response.json({ error: "Không tìm thấy cuốn sách" }, { status: 404 })
     return Response.json(outline satisfies ManuscriptResponse)
   } catch (e) {
+    // PHƯƠNG ÁN C (phần 2/2): lỗi kết nối → markDbDown (down-cache 60s) + fallback
+    // snapshot; thiếu snapshot/sách không có trong snapshot → 503 + thông điệp VI.
+    // Lỗi khác giữ nguyên 500 như cũ.
+    if (isDbConnectivityError(e)) {
+      markDbDown()
+      if (snapshotAvailable()) {
+        const snap = getManuscriptSnapshotResponse(bookId, key ?? undefined)
+        if (snap) return Response.json(snap)
+      }
+      return Response.json({ error: dbConnectivityMessage() }, { status: 503 })
+    }
     return Response.json({ error: (e as Error).message }, { status: 500 })
   }
 }

@@ -69,3 +69,27 @@ export function isDbConnectivityError(e: unknown): boolean {
 export function dbConnectivityMessage(): string {
   return "Không kết nối được kho dữ liệu Supabase (dự án the-source). Supabase đang tạm giới hạn dịch vụ vì dự án đã vượt quota egress tháng — API trả lỗi 402 exceed_egress_quota — và cổng Postgres 5432/6543 hiện không kết nối được từ sandbox, nên mọi truy vấn cơ sở dữ liệu đều hết thời gian chờ. Toàn bộ dữ liệu sách và bài viết vẫn an toàn trên Supabase — không mất gì. Để khôi phục: TB mở dashboard Supabase, nâng cấp plan hoặc gỡ spend cap (hoặc đợi quota reset đầu chu kỳ tháng), sau đó bấm nút tải lại. Đây là lỗi hạ tầng dịch vụ, không phải lỗi nội dung hay mã ứng dụng."
 }
+
+// ── DOWN-CACHE 60s (Phương án C · phần 2/2 — 19/12) ─────────────────────────
+// Mỗi request rơi vào lỗi kết nối DB đều phải CHỜ pool timeout ~10s của Prisma
+// trước khi catch kịp — screen Dự án nạp /api/books + manuscript + article nên
+// một lần vào màn có thể treo 30-60s chỉ để rồi cũng nhận 503. Sau lỗi kết nối
+// ĐẦU TIÊN, markDbDown() ghi mốc "DB đang mất kết nối"; các request kế tiếp
+// isDbDownFast() trả true ngay lập tức → route fast-fail (503 nhanh) hoặc phục
+// vụ từ db/book-snapshot.json, KHÔNG đợi pool timeout mỗi lần. TTL 60 giây để
+// tự THỬ LẠI DB định kỳ: hết TTL thì request kế tiếp đỗ vào DB thật — nếu DB
+// đã hồi phục thì mọi thứ tự lành về đúng hành vi cũ, nếu vẫn lỗi thì mốc được
+// đặt lại. Cache nằm trên globalThis (sống theo server process, an toàn HMR).
+type DbHealthGlobal = typeof globalThis & { __tsDbDownUntil?: number }
+const dbg = globalThis as DbHealthGlobal
+
+/** Đánh dấu DB đang mất kết nối — đặt mốc fast-fail trong 60 giây (gọi khi vừa bắt isDbConnectivityError). */
+export function markDbDown(): void {
+  dbg.__tsDbDownUntil = Date.now() + 60_000
+}
+
+/** true khi trong vòng 60s qua có lỗi kết nối DB chưa hết hạn — request nên fast-fail/fallback thay vì đợi pool timeout. */
+export function isDbDownFast(): boolean {
+  const until = dbg.__tsDbDownUntil
+  return typeof until === "number" && Date.now() < until
+}

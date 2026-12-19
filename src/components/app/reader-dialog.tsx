@@ -146,6 +146,11 @@ export function ReaderDialog({ slug, onClose, onSwitch }: { slug: string | null;
                   <StatusBadge status={detail.status} />
                   <TierBadge tier={detail.tier} />
                   <LangBadge lang={detail.lang} />
+                  {/* PHƯƠNG ÁN C (19/12 · phần 2/2) — bài đang đọc từ db/book-snapshot.json:
+                      badge nhỏ nhạt báo rõ dữ liệu là bản chụp (nguồn/lịch/số liệu rỗng). */}
+                  {detail.snapshot && (
+                    <Badge variant="outline" className="text-[10px] text-muted-foreground">snapshot</Badge>
+                  )}
                   {detail.publish.map((p) => (
                     <PlatformBadge key={p.platform} platform={p.platform} />
                   ))}

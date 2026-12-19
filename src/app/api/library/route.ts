@@ -4,7 +4,7 @@
 import { NextRequest } from "next/server"
 import { db } from "@/lib/db"
 import { guardApi } from "@/lib/auth"
-import { dbConnectivityMessage, isDbConnectivityError } from "@/lib/db-health"
+import { dbConnectivityMessage, isDbConnectivityError, isDbDownFast, markDbDown } from "@/lib/db-health"
 import type { LibraryItem, LibraryResponse } from "@/lib/types"
 
 export const dynamic = "force-dynamic"
@@ -12,6 +12,11 @@ export const dynamic = "force-dynamic"
 export async function GET(req: NextRequest) {
   const guard = await guardApi()
   if (guard) return guard
+  // PHƯƠNG ÁN C (19/12 · phần 2/2) — fast-fail: down-cache báo DB mất kết nối →
+  // trả 503 ngay, không đợi pool timeout 10s (danh sách Thư viện không có snapshot).
+  if (isDbDownFast()) {
+    return Response.json({ error: dbConnectivityMessage() }, { status: 503 })
+  }
   try {
     const sp = req.nextUrl.searchParams
     const from = sp.get("from")
@@ -97,6 +102,7 @@ export async function GET(req: NextRequest) {
     // 19/12 — Supabase 402 exceed_egress_quota + TCP 5432/6543 chặn → pool timeout:
     // trả 503 + thông điệp VI rõ ràng thay vì lỗi Prisma thô; lỗi khác giữ nguyên 500.
     if (isDbConnectivityError(e)) {
+      markDbDown() // đặt mốc down-cache 60s — các request kế fast-fail, khỏi đợi pool timeout
       return Response.json({ error: dbConnectivityMessage() }, { status: 503 })
     }
     return Response.json({ error: (e as Error).message }, { status: 500 })

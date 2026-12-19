@@ -29,6 +29,7 @@ import { DomainBadge, ScoreBadge, StatusBadge } from "@/components/app/badges"
 import { fmtDateVN, relTime } from "@/components/app/format"
 import { Pager, usePager } from "@/components/app/pager"
 import { ReaderDialog } from "@/components/app/reader-dialog"
+import { SnapshotBanner } from "@/components/app/snapshot-banner"
 import { BookEditor } from "@/components/screens/book-editor"
 import {
   WORDS_PER_PAGE,
@@ -192,6 +193,7 @@ function ChapterArticleRow({
   index,
   editing,
   busy,
+  readOnly,
   onRead,
   onChanged,
 }: {
@@ -201,6 +203,7 @@ function ChapterArticleRow({
   index: number
   editing: boolean
   busy: boolean
+  readOnly: boolean
   onRead: (slug: string) => void
   onChanged: () => void
 }) {
@@ -208,6 +211,12 @@ function ChapterArticleRow({
   const [pending, setPending] = useState(false)
 
   async function act(fn: () => Promise<unknown>, okMsg: string) {
+    // PHƯƠNG ÁN C (19/12 · phần 2/2) — chế độ snapshot chỉ đọc: chặn thao tác ghi
+    // (dịch thứ tự / gỡ bài) bằng toast, không gửi request.
+    if (readOnly) {
+      toast({ title: "Chế độ snapshot chỉ đọc", description: "Không thể lưu khi kho dữ liệu ngắt kết nối — thao tác biên tập tạm khoá." })
+      return
+    }
     setPending(true)
     try {
       await fn()
@@ -261,7 +270,7 @@ function ChapterArticleRow({
             variant="ghost"
             size="icon"
             className="size-7"
-            disabled={isBusy || index === 0}
+            disabled={isBusy || readOnly || index === 0}
             aria-label={`Đưa bài ${index + 1} lên trên`}
             onClick={() => act(() => apiPatch(`/api/books/${bookId}/chapters/${chapterId}/articles`, { articleId: a.id, move: "up" }), "Đã dịch bài lên")}
           >
@@ -271,7 +280,7 @@ function ChapterArticleRow({
             variant="ghost"
             size="icon"
             className="size-7"
-            disabled={isBusy}
+            disabled={isBusy || readOnly}
             aria-label={`Đưa bài ${index + 1} xuống dưới`}
             onClick={() => act(() => apiPatch(`/api/books/${bookId}/chapters/${chapterId}/articles`, { articleId: a.id, move: "down" }), "Đã dịch bài xuống")}
           >
@@ -281,7 +290,7 @@ function ChapterArticleRow({
             variant="ghost"
             size="icon"
             className="size-7 text-destructive hover:text-destructive"
-            disabled={isBusy}
+            disabled={isBusy || readOnly}
             aria-label={`Gỡ bài ${a.title} khỏi chương`}
             onClick={() => act(() => apiDelete(`/api/books/${bookId}/chapters/${chapterId}/articles?articleId=${a.id}`), "Đã gỡ bài khỏi chương")}
           >
@@ -300,6 +309,7 @@ function ChapterSection({
   index,
   editing,
   busy,
+  readOnly,
   onRead,
   onChanged,
   onAssignArticles,
@@ -310,6 +320,7 @@ function ChapterSection({
   index: number
   editing: boolean
   busy: boolean
+  readOnly: boolean
   onRead: (slug: string) => void
   onChanged: () => void
   onAssignArticles: (ch: BookChapter) => void
@@ -321,6 +332,12 @@ function ChapterSection({
   const isBusy = busy || pending
 
   async function act(fn: () => Promise<unknown>, okMsg: string) {
+    // PHƯƠNG ÁN C (19/12 · phần 2/2) — chế độ snapshot chỉ đọc: chặn xoá chương
+    // bằng toast, không gửi request.
+    if (readOnly) {
+      toast({ title: "Chế độ snapshot chỉ đọc", description: "Không thể lưu khi kho dữ liệu ngắt kết nối — thao tác biên tập tạm khoá." })
+      return
+    }
     setPending(true)
     try {
       await fn()
@@ -354,7 +371,7 @@ function ChapterSection({
               variant="ghost"
               size="icon"
               className="size-7"
-              disabled={isBusy}
+              disabled={isBusy || readOnly}
               aria-label={`Chỉnh sửa chương ${index + 1}`}
               onClick={() => onEditChapter(ch)}
             >
@@ -364,7 +381,7 @@ function ChapterSection({
               variant="ghost"
               size="icon"
               className="size-7 text-destructive hover:text-destructive"
-              disabled={isBusy}
+              disabled={isBusy || readOnly}
               aria-label={`Xoá chương ${index + 1}: ${ch.title}`}
               onClick={() => act(() => apiDelete(`/api/books/${bookId}/chapters/${ch.id}`), "Đã xoá chương (bài được gỡ về trạng thái chưa phân chương)")}
             >
@@ -385,6 +402,7 @@ function ChapterSection({
               index={i}
               editing={editing}
               busy={isBusy}
+              readOnly={readOnly}
               onRead={onRead}
               onChanged={onChanged}
             />
@@ -402,7 +420,7 @@ function ChapterSection({
             variant="outline"
             size="sm"
             className="min-h-9 gap-1.5"
-            disabled={isBusy}
+            disabled={isBusy || readOnly}
             onClick={() => onAssignArticles(ch)}
           >
             <ListPlus className="size-4" aria-hidden /> Gán bài vào chương
@@ -417,11 +435,13 @@ function ChapterSection({
 function AssignArticlesDialog({
   bookId,
   chapter,
+  readOnly,
   onClose,
   onChanged,
 }: {
   bookId: string
   chapter: BookChapter | null
+  readOnly: boolean
   onClose: () => void
   onChanged: () => void
 }) {
@@ -453,6 +473,12 @@ function AssignArticlesDialog({
 
   async function assign(articleId: string) {
     if (!chapter) return
+    // PHƯƠNG ÁN C (19/12 · phần 2/2) — chế độ snapshot chỉ đọc: chặn gán bài
+    // vào chương bằng toast (nút Gán cũng đã disable — đây là lớp phòng thủ).
+    if (readOnly) {
+      toast({ title: "Chế độ snapshot chỉ đọc", description: "Không thể lưu khi kho dữ liệu ngắt kết nối — thao tác biên tập tạm khoá." })
+      return
+    }
     setAssigning(articleId)
     try {
       await apiPost(`/api/books/${bookId}/chapters/${chapter.id}/articles`, { articleId })
@@ -541,7 +567,7 @@ function AssignArticlesDialog({
                         variant="outline"
                         size="sm"
                         className="min-h-9 shrink-0"
-                        disabled={assigning !== null}
+                        disabled={assigning !== null || readOnly}
                         onClick={() => assign(c.id)}
                         aria-label={`Gán bài ${c.title} vào chương ${chapter.title}`}
                       >
@@ -567,11 +593,13 @@ function AssignArticlesDialog({
 function ChapterFormDialog({
   bookId,
   chapter,
+  readOnly,
   onClose,
   onSaved,
 }: {
   bookId: string
   chapter: BookChapter | null // null = tạo mới
+  readOnly: boolean
   onClose: () => void
   onSaved: () => void
 }) {
@@ -582,6 +610,12 @@ function ChapterFormDialog({
   const [error, setError] = useState<string | null>(null)
 
   async function save() {
+    // PHƯƠNG ÁN C (19/12 · phần 2/2) — chế độ snapshot chỉ đọc: chặn lưu form
+    // chương (thêm mới/cập nhật) bằng toast, không gửi request.
+    if (readOnly) {
+      toast({ title: "Chế độ snapshot chỉ đọc", description: "Không thể lưu khi kho dữ liệu ngắt kết nối — thao tác biên tập tạm khoá." })
+      return
+    }
     if (!title.trim()) {
       setError("Tên chương không được rỗng")
       return
@@ -640,7 +674,7 @@ function ChapterFormDialog({
           <Button variant="outline" onClick={onClose} disabled={saving}>
             Huỷ
           </Button>
-          <Button onClick={save} disabled={saving || !title.trim()}>
+          <Button onClick={save} disabled={saving || readOnly || !title.trim()}>
             {saving && <Loader2 className="size-4 animate-spin" aria-hidden />} {chapter ? "Lưu" : "Thêm chương"}
           </Button>
         </DialogFooter>
@@ -653,6 +687,7 @@ function ChapterFormDialog({
 function BookDialog({
   book,
   editing,
+  readOnly,
   onToggleEditing,
   onClose,
   onRead,
@@ -664,6 +699,7 @@ function BookDialog({
 }: {
   book: BookCard | null
   editing: boolean
+  readOnly: boolean
   onToggleEditing: (v: boolean) => void
   onClose: () => void
   onRead: (slug: string) => void
@@ -678,6 +714,12 @@ function BookDialog({
   const pager = usePager(book?.chapters.length ?? 0, book?.id)
   const moveChapter = async (ch: BookChapter, dir: "up" | "down") => {
     if (!book) return
+    // PHƯƠNG ÁN C (19/12 · phần 2/2) — chế độ snapshot chỉ đọc: chặn dịch thứ tự
+    // chương bằng toast, không gửi request (nút mũi tên cũng đã disable).
+    if (readOnly) {
+      toast({ title: "Chế độ snapshot chỉ đọc", description: "Không thể lưu khi kho dữ liệu ngắt kết nối — thao tác biên tập tạm khoá." })
+      return
+    }
     try {
       await apiPatch(`/api/books/${book.id}/chapters/${ch.id}`, { move: dir })
       onChanged()
@@ -713,6 +755,8 @@ function BookDialog({
               className="min-h-9 ml-auto gap-1.5"
               onClick={() => onToggleEditing(!editing)}
               aria-pressed={editing}
+              disabled={readOnly}
+              title={readOnly ? "Chế độ snapshot chỉ đọc — biên tập tạm khoá đến khi DB khôi phục" : undefined}
             >
               <Pencil className="size-3.5" aria-hidden /> {editing ? "Đang chỉnh sửa" : "Chỉnh sửa chương"}
             </Button>
@@ -770,6 +814,7 @@ function BookDialog({
                       size="sm"
                       className="min-h-9 gap-1.5"
                       onClick={() => onAddChapter(b.id)}
+                      disabled={readOnly}
                     >
                       <Plus className="size-4" aria-hidden /> Thêm chương
                     </Button>
@@ -814,6 +859,7 @@ function BookDialog({
                           index={pager.start + i}
                           editing={editing}
                           busy={false}
+                          readOnly={readOnly}
                           onRead={onRead}
                           onChanged={onChanged}
                           onAssignArticles={onAssignArticles}
@@ -874,6 +920,10 @@ export function ProjectsScreen() {
   }, [reloadKey])
 
   const books = useMemo(() => data?.books ?? [], [data])
+  // PHƯƠNG ÁN C (19/12 · phần 2/2) — /api/books fallback sang db/book-snapshot.json
+  // gắn cờ `snapshot` → hiển thị banner amber + khoá mọi thao tác biên tập
+  // (nút disable + toast). DB hồi phục → response không còn cờ → mọi thứ như cũ.
+  const snapshot = data?.snapshot === true
   const pager = usePager(books.length)
   const dialogBook = useMemo(
     () => books.find((b) => b.id === dialogBookId) ?? null,
@@ -899,6 +949,9 @@ export function ProjectsScreen() {
           <em>Hàng chờ duyệt</em>, đọc tại <em>Thư viện</em>.
         </p>
       </div>
+
+      {/* PHƯƠNG ÁN C — banner amber khi giá sách đang phục vụ từ snapshot */}
+      {snapshot && <SnapshotBanner snapshotAt={data?.snapshotAt} />}
 
       {error ? (
         <Alert variant="destructive">
@@ -965,6 +1018,7 @@ export function ProjectsScreen() {
       <BookDialog
         book={dialogBook}
         editing={editing}
+        readOnly={snapshot}
         onToggleEditing={setEditing}
         onClose={() => setDialogBookId(null)}
         onRead={(slug) => setReadingSlug(slug)}
@@ -980,6 +1034,7 @@ export function ProjectsScreen() {
       <AssignArticlesDialog
         bookId={assignTo?.bookId ?? ""}
         chapter={assignTo?.chapter ?? null}
+        readOnly={snapshot}
         onClose={() => setAssignTo(null)}
         onChanged={reload}
       />
@@ -987,6 +1042,7 @@ export function ProjectsScreen() {
         <ChapterFormDialog
           bookId={chapterForm.bookId}
           chapter={chapterForm.chapter}
+          readOnly={snapshot}
           onClose={() => setChapterForm(null)}
           onSaved={() => {
             setChapterForm(null)

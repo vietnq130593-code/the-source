@@ -154,6 +154,10 @@ export type ArticleDetail = {
   reviews: ReviewCard[]
   publish: { platform: string; status: string; plannedAt: string; publishedAt: string | null; canonicalUrl: string | null; note: string | null }[]
   metrics: { platform: string; metricDate: string; views: number; reads: number; engagements: number; followers: number; earnings: number }[]
+  // PHƯƠNG ÁN C (19/12 · phần 2/2) — trình đọc bài từ db/book-snapshot.json khi DB mất kết nối;
+  // snapshot không có nguồn/lịch đăng/số liệu → các mảng trên trả rỗng [].
+  snapshot?: true
+  snapshotAt?: string
 }
 
 export type ProjectCard = {
@@ -246,6 +250,10 @@ export type BookCard = {
 
 export type BooksResponse = {
   books: BookCard[]
+  // PHƯƠNG ÁN C (19/12 · phần 2/2) — response được phục vụ từ db/book-snapshot.json
+  // khi Supabase mất kết nối: cờ snapshot + thời điểm bản chụp (chỉ xuất hiện ở chế độ fallback).
+  snapshot?: true
+  snapshotAt?: string
 }
 
 // ── BẢN THẢO BIÊN TẬP SÁCH (09/12/2026 · TB chỉ thị) — nút "Biên tập" trong
@@ -344,6 +352,9 @@ export type ManuscriptResponse = {
   book: ManuscriptBookInfo
   stats: ManuscriptStats
   sections: ManuscriptSectionMeta[]
+  // PHƯƠNG ÁN C (19/12 · phần 2/2) — bản thảo đọc từ db/book-snapshot.json khi DB mất kết nối.
+  snapshot?: true
+  snapshotAt?: string
 }
 
 // Nội dung đầy đủ của một mục khi TB mở mục đó trong trình biên tập
@@ -354,6 +365,9 @@ export type ManuscriptSectionContent = {
   wordCount: number
   langUsed: "vi" | "en" | null
   updatedAt: string | null
+  // PHƯƠNG ÁN C (19/12 · phần 2/2) — nội dung mục đọc từ snapshot khi DB mất kết nối.
+  snapshot?: true
+  snapshotAt?: string
   chapter: { id: string; title: string; order: number } | null
   article: {
     id: string
