@@ -1,0 +1,6 @@
+     2022 | §7.8 | feed:CO | ate. Self-Ask, from Press et al. in 2022, decomposes a complex question into
+      95% | §7.8 | feed:CO | k's compositionality gap is stark — 95% accuracy on individual sub-questions
+      65% | §7.8 | feed:CO | dividual sub-questions collapses to 65% on the fully integrated problem — an
+      78% | §7.8 | feed:CO | ReAct's checkpoints course-correct: 78% against Self-Ask's 65% on complex re
+      82% | §7.8 | feed:CO |  catches errors during refinement — 82% overall, most errors front-loaded in
+      40% | §7.8 | feed:CO | runs the other way: Self-Ask needed 40% fewer computational resources than R

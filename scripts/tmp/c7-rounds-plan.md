@@ -363,7 +363,8 @@ bảng 2.3 (heading cụ thể chốt khi viết skeleton đợt 2 theo giọng 
       §7.4 2.318 · §7.6 1.951 · body 12.820 · verify 128 PASS/0 FAIL)
 - [x] Đợt 7 — mở rộng 3: cụm DRAGIN (bài lớn nhất) +2.500–2.800 (thực hiện 6 khối D1.1–D1.6: +2.524 ·
       §7.5 3.284 · body 15.344 · verify 120 PASS / 0 FAIL)
-- [ ] Đợt 8 — mở rộng 4: cụm agentic decomposition +2.500–2.900
+- [x] Đợt 8 — mở rộng 4: cụm agentic decomposition +2.500–2.900 (thực hiện 10 khối G1.1–G1.5/H1.1–H1.5: +2.708 ·
+      §7.8 2.056 · §7.9 1.537 · body 18.052 · verify 138 PASS/0 FAIL · numcheck 6/6 + probe 4/4)
 - [ ] Đợt 9 — mở rộng 5: cụm deep research sparse reading +2.500–2.800
 - [ ] Đợt 10 — mở rộng 6: cụm efficiency depth + caching +3.100–3.500
 - [ ] Đợt 11 — cổng sàn ≥22.000 + gap-scan 11 hệ + rà lặp chéo + probes + card-check

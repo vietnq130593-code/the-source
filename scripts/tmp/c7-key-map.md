@@ -582,3 +582,83 @@ agentic frameworks & subgraph (b4) — core cụm 3.707, đích **+2.500–2.900
 §7.8 536 → 2.000–2.100 · §7.9 349 → 1.450–1.550; §7.8+§7.9 LIỀN KỀ → splice MỘT VÙNG LIÊN TỤC
 §7.8→§7.9 khuôn đợt 5; lưu ý subgraph §7.9 không lặp ch5 §5.8 + 'MegaRAG' giữ 1 lượt §7.9 +
 [136] first @§7.9 không được dịch trước vùng). Sau đợt 8 body kỳ vọng ~17.900–18.100.
+
+---
+
+## ĐỢT 8 (19/12/2026) — mở rộng 4: cụm agentic decomposition §7.8 (b9 Self-Ask/ReAct) + §7.9 (b4 frameworks) (c7-r7-finalize.mjs · verify 138 PASS / 0 FAIL)
+
+TB lệnh "Tiến hành đợt 8" (phiên 18/12 prep xong draft + draftcheck 74 PASS/0 FAIL — commit
+8786da0; kẹt chờ DB: sandbox chặn TCP 5432/6543 pooler từ ~02:00 UTC 19/12 do Supabase restricted
+exceed_egress_quota; 19/12 key Supabase service_role/anon cấp lại qua Management API + TCP hồi
+thông → pipeline chạy trọn). 5+5 khối worklist cụm 4 (G1.1–G1.5 b9 · H1.1–H1.5 b4 · core cụm
+3.707) triển khai theo cột claim + cột trích; splice MỘT VÙNG LIÊN TỤC §7.8+§7.9 (head
+intro+§7.1–§7.7 + draft + tail §7.10–§7.12 — head/tail byte-identical); khuôn đợt 5/6/7. Kết quả band:
+
+| mục | trước → sau | band CỨNG | khối (per-block thực) |
+|---|---|---|---|
+| §7.8 Self-Ask and ReAct: Two Philosophies of Decomposition | 536 → **2.056** | 2.000–2.100 | 5 khối: 415/407/407/415/403 |
+| §7.9 Agentic Frameworks and Subgraph Retrieval | 349 → **1.537** | 1.450–1.550 | 5 khối: 300/309/305/298/318 |
+
+Delta cụm **+2.708** (band +2.500–2.900) · body **15.344 → 18.052** (band kiểm 17.800–18.200 ·
+băng kế hoạch 16.500–19.000). Trích vùng 41 → **118 lượt (+77)**: §7.8 57/2 nguồn {24, 95} ·
+§7.9 61/10 nguồn {3, 12, 14, 15, 28, 37, 61, 65, 84, 136} — toàn body **671 → 748 lượt / 53
+nguồn** (0 nguồn mới, 0 renumber; refs [1]–[143] + appendix BYTE-IDENTICAL cấu trúc đợt 3).
+0 bracket [137]+ trong vùng; first-appearance [126]–[143] BẤT BIẾN monotonic toàn body; [136]
++2 lượt mới đúng @§7.9 (first không dịch — giữ 3 lượt tổng vs skeleton 1 + thiết kế 2);
+[129]–[135] @§7.6 tăng dần + [137]/[138] @§7.10 + [139]–[143] @§7.11 không đổi. 30/30 câu
+skeleton đợt 2–4 NGUYÊN VĂN + thứ tự + 10 anchor 1-câu tăng dần (1 anchor/khối — quy tắc
+đợt 5/6/7). Claims-một-lần 19/19 vùng (16 số = 0 vùng · 95% ×1 · 65% ×2 · 78% ×1 · 82% ×1 ·
+40% ×1 mức skeleton b9) + 17/17 toàn body sau ghép (40-60% ×6 · 20-30% ×3 · up-to-30 ×1 ·
+35% ×2 · 3-5-times ×2 · 20-60% ×1 · 40-to-60-percent ×1 · 2-5% ×1 · $0.10 ×2 · $1.00 ×1 ·
+$200-300K ×1 · 28/22% ×0 · 95% ×1 · 65% ×2 · 78% ×1 · 82% ×1 · 40% ×3). 0/32 name-drop cấm
++ SkinMind/CommunityKG/ReCAP/ReSearch/FLARE/DRAGIN/Search-o1 KHÔNG named trong vùng; IRCoT
+vùng đúng 5 (toàn body 15 giữ) · MegaRAG 1 · Talk2Doc 1 · scene-graph 1 · 'Section 7.4'
+crossref skeleton 1 (§7.5 giữ 1) · 衜 dự trữ cụm 4 KHÔNG TIÊU (robotics 1 · physical
+environments 1 · scene-graph 1 · SG2/embodied/Evidence-Governed 0 · grounding 1/grounded
+0/grounds 3). 0 shingle 10-từ vùng mới ↔ 6 chương cũ + §7.1–§7.7 + §7.10–§7.12 + intro +
+nội vùng §7.8↔§7.9 (24 cặp toàn PASS). Numcheck **6/6 số** §7.8 nguyên văn b9 (2022/95%/65%/
+78%/82%/40% — chuẩn hoá dash/comma, lọc heading + crossref + tên riêng) + §7.9 0 số (b4 không
+metrics — N hợp lệ) + **4/4 probe số card** (compositionality gap 95% vs 65% · ReAct 78% vs
+Self-Ask 65% · IRCoT verification 82% · Self-Ask 40% fewer resources).
+
+### Sản phẩm đợt 8
+| tư liệu | nội dung |
+|---|---|
+| `c7-r7-dump.mjs` → `c7-r7-body.md` + `c7-r7-cur-s78.md` + `c7-r7-cur-s79.md` | dump baseline body 15.344 từ + snapshot §7.8 (536) + §7.9 (349) — input gốc của splice |
+| `c7-r7-b9-source.md` + `c7-r7-b4-source.md` | slice toàn văn bài gốc b9/b4 (nguyên liệu card cụm 4) |
+| `c7-r7-parts.json` + `c7-r7-patch-parts.mjs` + `c7-r7-assemble.mjs` → `c7-r7-draft.md` | 10 khối prose G1.1–G1.5/H1.1–H1.5 + patch 2 trích [136] thừa → [14] (đối chiếu b4[8] TRIO) + lắp skeleton 30 câu nguyên văn quanh prose (curly apostrophe chuẩn hoá theo body) |
+| `c7-r7-draftcheck.cjs` | pre-check draft trước splice (heading + 5+5 khối + pool + band kép + claims + 衜 + skeleton 30 + 10 anchor + shingle offline: **74 PASS / 0 FAIL**) |
+| `c7-r7-finalize.mjs` (+ bản REST `c7-r7-finalize-rest.mjs` + shim `c7-r7-rest-db.mjs` dựng lúc TCP bị chặn) | guard idempotent (lần 2 thoát 'ĐÃ MỞ RỘNG', byte không đổi) + backup `c7-r7-backups/body-before-expand.md` (15.344 từ) + splice MỘT VÙNG + verify-sau-ghi byte-khớp |
+| `c7-r7-verify.mjs` → `c7-r7-verify-output.txt` | **138 PASS / 0 FAIL** (14 nhóm: cấu trúc 13 mục · vùng không đụng head/tail/refs/appendix byte-identical · band per-section CỨNG + per-block · pool + 0 [137]+ + 0 treo · first-appearance · skeleton 30 + 10 anchor · claims + số vùng · name-drop + giữ mức · 衜 5 probe · shingle 24 cặp · 0 Việt/CJK · toàn sách refs 143 + 7 chương 7.184/6.357/11.321/12.346/21.020/20.443/18.052 + preface 929 + byte-stable 6 chương cũ · idempotent · trích delta) |
+| `c7-r7-numcheck.mjs` → `c7-r7-number-raw.txt` | 6/6 số §7.8 nguyên văn b9 + 0/0 §7.9 (N hợp lệ) + 4/4 probe card |
+
+### Ghi chú kỹ thuật đợt 8
+1. **Splice MỘT VÙNG LIÊN TỤC §7.8+§7.9 (khác đợt 6 hai-vùng):** hai mục kề nhau không có
+   ranh giới giữa → head + draft(hai mục) + tail; điểm cắt thứ tự an toàn: đầu §7.8 / đầu
+   §7.10. Draft 5+5 khối đúng thứ tự G1.1→G1.5 + H1.1→H1.5; P4 skeleton tách đôi tại
+   'Applications follow the failure modes:' → G1.4/G1.5; Q3 tách ba tại 'The synergy of the
+   two is the point:' + 'The unsolved problem is scale:' → H1.3/H1.4 + S4/S5 quanh H1.5.
+2. **Bối cảnh vận hành:** đợt 8 là đợt đầu chạy xuyên chặn hạ tầng — Supabase restricted
+   exceed_egress_quota (Management API /v1 trả 402 'exceed_egress_quota', pooler TCP timeout
+   ~02:00 UTC 19/12) → dựng biến thể REST (PostgREST :443 + service_role key) cho 4 script;
+   TCP hồi thông trước khi chạy → dùng bản Prisma gốc; key anon/service_role/publishable
+   đã đưa vào .env/.env.local 19/12 (sbp_ token TB cấp). Nguyên nhân egress: cột vec pgvector
+   bị drop sau db:push khiến vectorTopK rơi đường cosine-TS kéo cột embed JSON (~25KB/node ×
+   1.782 node ≈ 44MB/lần gọi) qua kết nối межregion; đã CHẠY LẠI `EMBED_DIM=2048 bun
+   scripts/pgvector-upgrade.ts` 19/12 (vec halfvec(2048) + HNSW backfill 1.782 node + fts GIN)
+   → đường ANN trong DB hoạt động trở lại.
+3. **Ownership giữ:** §7.8 b9 sở hữu Self-Ask vs ReAct card (2022 Press et al. · compositionality
+   95→65 · ReAct 78/82 · 40% resources); §7.9 b4 sở hữu frameworks + subgraph strategies
+   (MegaRAG 1 · Talk2Doc 1 · scene-graph 1 mức skeleton); 'subgraph' §7.9 không lặp ch5 §5.8
+   (0 shingle xác); 衜 cụm 4 giữ nguyên cho đợt 11b.
+
+### Trạng thái toàn sách sau đợt 8
+References **143 nguyên vẹn byte** · appendix **7 khối nguyên vẹn** · body 7 chương
+**7.184/6.357/11.321/12.346/21.020/20.443/18.052** + preface 929 · **0 trích treo toàn sách**
+(143 nguồn dùng) · 6 chương cũ byte-stable (50036/42782/73682/82425/143222/138387 chars).
+
+**Sau đợt 8 → đợt 9:** mở rộng cụm 5 deep research §7.10 Sparse Reading/ReSearch (b1 —
+bài trục core 3.330, đợt riêng) — đích **+2.500–2.800** (band CỨNG bảng 2.3: §7.10 hiện
+766 → 3.050–3.250). Lưu ý ReSearch card chính @§7.10 (104/206 lượt b1); các lần nhắc
+§7.1–§7.9/§7.11 giữ tham chiếu ngắn; pool trích chốt khi dump đợt 9. Sau đợt 9 body kỳ
+vọng ~20.600–21.000 (băng kế hoạch đợt 9: 19.000–21.800).
