@@ -1,0 +1,139 @@
+  PASS  body tổng 20.300-20.580 (band kiểm đợt 9) — 20425 từ (18.052 + 2373)
+  PASS  body đúng 20.425 sau mở rộng — 20425
+  PASS  12 heading §7.1-§7.12 đúng số + NGUYÊN TÊN — 7.1,7.2,7.3,7.4,7.5,7.6,7.7,7.8,7.9,7.10,7.11,7.12
+  PASS  heading vùng nguyên tên: 7.10 Deep Research and the Cost of Reading
+  PASS  intro ~274 từ nguyên vẹn (13 mục = intro + 12) — 274 từ
+  PASS  0 heading ###
+  PASS  0 placeholder {{ch7-
+  PASS  0 TODO/XXX/undefined/NaN
+  PASS  công thức cosine fenced còn nguyên (§7.11 không đụng)
+  PASS  head (intro + §7.1-§7.9) byte-identical — 109203 chars
+  PASS  tail (§7.11-§7.12) byte-identical — 6874 chars
+  PASS  §7.10 mở rộng 766 → 3.139 từ (thay 7 đoạn bằng 10 khối) — 3139 từ
+  PASS  diff backup↔body mới: mọi dòng đổi chỉ trong vùng §7.10 (head/tail đã byte-khớp) — 28 dòng đổi toàn bộ
+  PASS  refs 143 mục liên tục [1]-[143] (đợt 9 không đụng đánh số)
+  PASS  refs BYTE-IDENTICAL cấu trúc đợt 3
+  PASS  appendix BYTE-IDENTICAL cấu trúc đợt 3 (18 chú giải + 6 datasets nguyên vẹn)
+  PASS  appendix 7 khối chương đúng thứ tự
+  PASS  §7.10 đạt band CỨNG 3.050-3.250 — 766 → 3139
+  PASS  §7.10 đủ 10 khối worklist I1.1-I1.10 — 307/310/309/309/305/314/311/324/323/318
+  PASS  per-block §7.10 trong 275-356 (±10% ước 305-324) — 307/310/309/309/305/314/311/324/323/318
+  PASS  per-block §7.10 chặt 305-324 (mục tiêu worklist) — 307/310/309/309/305/314/311/324/323/318
+  PASS  delta cụm +2.284-2.484 (tính lại từ skeleton thực 766 — đích CỨNG bảng 2.3 ưu tiên; band kế hoạch +2.500-2.800 dựng trên ước 680-750) — +2373
+  PASS  các mục ngoài vùng không đổi (1.833/1.120/1.418/2.318/3.284/1.951/504/2.056/1.537/730/261) — 1833/1120/1418/2318/3284/1951/504/2056/1537/730/261
+  PASS  §7.10 pool hợp lệ {12,16,21,24,130,137,138} — 118 lượt (thiết kế: [12] 31 · [16] 7 · [21] 43 · [24] 18 · [130] 2 · [137] 10 · [138] 7) — 118 lượt/7 nguồn: 12,16,21,24,130,137,138
+  PASS  0 bracket [139]+ trong vùng — max = 138
+  PASS  0 trích treo body (mọi [n] có entry refs 143)
+  PASS  appendix 0 trích treo
+  PASS  18 nguồn mới [126]-[143] đều còn dùng (không mất nguồn nào)
+  PASS  chuỗi first-appearance [126]→[143] monotonic tăng dần (bất biến đợt 3-8) — 126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143
+  PASS  [129]-[135] first-appearance ĐỀU @§7.6 + thứ tự tăng dần trong mục
+  PASS  [136] first @§7.9 · [137]/[138] @§7.10 (137 TRƯỚC 138) · [139]-[143] @§7.11 (không đổi mục)
+  PASS  24/24 câu skeleton đợt 2-4 nguyên văn trong body mới — 24/24
+  PASS  thứ tự tương đối giữ nguyên (0 vi phạm)
+  PASS  anchor: I1.1 culminates nguyên văn + đúng thứ tự
+  PASS  anchor: I1.2 continuous-loop nguyên văn + đúng thứ tự
+  PASS  anchor: I1.3 four-failures nguyên văn + đúng thứ tự
+  PASS  anchor: I1.4 seventy-cut nguyên văn + đúng thứ tự
+  PASS  anchor: I1.5 supplies-depth nguyên văn + đúng thứ tự
+  PASS  anchor: I1.6 hypothesis-driven nguyên văn + đúng thứ tự
+  PASS  anchor: I1.7 role-allocation nguyên văn + đúng thứ tự
+  PASS  anchor: I1.8 sixty-baseline nguyên văn + đúng thứ tự
+  PASS  anchor: I1.9 road-ahead nguyên văn + đúng thứ tự
+  PASS  anchor: I1.10 distributional nguyên văn + đúng thứ tự
+  PASS  thứ tự 10 anchor tăng dần (quy tắc đợt 5-8: 1 anchor = 1 câu)
+  PASS  '40-60%' toàn body 6 (5 claim + 1 ledger §7.12) — vùng 0 — thực 6 · vùng 0
+  PASS  '20-30%' toàn body 3 (§7.1 · §7.3 · §7.5) — vùng 0 — thực 3 · vùng 0
+  PASS  'up to 30%' 1 lượt @§7.5 (giữ — vùng 0)
+  PASS  '35%' đúng 2 lượt đều @§7.1
+  PASS  '3-5 times' 2 (§7.1 + ledger §7.12) — thực 2
+  PASS  '3-5' 0 lượt trong vùng
+  PASS  '20-60%' (ledger) 1 lượt @§7.1 — thực 1
+  PASS  '40 to 60 percent' 1 lượt @§7.4 (ngoài vùng)
+  PASS  '2-5%' 1 lượt @§7.4
+  PASS  '$0.10' đúng 2 lượt đều @§7.4
+  PASS  '$1.00' 1 lượt @§7.4
+  PASS  '$200,000-$300,000' 1 lượt @§7.4
+  PASS  STAR-RAG 28%/22% = 0 (ch2 sở hữu)
+  PASS  chống lặp ch3 §4.3: 0 '50-60%' · 0 '90%' · 0 '50-70%'
+  PASS  chống lặp ch6 §6.1: 0 'token savings'
+  PASS  chống lặp ch6 §6.5: 0 'at savings of up to 60% of the tokens'
+  PASS  '95%' 1 lượt @§7.8 (b9 giữ)
+  PASS  '65%' đúng 2 lượt đều @§7.8
+  PASS  '78%' 1 lượt @§7.8
+  PASS  '82%' 1 lượt @§7.8
+  PASS  '40%' 3 lượt toàn body (§7.1 + §7.7 + §7.8 — vùng 0)
+  PASS  '60-70%' 1 lượt @§7.10 (b1 sở hữu)
+  PASS  'up to 70%' 2 lượt đều @§7.10 (s9 cơ chế + chốt I1.10)
+  PASS  'up to 60%' 2 lượt đều @§7.10 (s19 cơ chế + chốt I1.10)
+  PASS  mọi số dữ liệu vùng thấy nguyên văn trong bài nuôi (§7.10→b1; lọc heading/citations) — thiếu: 0 · dò: 60,70%,60%
+  PASS  0/33 name-drop cấm (kể cả prose mới)
+  PASS  SkinMind KHÔNG named (giữ mức skeleton)
+  PASS  CommunityKG KHÔNG named (giữ mức skeleton)
+  PASS  ReCAP KHÔNG named (mức skeleton: chỉ [39] + mô tả)
+  PASS  ReSearch literal = 0 toàn body (dương tính giả — không name-drop)
+  PASS  TRIO 1 lượt toàn body (§7.1 — giữ mức)
+  PASS  FRAG 1 lượt toàn body (§7.1 — giữ mức)
+  PASS  CobbleAI 1 lượt toàn body (§7.1)
+  PASS  MemOnce 2 lượt (§7.2 + §7.11 — giữ mức)
+  PASS  StructRAG giữ mức (heading + intro + §7.3) — 3 lượt
+  PASS  MegaRAG 1 lượt @§7.9 (giữ mức)
+  PASS  Talk2Doc 1 lượt @§7.9 (giữ mức)
+  PASS  'scene-graph' 1 lượt @§7.9 (giữ mức 衜 đợt 8)
+  PASS  FLARE 16 lượt giữ (vùng 0 — §7.4 7 + §7.5 7 + intro/ledger)
+  PASS  DRAGIN 12 lượt giữ (vùng 0)
+  PASS  Search-o1 5 lượt giữ (vùng 0)
+  PASS  IRCoT 15 lượt giữ (vùng 0)
+  PASS  Self-Ask 20 lượt giữ (vùng 0)
+  PASS  ReAct 18 lượt giữ (vùng 0)
+  PASS  'Section 7.4' toàn body 2 (§7.5 1 + §7.8 1 — vùng 0)
+  PASS  'Section 7.5' @§7.4 giữ đúng 1
+  PASS  'Forward-Looking' 1 lượt giữ @§7.5
+  PASS  'token-level' @§7.4 giữ đúng 1
+  PASS  衜 (1) b1[7] Theory-of-Mind multi-agent collaboration: 'role allocation' giữ đúng 1 clause @§7.10 (không mở rộng 50-70)
+  PASS  衜 (1b) 'collaborative reasoning' giữ đúng 1 clause @§7.10
+  PASS  衜 (2) b1[6] Inner Monologue embodied planning: 'hypothesis' giữ đúng 1 clause @§7.10 (không mở rộng 50-70)
+  PASS  衜 (2b) 'Inner Monologue'/'embodied'/'Inner' KHÔNG named trong vùng (mức 0-bằng-chứng)
+  PASS  衜 (3) b1[5] Agentic AI evaluation taxonomy: 'frameworks' giữ đúng 3 mức skeleton @§7.10 (evaluation + designed + self-improving — không mở rộng 60-80)
+  PASS  衜 (3b) 'taxonomy' 0 trong vùng
+  PASS  衜 (3c) 'Theory' 0 trong vùng (Theory-of-Mind không named)
+  PASS  0 shingle vùng mới ↔ ch0 "The RAG Evolution Map"
+  PASS  0 shingle vùng mới ↔ ch1 "Query Transformation — F"
+  PASS  0 shingle vùng mới ↔ ch2 "Fusion & Rerank — Mergin"
+  PASS  0 shingle vùng mới ↔ ch3 "Retrieval Units & Contex"
+  PASS  0 shingle vùng mới ↔ ch4 "Summary Trees & Knowledg"
+  PASS  0 shingle vùng mới ↔ ch5 "Self-Reflection & Retrie"
+  PASS  TỔNG 0 shingle vùng ↔ 6 chương cũ
+  PASS  0 shingle vùng mới ↔ §7.1 (nội chương)
+  PASS  0 shingle vùng mới ↔ §7.2 (nội chương)
+  PASS  0 shingle vùng mới ↔ §7.3 (nội chương)
+  PASS  0 shingle vùng mới ↔ §7.4 (nội chương)
+  PASS  0 shingle vùng mới ↔ §7.5 (nội chương)
+  PASS  0 shingle vùng mới ↔ §7.6 (nội chương)
+  PASS  0 shingle vùng mới ↔ §7.7 (nội chương)
+  PASS  0 shingle vùng mới ↔ §7.8 (nội chương)
+  PASS  0 shingle vùng mới ↔ §7.9 (nội chương)
+  PASS  0 shingle vùng mới ↔ §7.11 (nội chương)
+  PASS  0 shingle vùng mới ↔ §7.12 (nội chương)
+  PASS  0 shingle vùng mới ↔ intro
+  PASS  0 ký tự Việt/CJK toàn body
+  PASS  English toàn văn (0 ký tự ngoài Latin cơ bản ngoài — × · ’)
+  PASS  body chương order 0 "The RAG Evolution Map" nguyên vẹn 7.184 từ — 7184
+  PASS  body chương order 1 "Query Transformation — Fixing " nguyên vẹn 6.357 từ — 6357
+  PASS  body chương order 2 "Fusion & Rerank — Merging Retr" nguyên vẹn 11.321 từ — 11321
+  PASS  body chương order 3 "Retrieval Units & Contextual E" nguyên vẹn 12.346 từ — 12346
+  PASS  body chương order 4 "Summary Trees & Knowledge Grap" nguyên vẹn 21.020 từ — 21020
+  PASS  body chương order 5 "Self-Reflection & Retrieval Er" nguyên vẹn 20.443 từ — 20443
+  PASS  body chương order 6 "Routers, Active Retrieval & Ag" MỚI 20.425 từ — 20425
+  PASS  preface nguyên vẹn 929 từ — 929 từ
+  PASS  0 trích treo toàn sách (7 body + preface + appendix) — 143 nguồn dùng
+  PASS  chapter order 6 title 'Routers'
+  PASS  10 section đúng bộ (preface + 7 body + references + appendix)
+  PASS  6 chương cũ byte-stable theo ID (50036/42782/73682/82425/143222/138387 chars)
+  PASS  finalize lần 2 thoát 'ĐÃ MỞ RỘNG' (không ghi lại)
+  PASS  body byte không đổi sau finalize lần 2
+  PASS  vùng 33 → 118 lượt (+85) — 33 → 118
+  PASS  toàn body: 748 → 833 lượt (+85) / 53 nguồn (0 nguồn mới) — 748 → 833 / 53 nguồn
+  PASS  [126]-[143] lượt: [130] +1 (I1.6 planning 1 lượt mới) · [137] +7 · [138] +5 (I1.7 orchestration đúc từ b1[4]/b1[7] + I1.10 chốt 2 lượt — cột trích worklist), còn lại ±0 — [130] +1 · [137] +7 · [138] +5
+
+════ KẾT QUẢ ĐỢT 9 VERIFY: 137 PASS / 0 FAIL ════
