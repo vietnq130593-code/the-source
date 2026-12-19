@@ -1,6 +1,7 @@
 // GET /api/overview — màn Bảng điều khiển: "Hôm nay" (BB 9.2 + 25.1)
 import { db } from "@/lib/db"
 import { guardApi } from "@/lib/auth"
+import { dbConnectivityMessage, isDbConnectivityError } from "@/lib/db-health"
 import { graphStats } from "@/lib/graph"
 import { config } from "@/lib/config"
 import { googleRefreshToken, isConnected, liveConnectionCheck } from "@/lib/blogger/oauth"
@@ -160,6 +161,11 @@ export async function GET() {
     }
     return Response.json(payload)
   } catch (e) {
+    // 19/12 — Supabase 402 exceed_egress_quota + TCP 5432/6543 chặn → pool timeout:
+    // trả 503 + thông điệp VI rõ ràng thay vì lỗi Prisma thô; lỗi khác giữ nguyên 500.
+    if (isDbConnectivityError(e)) {
+      return Response.json({ error: dbConnectivityMessage() }, { status: 503 })
+    }
     return Response.json({ error: (e as Error).message }, { status: 500 })
   }
 }

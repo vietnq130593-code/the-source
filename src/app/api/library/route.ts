@@ -4,6 +4,7 @@
 import { NextRequest } from "next/server"
 import { db } from "@/lib/db"
 import { guardApi } from "@/lib/auth"
+import { dbConnectivityMessage, isDbConnectivityError } from "@/lib/db-health"
 import type { LibraryItem, LibraryResponse } from "@/lib/types"
 
 export const dynamic = "force-dynamic"
@@ -93,6 +94,11 @@ export async function GET(req: NextRequest) {
     const payload: LibraryResponse = { articles: items, total: items.length }
     return Response.json(payload)
   } catch (e) {
+    // 19/12 — Supabase 402 exceed_egress_quota + TCP 5432/6543 chặn → pool timeout:
+    // trả 503 + thông điệp VI rõ ràng thay vì lỗi Prisma thô; lỗi khác giữ nguyên 500.
+    if (isDbConnectivityError(e)) {
+      return Response.json({ error: dbConnectivityMessage() }, { status: 503 })
+    }
     return Response.json({ error: (e as Error).message }, { status: 500 })
   }
 }

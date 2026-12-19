@@ -17,6 +17,7 @@ import { apiPost } from "@/lib/api-client"
 import { useToast } from "@/hooks/use-toast"
 import { StatusBadge } from "@/components/app/badges"
 import { fmtDateTimeVN, fmtNumber, relTime } from "@/components/app/format"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -51,6 +52,7 @@ import {
   PenLine,
   Play,
   Rss,
+  RotateCcw,
   Scale,
   Search,
   Send,
@@ -218,7 +220,7 @@ function AgentIcon({ role, className }: { role: string; className?: string }) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export function DashboardScreen() {
-  const { overview, refreshOverview, setTab } = useAppStore()
+  const { overview, overviewError, refreshOverview, setTab } = useAppStore()
   const { toast } = useToast()
   const [busyPhase, setBusyPhase] = useState<string | null>(null)
   const chartColor = useChartToken("--chart-1", "#1a6f63")
@@ -244,7 +246,27 @@ export function DashboardScreen() {
     }
   }
 
-  if (!overview) return <DashboardSkeleton />
+  if (!overview) {
+    // 19/12 — /api/overview trả lỗi (vd 503 khi Supabase bị restricted sau khi vượt
+    // quota egress): hiện thông điệp rõ ràng + nút Thử lại thay vì skeleton vô hạn.
+    if (overviewError) {
+      return (
+        <div className="max-w-6xl mx-auto w-full space-y-4">
+          <Alert variant="destructive">
+            <AlertTitle>Không tải được bảng điều khiển</AlertTitle>
+            <AlertDescription className="space-y-2">
+              <p>{overviewError}</p>
+              <Button variant="outline" className="h-9" onClick={() => void refreshOverview()}>
+                <RotateCcw className="size-4" />
+                Thử lại
+              </Button>
+            </AlertDescription>
+          </Alert>
+        </div>
+      )
+    }
+    return <DashboardSkeleton />
+  }
   const ov = overview satisfies OverviewResponse
 
   const go = (t: TabId) => () => setTab(t)
