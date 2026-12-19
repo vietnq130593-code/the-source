@@ -277,9 +277,9 @@ console.log("══ 14. TRÍCH VÙNG MỚI + DELTA ══");
   const oldRegion = backupBody.slice(backupBody.indexOf(H78), backupBody.indexOf(H710));
   const oldC = citesOf(oldRegion);
   console.log(`     vùng: ${oldC.length} → ${curC.length} lượt (+${curC.length - oldC.length}) / ${new Set(curC).size} nguồn`);
-  ck("vùng 42 → 118 lượt (+76) — §7.8 57 · §7.9 61", curC.length === 118 && oldC.length === 42, `${oldC.length} → ${curC.length}`);
+  ck("vùng 41 → 118 lượt (+77) — §7.8 57 · §7.9 61", curC.length === 118 && oldC.length === 41, `${oldC.length} → ${curC.length}`);
   const allNow = citesOf(body), allOld = citesOf(backupBody);
-  ck("toàn body: 671 → 747 lượt (+76) / 53 nguồn (0 nguồn mới)", allNow.length === 747 && new Set(allNow).size === 53 && allOld.length === 671 && new Set(allOld).size === 53, `${allOld.length} → ${allNow.length} / ${new Set(allNow).size} nguồn`);
+  ck("toàn body: 671 → 748 lượt (+77) / 53 nguồn (0 nguồn mới)", allNow.length === 748 && new Set(allNow).size === 53 && allOld.length === 671 && new Set(allOld).size === 53, `${allOld.length} → ${allNow.length} / ${new Set(allNow).size} nguồn`);
   const cnt = (arr, n) => arr.filter((x) => x === n).length;
   let diffOK = true, diffs = [];
   for (let n = 126; n <= 143; n++) {

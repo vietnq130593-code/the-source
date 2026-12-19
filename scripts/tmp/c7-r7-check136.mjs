@@ -1,0 +1,12 @@
+import fs from "node:fs";
+const T = "/home/z/my-project/scripts/tmp";
+const draft = fs.readFileSync(`${T}/c7-r7-draft.md`, "utf-8");
+const H79 = "## 7.9 Agentic Frameworks and Subgraph Retrieval\n";
+const s79 = draft.slice(draft.indexOf(H79) + H79.length);
+const n136 = (s79.match(/\[136\]/g) || []).length + (s79.match(/\[12, 136\]/g) || []).length;
+const n136b = (s79.match(/136\]/g) || []).length;
+const citesOf = (t) => { const out = []; for (const m of t.matchAll(/\[([^\]\n]+)\]/g)) { if (!/^[\d,\s]+$/.test(m[1].trim())) continue; for (const x of m[1].split(",")) { const n = Number(x.trim()); if (n) out.push(n); } } return out; };
+const c9 = citesOf(s79);
+const cnt = (a, n) => a.filter((x) => x === n).length;
+console.log("total 136 tokens in s79:", n136b, "| [136] via citesOf:", cnt(c9, 136), "| s79 total cites:", c9.length);
+console.log("per-source s9:", JSON.stringify([...new Set(c9)].sort((a,b)=>a-b).map((n)=>n+":"+cnt(c9,n)).join(" ")));
