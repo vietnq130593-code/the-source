@@ -833,3 +833,133 @@ mọi mảnh đợt 2–10 còn đúng 1 lần; 22.000–23.000 → 衜 nhẹ v�
 — có thể bỏ 衜 11b). Đợt 12 chốt chương: verify khuôn chốt 8 bước + tỷ lệ cuối % core/toàn bộ
 đối chiếu bảng đích 2.3 từng mục + commit + push + báo cáo TB bảng card 11 hệ trước/sau + bảng
 đích/đạt 12 mục. KHÔNG đợt xuất bản thử PDF/EPUB (chỉ thị TB từ đợt 6 ch3).
+
+## ĐỢT 11 (19/12/2026) — CỔNG SÀN + card-check vòng 2 + gap-scan 11 hệ + rà lặp chéo + probes chống tụt (c7-r10-verify.mjs · verify 173 PASS / 0 FAIL · 0 vá)
+
+TB lệnh "Tiến hành đợt 11". Khuôn c5-r11-* / c6-r10-* (đợt 11 hai chương trước), chạy TRỌN
+trong restriction 402 egress — toàn bộ đọc DB qua SQL-qua-MGMT-API control plane (khuôn
+c7-r8-sql-db.mjs) + **KỶ LUẬT EGRESS MỚI đợt 11**: mọi body CHỈ dump MỘT LẦN (785KB — 10
+section: body ch7 + 6 chương cũ + preface/refs/appendix, explicit columns, 0 cột embed/GraphNode),
+verify + mọi scan ĐỌC DUMP CỤC BỘ → DB chỉ còn idempotent finalize (2 section) + drift probe
+length() (~1KB) + byte re-read body:ch7 — tổng egress cả đợt ~1,3MB < 2 lượt full verify (763KB/lượt).
+
+**1. CỔNG SÀN (c7-r10-gate.mjs):** body:ch7 đo chính thức **24.139 từ** (đúng số đợt 10 close —
+0 drift, byte-khớp 160.780 chars) — **VƯỢT SÀN CỨNG 22.000 (+2.139)** · trong đích thiết kế
+23.300–24.900 · trong trần mềm 25.000 → **QUYẾT ĐỊNH: "CHỈ CHỐT CHỨC NĂNG" — KHÔNG đợt 11b 衜,
+khoán dự trữ 6 cụm GIỮ NGUYÊN không tiêu** (4 khối 衜 cụm 6 còn nguyên: multimodal ×2 ·
+cross-modal ×1 · agent-adaptive ×1 @§7.11 + communit ×3 @§7.7 — verify nhóm 9). Bảng đích/đạt
+đo LẠI ĐỘC LẬP 12 mục (không tin số đợt 10): **12/12 trong band bảng 2.3** — §7.1 1.833 · §7.2
+1.120 · §7.3 1.418 · §7.4 2.318 · §7.5 3.284 · §7.6 1.951 · §7.7 1.843 · §7.8 2.056 · §7.9
+1.537 · §7.10 3.139 · §7.11 2.796 · §7.12 570 + intro 274.
+
+**2. CARD-CHECK VÒNG 2 (lớp A c7-r10-gapscan.mjs — khuôn c7-r3-cardcheck):** re-run toàn bộ
+**154 probe đợt 4** (c7-r3-cells.json: 131 ô F 11 hệ + 23 khối phụ hệ/mảng) trên body post-đợt-10:
+**154/154 PASS / 0 FAIL — 0 hệ tụt sau 6 đợt giãn 5–10**. Per-system: §7.1 13/13 · §7.2 12/12 ·
+§7.3 14/14 · §7.4 15/15 · §7.5 14/14 · §7.6 14/14 · §7.7 14/14 · §7.8 13/13 · §7.9 11/11 ·
+§7.10 16/16 · §7.11 18/18.
+
+**3. GAP-SCAN 11 HỆ (lớp B — khuôn c6-r10-gapscan ±700 ký tự quanh lần nhắc + cột MỤC § NHÀ):**
+đối chiếu chuỗi F/N card nội bộ đợt 1 (131 F + 34 N): **131/131 ô F mức 3 sau adjudication** —
+107 ô có dấu vết tiêu chí regex trực tiếp @mục nhà + **24 ô F "hụt dấu vết" = artifact hụt từ
+vựng ch7 của regex khuôn (soi tay từng ô — trích CÂU THÂN THỂ từ body + probe PASS, bảng
+c7-r10-gapscan.md phần C: §7.1 ô2/ô12 · §7.2 ô2/ô4/ô12 · §7.3 ô1/ô4/ô5/ô12 · §7.4 ô2/ô4/ô8/ô12 ·
+§7.5 ô2/ô12/ô15 · §7.6 ô1/ô12 · §7.7 ô1/ô12/ô15 · §7.9 ô12 · §7.10 ô12/ô15)**; **34/34 ô N hợp
+lệ — KHÔNG bịa**: 23 sạch + 11 artifact từ vựng lân cận (granularit/prompt/instruction/offline/
+weight — từng câu khơi được trích kèm lý do "nguồn không hỗ trợ", ví dụ ô7 N toàn bộ hệ = quy tắc
+Phase 0 0 fenced prompt giữ nguyên; §7.8 ô6 N "rank/weight" là từ vựng benchmark, không hàm
+chấm điểm; §7.7 ô3 N "no offline formula could price" là pha duy trì chính sách RL, không phải
+2-phase architecture). Tầng đoạn + X: IRCoT 15 (§7.4+§7.8) · subgraph 6 · orchestration 19 ·
+threshold-determinants 4 · pause-resume 3 · budget-control 1 · threshold-opt 1 · MemOnce 2 ·
+MegaRAG 1 · SkinMind/CommunityKG/ReCAP/QuantStream3D/ReSearch/GPTCache/PseudoAct/ToR-RAG/
+KAPING/GNN-RAG/SubgraphRAG/STAR-RAG-28%-22% = **0 (đúng mức cấm/giữ)**.
+
+**4. RÀ LẶP CHÉO (c7-r10-shingles.mjs — shingle 10-từ full body, khuôn c6-r10-verify nhóm 7 +
+REFRAIN c5-r11):** cross-chapter ch7 × ch0–ch5: **0 LẶP THẬT — KHÔNG CẦN VÁ** (khác c6 đợt 11:
+c6 tìm thấy 1 lặp thật intro↔ch5 §5.12 phải vá +5 từ). 1 shingle thô duy nhất = **REFRAIN hợp lệ**
+`routers active retrieval and agentic control govern how much retrieval` (ch7 intro × ch6 §6.10):
+motif handoff 3 trục — ch0 §1.8 hứa "Chapter 7 governs how much retrieval happens at all — routers,
+active retrieval, agentic control" → ch6 §6.10 trao → ch7 intro ĐÓN đúng 3 trục theo thứ tự tên
+chương (nghĩa vụ hẹn đợt 2, crosschapter §HẸN #1+#3), nhúng motif ở cấu trúc khác (relative
+clause) — allowlist theo khuôn c5-r11 (refrain cấu trúc, không phải lặp nội dung). **Nội chương
+13 phần (intro + 12 mục) từng cặp: 0. Self-scan toàn body: 0 cửa sổ 10-từ lặp (mọi mảnh đợt
+2–10 còn ĐÚNG 1 LẦN).** **3 điểm ownership bắt buộc PASS:** (a) FLARE b3/b7 — 0 shingle §7.4×§7.5 +
+'Section 7.5' pointer @§7.4 đúng 1 + 'token-level' @§7.4 đúng 1 (mảng token-level thuộc §7.5);
+(b) caching b10/b12 — 0 shingle J1×J2 nội §7.11 (tách tại anchor J2.1: b10 ĐỊNH LƯỢNG 1.450 từ ×
+b12 MATCHING+PRECISION+IMPLEMENTATION 1.346 từ — 2 nguồn 40-60% không gộp · 2 dải 0.7-0.8/0.7-0.9
+không gộp); (c) ReSearch xuyên chương — tên 0 lượt + 'deep research' ngoài §7.10 chỉ 2 chỗ tham
+chiếu ngắn (intro preview 1 câu · §7.12 ledger 1 mệnh đề đếm) + 'sparse reading' 7/7 @§7.10.
+**7 cờ watchlist đợt 1 PASS cả 7:** (1) §7.7 vs ch3 §4.3 — 0 câu unit-tier + 0 shingle; (2) §7.10
+vs ch3 §4.3 — 0/3 số 50-60%/90%/50-70% + 0 shingle; (3) §7.10 vs ch6 §6.1 — 0 'token savings' +
+0 shingle; (4) MemOnce vs ch0 §1.6 — 0 'written once' + đúng 2 lượt ngữ cảnh; (5) §7.6 rerank vs
+ch2 §3.x — 0 RRF/công thức/bảng, 'rerank' đúng 2 = tên bước quy trình; (6) §7.9 subgraph vs ch5
+§5.8 — 0 KAPING/GNN-RAG/SubgraphRAG + 0 shingle; (7) ReSearch xuyên = (c).
+
+**5. PROBES CHỐNG TỤT + VERIFY TỔNG (c7-r10-verify.mjs — 16 nhóm, giữ trọn 14 nhóm khuôn đợt 10
++ nhóm 6b skeleton đợt-2 + nhóm 15 đợt-11): 173 PASS / 0 FAIL.** Mọi mảnh đợt 2–10 còn đúng 1 lần:
+skeleton 48 câu + 19 anchor đợt 10 nguyên văn + thứ tự; **MỚI nhóm 6b: 207/207 câu skeleton đợt-2
+toàn body** (c7-r2-backups/body-before-map.md — 12 mục + intro pre-map, strip placeholder/citation,
+presence + thứ tự) — bộ probe đợt-2 đầy đủ nhất kể từ đợt 4; claims-một-lần 23/23 giữ (40-60% ×6 ·
+20-30% ×3 · up-to-30 ×1 · 35% ×2 · 3-5 times ×2 · 20-60% ×1 · 40-to-60-percent ×1 · 2-5% ×1 ·
+$0.10 ×2 · $1.00 ×1 · $200-300K ×1 · 28%/22% = 0 · 50-60%/90%/50-70%/token savings = 0 · 95/65×2/
+78/82 @§7.8 · 40% ×3 · 60-70/up-to-70×2/up-to-60×2 @§7.10 · 0.7-0.8 ×1 · 0.7-0.9 ×1); FEED numcheck
+§7.7→b11 + §7.11→b10+b12: mọi số nguyên văn bài nuôi; name-drop 0/33 + giữ mức (FLARE 16 · DRAGIN
+12 · Search-o1 5 · IRCoT 15 · Self-Ask 20 · ReAct 18 · StructRAG 3 · MemOnce 2 · TRIO/FRAG/
+CobbleAI/MegaRAG/Talk2Doc/scene-graph ×1 · ESSI 2 · BitDecoding-FP4 1); 衜 4 probe giữ; first-
+appearance [126]→[143] monotonic + [129]-[135] @§7.6 + [136] @§7.9 + [137]/[138] @§7.10 +
+[139]-[143] @§7.11 giữ thứ tự; 0 Việt/CJK; trích 965 lượt/53 nguồn + 0 treo toàn sách 143 nguồn
+dùng; head/middle byte-identical đợt-10 close; refs [1]-[143] + appendix BYTE-IDENTICAL cấu trúc
+đợt 3; 6 chương cũ byte-stable (50036/42782/73682/82425/143222/138387); idempotent finalize đợt 10
+lần 2 'ĐÃ MỞ RỘNG'; drift probe 10/10 section DB length == dump + byte re-read body:ch7 khớp
+160.780 chars (chứng minh verify quét ĐÚNG trạng thái DB hiện thời).
+
+**6. KHÔNG VÁ:** rà lặp đợt 11 tìm 0 lặp thật → body KHÔNG đổi byte nào (khác tiền lệ c6-r10-patch
+vá +5 từ); 衜 dự trữ không tiêu; đợt 11 thuần kiểm định. Nếu cần 衜 sau này: worklist §10 còn
+nguyên 14 khối ~1.100-1.300 từ.
+
+### Sản phẩm đợt 11
+| tư liệu | nội dung |
+|---|---|
+| `c7-r10-probe.mjs` | probe transport SQL-mgmt đầu phiên (section keys + length ~1KB — không kéo content) |
+| `c7-r10-dump.mjs` → `c7-r10-body-dump.md` + `c7-r10-dumps/` (ch0–ch5.md · preface.md · references.md · appendix.md · meta.json) | dump MỘT LẦN toàn bộ 10 section (785KB — kỷ luật egress; mọi scan sau đọc cục bộ 0 egress) + baseline check từng section |
+| `c7-r10-gate.mjs` | cổng sàn: đo 24.139 → PASS + quyết định "CHỈ CHỐT CHỨC NĂNG" + bảng đích/đạt 12 mục đo độc lập 12/12 |
+| `c7-r10-gapscan.mjs` → `c7-r10-gapscan.md` | card-check v2 154/154 (bảng A per-system) + gap-scan 15 tiêu chí ±700 ký tự + mục § nhà (bảng B/B2) + adjudication soi tay 24 F (câu thân thể) + 11 N artifact (từ khơi + câu chứa) (phần C) + tổng kết D |
+| `c7-r10-shingles.mjs` → `c7-r10-shingles.md` | rà lặp chéo full: cross 6 cặp + intra 13 phần + self-scan + 3 ownership + 7 cờ watchlist + REFRAIN adjudication |
+| `c7-r10-verify.mjs` → `c7-r10-verify-output.txt` | **173 PASS / 0 FAIL** (16 nhóm: 14 nhóm khuôn đợt 10 giữ trọn + 6b skeleton đợt-2 207 câu + 15 đợt-11: gate/quyết định/card-check v2/gap-scan/shingle full/ownership/watchlist + 15f drift probe DB↔dump) |
+
+### Ghi chú kỹ thuật đợt 11
+1. **Kỷ luật egress đợt 11 (mới — trả lời chỉ thị TB):** đợt 10 verify đọc toàn sách mỗi lượt
+   ~763KB; đợt 11 dump MỘT LẦN (785KB content, 10 query explicit columns) rồi mọi scan/gate/
+   card-check/gap-scan/shingle/verify ĐỌC DUMP CỤC BỘ — DB chỉ bị đụng bởi: probe đầu phiên (~1KB),
+   idempotent finalize ×2 (2 section/lần), drift probe length() 10 dòng (~1KB), byte re-read
+   body:ch7 (161KB) — tổng ~1,3MB cả đợt < 2 lượt full verify; 0 cột embed/GraphNode, 0 SELECT *.
+2. **REFRAIN vs VÁ (quyết định khuôn):** shingle ch7 × ch6(§6.10) tìm đúng 1 cụm 10-từ
+   trùng = motif handoff 3 trục BẮT BUỘC theo thiết kế hẹn đợt 2 (ch0 §1.8 → ch6 §6.10 → ch7
+   intro) — allowlist khuôn c5-r11 (c5 đợt 11 cũng allowlist 3 refrain, chỉ c6 có lặp thật cần
+   vá). Phân biệt với c6: lặp thật c6 là 18-từ hình ảnh đặc thù lặp nội dung; motif này là cụm
+   tên 3 trục chương (chính là tên chương + lời hẹn) dùng ở cấu trúc câu khác — vá sẽ phá
+   skeleton intro + head byte-identity + 207-câu đợt-2, và không có "nơi sở hữu" hợp lý khác
+   cho lời đón handoff.
+3. **Gap-scan 24 ô F "hụt dấu vết":** regex 15 tiêu chí khuôn ch5/ch6 hụt từ vựng ch7 (ví dụ ô12
+   Sweet Spot ch7 viết "benefit most/earns its keep" thay "sweet spot/use case") — adjudication
+   trích câu thân thể từng ô + 154 probe card-check v2 PASS làm bằng chứng mức 3 (bảng C
+   c7-r10-gapscan.md); 11 ô N artifact = từ vựng lân cận (không bịa — câu khơi được trích đủ).
+4. **Skeleton đợt-2 probe (nhóm 6b):** dùng body-before-map (đợt-2 pre-map, 6.421 từ) + strip
+   placeholder {{ch7-n}}/citation + chuẩn hóa khoảng-câu; 207/207 presence + thứ tự — bao trọn
+   "mọi mảnh đợt 2" mà các verify đợt 5-10 chỉ phủ từng vùng; mảnh đợt 3-10 phủ trọn qua 14 nhóm
+   khuôn + byte-identity chain (head/middle đợt-9 close + backup đợt-10).
+
+### Trạng thái toàn sách sau đợt 11
+References **143 nguyên vẹn byte** · appendix **7 khối nguyên vẹn** · body 7 chương
+**7.184/6.357/11.321/12.346/21.020/20.443/24.139** + preface 929 · **0 trích treo toàn sách**
+(143 nguồn dùng) · 6 chương cũ byte-stable (50036/42782/73682/82425/143222/138387 chars) ·
+body:ch7 byte-khớp dump (160.780 chars — 0 drift sau đợt 10) · card 11 hệ 154/154 ·
+0 lặp chéo thật · 衜 dự trữ còn nguyên.
+
+**Sau đợt 11 → đợt 12 (CHỐT CHƯƠNG):** verify tổng thể khuôn chốt 8 bước (refs liên tục
+[1]–[143] · 0 trích treo · chú giải khớp · render marked sạch · 0 ký tự Việt/CJK · 12 mục
+nguyên vẹn · số từ cuối · preface/thương hiệu không đụng — khuôn c6-r12-final-verify.mjs) +
+đo tỷ lệ cuối % core/toàn bộ đối chiếu bảng đích 2.3 từng mục (đạt/hụt/vượt, giải trình theo
+khoán — sàn đạt 24.139/22.000, trần 25.000 không vượt) + commit tư liệu toàn chương + push
+origin + xác minh GitHub API + báo cáo TB kèm **bảng card 11 hệ trước/sau** (đợt 1 131 F + 34
+N → đợt 11 154/154 mức 3) + **bảng đích/đạt 12 mục** (12/12 band bảng 2.3). KHÔNG đợt xuất bản
+thử PDF/EPUB (chỉ thị TB từ đợt 6 ch3 — giữ cho đợt 12).

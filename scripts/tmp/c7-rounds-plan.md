@@ -370,8 +370,13 @@ bảng 2.3 (heading cụ thể chốt khi viết skeleton đợt 2 theo giọng 
 - [x] Đợt 10 — mở rộng 6: cụm efficiency depth + caching + chốt +3.100–3.500 (thực hiện 19 khối F1.1–F1.5 +
       J1.1–J1.6 + J2.1–J2.6 + L1/L2: +3.714 · §7.7 1.843 · §7.11 2.796 · §7.12 570 · body 24.139 —
       VƯỢT SÀN 22.000 · verify 153 PASS / 0 FAIL · splice 2 vùng · restriction 402 egress lần 2 — SQL-mgmt API)
-- [ ] Đợt 11 — cổng sàn ≥22.000 + gap-scan 11 hệ + rà lặp chéo + probes + card-check
-      vòng 2 (hoặc 11b 衜 nếu chạm sàn)
+- [x] Đợt 11 — cổng sàn 24.139 PASS (VƯỢT SÀN 22.000 +2.139 — không cần 11b 衜: CHỈ CHỐT CHỨC
+      NĂNG, khoán dự trữ GIỮ NGUYÊN) + card-check v2 154 PASS / 0 FAIL (0 hệ tụt sau giãn) +
+      gap-scan 11 hệ sạch/adjudicated (131/131 ô F mức 3: 107 dấu vết trực tiếp + 24 soi tay câu
+      thân thể · 34/34 ô N hợp lệ: 23 sạch + 11 artifact không bịa) + rà lặp chéo 0 lặp vá
+      (cross ch0–ch5: 0 lặp thật + 1 refrain motif handoff hợp lệ · nội chương 13 phần 0 ·
+      self-scan 0 · 3 ownership PASS · 7 cờ watchlist PASS · skeleton đợt-2 207/207 câu) +
+      verify 173 PASS / 0 FAIL · dump 1 lần 785KB — mọi scan đọc dump cục bộ · SQL-mgmt API · 0 vá
 - [ ] Đợt 12 — chốt chương: verify khuôn chốt 8 bước + tỷ lệ cuối + commit + push +
       báo cáo TB bảng card 11 hệ + bảng đích/đạt 12 mục
 

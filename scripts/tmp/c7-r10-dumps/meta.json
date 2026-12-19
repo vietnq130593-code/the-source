@@ -1,0 +1,112 @@
+{
+  "dumpedAt": "2026-12-19T08:36:59.102Z",
+  "sections": {
+    "body:420a037e-a2aa-433f-832a-42148f6a4a69": {
+      "file": "ch6.md",
+      "chars": 160780,
+      "words": 24139,
+      "updatedAt": "2026-12-19 07:41:47.367"
+    },
+    "body:e34477c1-4c33-474f-83f1-84854b8bf911": {
+      "file": "ch0.md",
+      "chars": 50036,
+      "words": 7184,
+      "updatedAt": "2026-12-13 08:07:49.711"
+    },
+    "body:a558759c-d86b-44e0-88d2-3e1d21184537": {
+      "file": "ch1.md",
+      "chars": 42782,
+      "words": 6357,
+      "updatedAt": "2026-12-13 08:57:28.633"
+    },
+    "body:da3926a2-b18c-4be0-938e-ad0a3c7010e0": {
+      "file": "ch2.md",
+      "chars": 73682,
+      "words": 11321,
+      "updatedAt": "2026-12-14 04:02:07.005"
+    },
+    "body:cfbc638f-4c75-4655-ac7c-aaf5c4bce555": {
+      "file": "ch3.md",
+      "chars": 82425,
+      "words": 12346,
+      "updatedAt": "2026-12-13 12:37:37.513"
+    },
+    "body:39d8dddf-f073-44fd-b44a-804384e22be1": {
+      "file": "ch4.md",
+      "chars": 143222,
+      "words": 21020,
+      "updatedAt": "2026-12-15 07:47:57.413"
+    },
+    "body:996c7448-a809-4365-b4aa-c0bce340a06a": {
+      "file": "ch5.md",
+      "chars": 138387,
+      "words": 20443,
+      "updatedAt": "2026-12-17 10:11:50.449"
+    },
+    "preface": {
+      "file": "preface.md",
+      "chars": 5502,
+      "words": 929,
+      "updatedAt": "2026-12-12 14:25:46.482"
+    },
+    "references": {
+      "file": "references.md",
+      "chars": 24103,
+      "words": 2884,
+      "updatedAt": "2026-12-18 08:14:17.147"
+    },
+    "appendix": {
+      "file": "appendix.md",
+      "chars": 83177,
+      "words": 10638,
+      "updatedAt": "2026-12-18 08:14:17.297"
+    }
+  },
+  "chapters": [
+    {
+      "id": "e34477c1-4c33-474f-83f1-84854b8bf911",
+      "order": 0,
+      "title": "The RAG Evolution Map"
+    },
+    {
+      "id": "a558759c-d86b-44e0-88d2-3e1d21184537",
+      "order": 1,
+      "title": "Query Transformation — Fixing the Input"
+    },
+    {
+      "id": "da3926a2-b18c-4be0-938e-ad0a3c7010e0",
+      "order": 2,
+      "title": "Fusion & Rerank — Merging Retrieval Streams"
+    },
+    {
+      "id": "cfbc638f-4c75-4655-ac7c-aaf5c4bce555",
+      "order": 3,
+      "title": "Retrieval Units & Contextual Embeddings"
+    },
+    {
+      "id": "39d8dddf-f073-44fd-b44a-804384e22be1",
+      "order": 4,
+      "title": "Summary Trees & Knowledge Graphs"
+    },
+    {
+      "id": "996c7448-a809-4365-b4aa-c0bce340a06a",
+      "order": 5,
+      "title": "Self-Reflection & Retrieval Error Correction"
+    },
+    {
+      "id": "420a037e-a2aa-433f-832a-42148f6a4a69",
+      "order": 6,
+      "title": "Routers, Active Retrieval & Agentic RAG"
+    },
+    {
+      "id": "8ebe17e3-843d-40f1-8103-d0a15a8a2774",
+      "order": 8,
+      "title": "Measuring RAG — RAGAS, Golden Sets & LLM-as-Judge"
+    },
+    {
+      "id": "12a30442-5c43-4d76-b589-8ea5cdfdce83",
+      "order": 9,
+      "title": "RAG Security — Defending the Knowledge Base"
+    }
+  ]
+}
