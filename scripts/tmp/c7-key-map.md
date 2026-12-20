@@ -963,3 +963,66 @@ khoán — sàn đạt 24.139/22.000, trần 25.000 không vượt) + commit tư
 origin + xác minh GitHub API + báo cáo TB kèm **bảng card 11 hệ trước/sau** (đợt 1 131 F + 34
 N → đợt 11 154/154 mức 3) + **bảng đích/đạt 12 mục** (12/12 band bảng 2.3). KHÔNG đợt xuất bản
 thử PDF/EPUB (chỉ thị TB từ đợt 6 ch3 — giữ cho đợt 12).
+
+## ĐỢT 12 (20/12/2026) — CHỐT CHƯƠNG 7: verify khuôn chốt 8 bước + tỷ lệ cuối + bảng card 11 hệ + bảng đích/đạt 12 mục (c7-r12-final-verify.mjs · 115 PASS / 0 FAIL)
+
+TB lệnh "Tiến hành đợt 12 của chương 7 rồi pushcode". Khuôn c6-r12-final-verify.mjs viết lại
+cho ch7 + khóa hồi quy đợt 11 (c7-r10-verify.mjs 173 PASS). KỶ LUẬT EGRESS giữ tiếp: toàn bộ
+verify ĐỌC DUMP CỤC BỘ đợt 11 (c7-r10-dumps/* — đã byte-verify DB↔dump 10/10 đợt 11), DB chỉ
+còn drift probe length() 10 section ~1KB (SQL-qua-MGMT-API c7-r8-sql-db.mjs) + THAY byte
+re-read body:ch7 (161KB đợt 11) bằng **snapshot cross-check Phương án C** (db/book-snapshot.json
+— pull 19/12 09:43 SAU dump đợt 11, byte-khớp cả 10 section, 0 egress) — chuỗi chứng cứ
+DB == dump == snapshot. Đợt 11+12 KHÔNG ghi DB → 0 idempotent finalize cần chạy. KHÔNG xuất bản
+thử PDF/EPUB.
+
+**8 bước khuôn chốt (43 PASS):** (1) refs 143 mục liên tục [1]–[143] + refs/appendix
+BYTE-IDENTICAL cấu trúc đợt 3 · (2) 0 trích treo toàn sách 7 body 111·123·212·342·494·728·965
+lượt + preface + appendix — 143 nguồn dùng, 18 nguồn mới [126]–[143] đủ, artifact fence cosine
+J2.2 nguyên · (3) appendix 143 chú giải khớp References 0 lệch + 18 chú giải mới đúng thứ tự +
+6 đoạn datasets nguyên bản đợt 3 · (4) render marked sạch 10 section · (5) 0 ký tự Việt/CJK
+(preface chỉ 3 chữ ký) · (6) 12 heading nguyên tên + 0 ### + outline toàn sách 7 chương ·
+(7) body 24.139 + 12 mục khớp từng con + intro 274 + ch0–ch6 nguyên vẹn từ+byte (50036 · 42782
+· 73682 · 82425 · 143222 · 138387 · 160780) · (8) preface 929 + sạch "The Source" mọi phần ·
+(9) 0 placeholder/TODO + 241 nhóm [n, n] đúng format · (10) chuyển tiếp ch0 §1.8 hứa → ch6
+§6.10 trao 3 trục → ch7 intro ĐÓN đúng thứ tự tên chương → §7.12 transition ch8 Measuring
+(measuring RAG + work order + khép vòng intervention map + preview golden sets/judges/
+regression).
+
+**Khóa hồi quy đợt 11 (66 PASS):** cổng sàn re-measure 24.139 ≥ 22.000 (+2.139) · body ==
+dump byte · card-check v2 154/154 re-run (131 ô F + 23 khối phụ — per-system 13/12/14/15/14/
+14/14/13/11/16/18) · skeleton đợt-2 207 câu + vùng mới 48 câu + 19 anchor nguyên văn đúng thứ
+tự · claims-một-lần đầy đủ (40-60% ×6 · 20-30% ×3 · 95/65×2/78/82 @§7.8 · 60-70/up-to-70×2/
+up-to-60×2 @§7.10 · 0.7-0.8 + 0.7-0.9 ×1 @§7.11 · $0.10×2/$1.00/$200,000-$300,000 @§7.4 ·
+STAR-RAG 28/22=0 · cờ 50-60%/90%/50-70%/token-savings=0) · numcheck §7.7→b11 + §7.11→b10+b12
+(0 số ngoài bài nuôi) · name-drop 0/33 + giữ mức (FLARE 16 · DRAGIN 12 · Search-o1 5 · IRCoT 15
+· Self-Ask 20 · ReAct 18 · StructRAG 3 · MemOnce 2 · TRIO/FRAG/CobbleAI/MegaRAG/Talk2Doc/
+scene-graph ×1 · ESSI 2 · BitDecoding-FP4 1) · 衜 4 probe giữ (multimodal ×2 · cross-modal ×1
+· agent-adaptive ×1 @§7.11 · communit ×3 @§7.7) · first-appearance [126]→[143] monotonic +
+[129]–[135] @§7.6 tăng dần + [136] @§7.9 + [137]<[138] @§7.10 + [139]–[143] @§7.11 · pools
+§7.7 96/9 nguồn + §7.11 115/12 nguồn ([141] 34 lượt trục) + §7.12/intro 0 trích + toàn body
+965/53 · 3 ownership (a FLARE 0 shingle §7.4×§7.5 + pointer · b caching 0 shingle J1×J2 tách
+anchor J2.1 — b10 1.450 từ × b12 1.346 từ · c ReSearch 0 name + 'deep research' 11 lượt =
+9/11 @§7.10 + 2 tham chiếu ngắn intro/§7.12 + 'sparse reading' 7/7 @§7.10) · 7 cờ watchlist ·
+shingle cross 0 thật + 1 REFRAIN motif handoff hợp lệ · nội chương 13 phần 0 · self-scan 0 ·
+drift probe 10/10 · snapshot cross-check 10/10.
+
+**TỶ LỆ CUỐI (giải trình khoán):** body 24.139 = **99,1% thước core** (24.364 — 12 bài) ·
+**76,6% thước toàn bộ** (31.520) · sàn cứng 22.000 ĐẠT +2.139 (không đợt 11b 衜 — khoán dự trữ
+giữ nguyên) · đích thiết kế 23.300–24.900 ĐẠT (tâm 24.100, lệch +39) · trần mềm 25.000
+KHÔNG vượt (biên 861). **Bảng đích/đạt 12 mục: 12/12 ĐẠT — 0 hụt · 0 vượt** (§7.1 1.833 ·
+§7.2 1.120 · §7.3 1.418 · §7.4 2.318 · §7.5 3.284 · §7.6 1.951 · §7.7 1.843 · §7.8 2.056 ·
+§7.9 1.537 · §7.10 3.139 · §7.11 2.796 · §7.12 570 + intro 274) — phân bổ trích 84·63·63·92·
+153·63·96·57·61·118·115·0. **Bảng card 11 hệ trước/sau:** đợt 1 crosschapter (8 hệ 0 hit —
+Self-Route/FLARE/DRAGIN/Search-o1/Self-Ask/ReAct/semantic caching/question-complexity-router;
+3 hệ diện chạm — StructRAG 1 câu ch0 §1.5 · adaptive retrieval 1 câu góc unit-tier ch3 §4.3 ·
+sparse reading 5 lượt góc reading ch0/ch3/ch6) → chốt: 11/11 card chính mức 3 @mục nhà, 154/154
+probe, chỗ cũ giữ tham chiếu ngắn 0 shingle (chi tiết c7-r12-report.md mục 3).
+
+**Toàn sách sau chốt:** 7 chương 102.810 từ body (7.184+6.357+11.321+12.346+21.020+20.443+
+24.139) + preface 929 + refs 2.884 + appendix 10.638 = **117.261 từ toàn bản thảo** · refs
+[1]–[143] · appendix 7 khối chương · ch8 Measuring + ch9 Security chờ biên tập (khuôn 12 đợt +
+cổng sàn mặc định, đo trước đặt băng riêng).
+
+**Tư liệu đợt 12:** c7-r12-final-verify.mjs + c7-r12-verify-output.txt (115 PASS / 0 FAIL) +
+c7-r12-report.md (báo cáo TB 2 bảng) + key-map +ĐỢT 12 + plan checklist [x] Đợt 12. Tiếp theo:
+TB duyệt — ch8 Measuring (6 bài) đo trước `c8-plan-measure.mjs` khuôn c7-plan-measure.mjs.

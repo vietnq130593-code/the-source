@@ -1,0 +1,118 @@
+  PASS  References 143 mục liên tục [1]-[143], không trùng/thiếu — 143 mục
+  PASS  refs BYTE-IDENTICAL cấu trúc đợt 3 (125 cũ + 18 mới — 12 đợt không đụng đánh số)
+  PASS  refs khối ch7 còn nguyên: [126] Autonomous Agents + [143] Evolving Infra
+  PASS  0 trích treo toàn sách (7 body 111 · 123 · 212 · 342 · 494 · 728 · 965 lượt + preface + appendix) — sạch — 143 nguồn dùng
+  PASS  18 nguồn mới [126]-[143] đều còn dùng trong body (không mất nguồn nào)
+  PASS  công thức cosine fenced còn nguyên (artifact J2.2 đợt 10)
+  PASS  appendix 143 chú giải khớp References (0 lệch)
+  PASS  appendix 7 khối chương đúng thứ tự 1→7
+  PASS  18 chú giải mới [126]-[143] của ch7 nguyên vẹn đúng thứ tự — 126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143
+  PASS  appendix ch7 6 đoạn datasets nguyên vẹn (nguyên bản đợt 3)
+  PASS  appendix BYTE-IDENTICAL cấu trúc đợt 3 (6 khối cũ + khối ch7)
+  PASS  render marked sạch 10 section (7 body + refs + appendix + preface)
+  PASS  0 ký tự Việt/CJK 7 body + refs + appendix; preface chỉ chữ ký tác giả — 0 lạ · preface 3 (chữ ký)
+  PASS  12 heading §7.1-§7.12 đúng số + NGUYÊN TÊN (bảng đích đợt 2) — 7.1,7.2,7.3,7.4,7.5,7.6,7.7,7.8,7.9,7.10,7.11,7.12
+  PASS  0 heading ## trùng + 0 heading ### toàn body ch7 — 12 heading ##
+  PASS  outline toàn sách nguyên vẹn: ch0 §1.1-1.8 · ch1-ch3 §x.1-§x.9 · ch4 §5.1-5.12 · ch5 §6.1-6.10 · ch7 §7.1-7.12
+  PASS  body ch7 = 24.139 từ (khớp đợt 10 close + đợt 11 gate — 0 ghi DB từ đợt 10 đến chốt) — thực 24139
+  PASS  12 mục đo lại khớp đợt 11 từng con (1.833·1.120·1.418·2.318·3.284·1.951·1.843·2.056·1.537·3.139·2.796·570) — intro 274 + 12 mục = 24139
+  PASS  intro 274 từ (khớp đợt 5-11) — thực 274
+  PASS  ch0–ch5 nguyên vẹn 7.184 · 6.357 · 11.321 (Fusion) · 12.346 (Retrieval Units) · 21.020 (Summary Trees) · 20.443 (Self-Reflection) — 6/6
+  PASS  7 body byte-size nguyên vẹn (50036 · 42782 · 73682 · 82425 · 143222 · 138387 · 160780 chars)
+  PASS  preface nguyên vẹn 929 từ (0 đụng qua 12 đợt) — thực 929
+  PASS  preface sạch thương hiệu The Source
+  PASS  body ch7 sạch thương hiệu The Source
+  PASS  7 chương đã biên tập sạch The Source
+  PASS  0 placeholder/TODO/NaN + nhóm gộp [n, n] đúng format — {{}}:0 · TODO:0 · nhóm gộp 241 (sai format 0)
+  PASS  ch0 §1.8 hứa ch7 + ch8 (DB nguyên vẹn — 3 câu hỏi preface)
+  PASS  ch6 §6.10 trao đúng 3 trục (REFRAIN nguồn — motif handoff)
+  PASS  ch7 intro ĐÓN 3 trục đúng thứ tự tên chương (hẹn crosschapter đợt 2)
+  PASS  intro preview đủ 12 mục (3 movements + caching + ledger)
+  PASS  §7.12 transition ch8 Measuring: 'measuring RAG' + work order
+  PASS  §7.12 khép vòng cung ch0 (intervention map — every intervention ends at the meter)
+  PASS  §7.12 preview ch8 đúng lĩnh vực (golden sets · judges · regression)
+  PASS  body dump đợt 11 (c7-r10-body-dump.md) BYTE-IDENTICAL ch6.md trong bộ dump — 160780 chars
+  PASS  CỔNG SÀN: body 24.139 ≥ sàn CỨNG 22.000 (VƯỢT SÀN +2.139) — 24139
+  PASS  CỔNG SÀN: body trong đích thiết kế 23.300–24.900 · dưới trần mềm 25.000 — 24139
+  PASS  QUYẾT ĐỊNH CỔNG ĐỢT 11: CHỈ CHỐT CHỨC NĂNG — KHÔNG đợt 11b 衜 (khoán dự trữ GIỮ NGUYÊN)
+  PASS  CARD-CHECK VÒNG 2: 154/154 ô/khối probe (131 ô F 11 hệ + 23 khối phụ hệ) — 0 hệ tụt sau giãn đợt 5-10 — §7.1 13/13 · §7.2 12/12 · §7.3 14/14 · §7.4 15/15 · §7.5 14/14 · §7.6 14/14 · §7.7 14/14 · §7.8 13/13 · §7.9 11/11 · §7.10 16/16 · §7.11 18/18
+  PASS  207 câu skeleton đợt 2 (12 mục + intro, pre-map) còn nguyên văn + đúng thứ tự — 207/207
+  PASS  48 câu skeleton đợt 2-9 vùng mới nguyên văn trong body + đúng thứ tự — 48/48
+  PASS  19 anchor 1-câu nguyên văn + thứ tự tăng dần (quy tắc đợt 5-10) — 19/19
+  PASS  '40-60%' toàn body 6 (5 claim + 1 ledger §7.12) — thực 6
+  PASS  '20-30%' toàn body 3 (§7.1 · §7.3 · §7.5) — thực 3
+  PASS  'up to 30%' 1 lượt @§7.5 (giữ)
+  PASS  '35%' đúng 2 lượt đều @§7.1
+  PASS  '3-5 times' 2 (§7.1 + ledger §7.12) — thực 2
+  PASS  '20-60%' (ledger) 1 lượt @§7.1 — thực 1
+  PASS  '40 to 60 percent' 1 lượt @§7.4
+  PASS  '2-5%' 1 lượt @§7.4
+  PASS  '$0.10' đúng 2 lượt đều @§7.4
+  PASS  '$1.00' 1 lượt @§7.4
+  PASS  '$200,000-$300,000' 1 lượt @§7.4
+  PASS  STAR-RAG 28%/22% = 0 (ch2 sở hữu)
+  PASS  chống lặp ch3 §4.3: 0 '50-60%' · 0 '90%' · 0 '50-70%' (cờ 2)
+  PASS  chống lặp ch6 §6.1: 0 'token savings' (cờ 3)
+  PASS  '95%' 1 lượt @§7.8 (b9 giữ)
+  PASS  '65%' đúng 2 lượt đều @§7.8
+  PASS  '78%' 1 lượt @§7.8
+  PASS  '82%' 1 lượt @§7.8
+  PASS  '40%' 3 lượt toàn body (§7.1 + §7.7 + §7.8)
+  PASS  '60-70%' 1 lượt @§7.10 (b1 giữ)
+  PASS  'up to 70%' 2 lượt đều @§7.10
+  PASS  'up to 60%' 2 lượt đều @§7.10
+  PASS  '0.7-0.8' đúng 1 lượt @§7.11 (b10 mmRAG sweet spot — không gộp)
+  PASS  '0.7-0.9' đúng 1 lượt @§7.11 (b12 ESSI range — không gộp dải b10)
+  PASS  numcheck vùng §7.7→b11: mọi số thấy nguyên văn bài nuôi (0 bịa) — thiếu: 0
+  PASS  numcheck vùng §7.11→b10+b12: mọi số thấy nguyên văn bài nuôi (0 bịa) — thiếu: 0
+  PASS  0/33 name-drop cấm (N 0-bằng-chứng + X trích thuần)
+  PASS  SkinMind · CommunityKG · ReCAP · QuantStream3D KHÔNG named (mức skeleton)
+  PASS  ReSearch literal = 0 (dương tính giả — ownership 3c)
+  PASS  TRIO 1 · FRAG 1 · CobbleAI 1 (§7.1 giữ mức)
+  PASS  MemOnce 2 lượt (§7.2 + §7.11 — cờ watchlist 4)
+  PASS  StructRAG giữ mức 3 (heading + intro + §7.3)
+  PASS  MegaRAG 1 · Talk2Doc 1 · 'scene-graph' 1 (§7.9 giữ mức 衜 đợt 8)
+  PASS  BitDecoding-FP4 1 @§7.11 · ESSI 2 @§7.11 (mức skeleton + anaphor)
+  PASS  FLARE 16 · DRAGIN 12 · Search-o1 5 · IRCoT 15 · Self-Ask 20 · ReAct 18 giữ mức
+  PASS  'Section 7.4' 2 lượt (§7.5 + §7.8) · 'Section 7.5' @§7.4 đúng 1 (pointer ownership 1a)
+  PASS  'Forward-Looking' 1 @§7.5 · 'token-level' @§7.4 đúng 1 (pointer ownership 1a)
+  PASS  衜 (1) 'multimodal' giữ đúng 2 mức skeleton @§7.11 (không mở rộng)
+  PASS  衜 (1b) 'cross-modal' giữ đúng 1 clause @§7.11
+  PASS  衜 (2) 'communit' giữ đúng 3 mức skeleton @§7.7 (không mở rộng)
+  PASS  衜 (3) 'agent-adaptive' giữ đúng 1 clause @§7.11 (b12[5]→[143] dự trữ)
+  PASS  chuỗi first-appearance [126]→[143] monotonic tăng dần (bất biến đợt 3-11) — 126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143
+  PASS  [129]-[135] first-appearance ĐỀU @§7.6 + thứ tự tăng dần trong mục
+  PASS  [136] first @§7.9 · [137]/[138] @§7.10 (137 TRƯỚC 138) · [139]-[143] @§7.11 tăng dần
+  PASS  §7.7 pool A {3,5,6,8,9,44,81,108,115} — 96 lượt ([3]21 [5]7 [6]22 [8]2 [9]14 [44]3 [81]7 [108]13 [115]7) — 96 lượt/9 nguồn
+  PASS  §7.11 pool B {1,5,6,8,15,18,23,139,140,141,142,143} — 115 lượt ([141]34 [18]13 [139]8 …) — 115 lượt/12 nguồn
+  PASS  §7.12 0 trích (tổng hợp ch7) + intro 0 trích
+  PASS  toàn body 965 lượt / 53 nguồn (khớp đợt 10-11) — 965 lượt / 53 nguồn
+  PASS  OWNERSHIP (a) FLARE b3/b7: 0 shingle §7.4×§7.5
+  PASS  OWNERSHIP (b) caching b10/b12 nội §7.11: 0 shingle J1×J2 (tách anchor J2.1) — b10 1450 từ × b12 1346 từ
+  PASS  OWNERSHIP (c) ReSearch xuyên: 0 name + 'deep research' 11 lượt — 9/11 @§7.10 card chính, NGOÀI card đúng 2 tham chiếu ngắn (intro preview 1 câu + §7.12 ledger 1 mệnh đề — khớp adjudication c7-r10-shingles.md) — thô 11 · @§7.10 9 · ngoài: intro,§7.12
+  PASS  OWNERSHIP (c) 'sparse reading' 7/7 @§7.10 (card chính duy nhất) — 7 lượt
+  PASS  CỜ 1 §7.7 vs ch3 §4.3: 0 câu unit-tier + 0 shingle §7.7×ch3
+  PASS  CỜ 2 §7.10 vs ch3 §4.3: 0/3 số 50-60%·90%·50-70% + 0 shingle §7.10×ch3 (b1 dùng bộ số riêng 70%/60-70%/60%)
+  PASS  CỜ 3 §7.10 vs ch6 §6.1: 0 'token savings' + 0 shingle §7.10×ch6
+  PASS  CỜ 4 MemOnce vs ch0 §1.6: 0 'written once' + MemOnce đúng 2 + 0 shingle §7.2+§7.11×ch0
+  PASS  CỜ 5 §7.6 vs ch2 §3.x: 0 RRF/công thức + 'rerank' @§7.6 đúng 2 (tên bước) + 0 shingle
+  PASS  CỜ 6 §7.9 vs ch5 §5.8: 0 KAPING/GNN-RAG/SubgraphRAG + 0 shingle §7.9×ch5(SummaryTrees)
+  PASS  CỜ 7 ReSearch xuyên chương = ownership (c) — card chính §7.10 duy nhất
+  PASS  RÀ LẶP CHÉO FULL: ch7 × ch0–ch5 — 0 LẶP THẬT · 1 REFRAIN motif handoff hợp lệ (allowlist khuôn c5-r11: ch0 §1.8 hứa → ch6 §6.10 trao → ch7 intro đón) — thô 1 · thật 0 · refrain 1
+  PASS  RÀ LẶP NỘI CHƯƠNG: 13 phần (intro + 12 mục) từng cặp — 0 shingle — 0 lặp
+  PASS  SELF-SCAN nội body: 0 cửa sổ 10-từ lặp (mọi mảnh đợt 2-10 còn đúng 1 lần) — 0 cửa sổ
+  PASS  GAP-SCAN 11 hệ ±700 + mục § nhà: 131/131 ô F mức 3 sau adjudication (107 regex trực tiếp + 24 soi tay câu thân thể) · 34 ô N hợp lệ (23 sạch + 11 artifact — 0 bịa) — bảng adjudication c7-r10-gapscan.md B/C/D — khóa bởi card-check v2 154/154 ở trên
+  PASS  DRIFT PROBE (SQL-mgmt ~1KB): bộ 10 section đúng key (preface + 7 body + refs + appendix) — 10 section
+  PASS  DRIFT PROBE: 10 section DB length == dump đợt 11 (0 drift — đợt 11/12 không ghi, Phương án C chỉ-đọc) — 10/10 khớp
+  PASS  SNAPSHOT CROSS-CHECK (Phương án C — pull 19/12 09:43 SAU dump đợt 11, 0 egress): body:ch7 BYTE-KHỚP dump (160.780 chars) — 160780 chars
+  PASS  SNAPSHOT CROSS-CHECK: cả 10 section BYTE-KHỚP dump đợt 11 (DB state = dump state = snapshot state) — 10 section
+  PASS  sàn khoán 22.000 CỨNG đạt (vượt +2139 — sàn CAO NHẤT sách 90,3% core) — +2139
+  PASS  đích thiết kế 23.300–24.900 đạt — tâm 24.100 — lệch +39
+  PASS  trần khoán mềm 25.000 trong trần (giải trình khoán: KHÔNG vượt trần) — trong trần
+  PASS  bảng đích/đạt 12 mục: 12/12 ĐẠT (0 hụt · 0 vượt) + intro 274 (~280 đích) — §7.1 1833 · §7.2 1120 · §7.3 1418 · §7.4 2318 · §7.5 3284 · §7.6 1951 · §7.7 1843 · §7.8 2056 · §7.9 1537 · §7.10 3139 · §7.11 2796 · §7.12 570
+  PASS  phân bổ trích 12 mục: §7.7 96 · §7.11 115 · §7.12 0 · intro 0 — tổng 965 lượt/53 nguồn (khớp đợt 10-11) — §7.1:84 · §7.2:63 · §7.3:63 · §7.4:92 · §7.5:153 · §7.6:63 · §7.7:96 · §7.8:57 · §7.9:61 · §7.10:118 · §7.11:115 · §7.12:0
+  PASS  TỔNG body 7 chương đã biên tập: 102.810 từ — 102810 từ
+  PASS  toàn bản thảo 117.261 từ (body + preface + refs + appendix) — 117261 từ
+
+════ ĐỢT 12 VERIFY CHỐT CHƯƠNG: 115 PASS / 0 FAIL ════
+=== CHƯƠNG 7 SẴN SÀNG CHỐT — ĐỦ ĐIỀU KIỆN COMMIT + PUSH + BÁO CÁO TB ===

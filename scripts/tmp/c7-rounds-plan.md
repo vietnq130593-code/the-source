@@ -377,10 +377,16 @@ bảng 2.3 (heading cụ thể chốt khi viết skeleton đợt 2 theo giọng 
       (cross ch0–ch5: 0 lặp thật + 1 refrain motif handoff hợp lệ · nội chương 13 phần 0 ·
       self-scan 0 · 3 ownership PASS · 7 cờ watchlist PASS · skeleton đợt-2 207/207 câu) +
       verify 173 PASS / 0 FAIL · dump 1 lần 785KB — mọi scan đọc dump cục bộ · SQL-mgmt API · 0 vá
-- [ ] Đợt 12 — chốt chương: verify khuôn chốt 8 bước + tỷ lệ cuối + commit + push +
-      báo cáo TB bảng card 11 hệ + bảng đích/đạt 12 mục
+- [x] Đợt 12 — chốt chương: verify khuôn chốt 8 bước + tỷ lệ cuối + commit + push + báo cáo TB
+      bảng card 11 hệ + bảng đích/đạt 12 mục (thực hiện 20/12 · 115 PASS / 0 FAIL: 8 bước 43
+      PASS — refs 143 liên tục + 0 treo + 143 chú giải khớp + render sạch + 0 Việt/CJK + 12 mục
+      nguyên tên + 24.139/12 mục từng con + preface 929/thương hiệu sạch + chuyển tiếp ch0→ch6→
+      ch7→ch8; khóa hồi quy đợt 11 66 PASS — card-check 154/154 + skeleton 207+48+19 + claims +
+      numcheck + name-drop 0/33 + 衜 4 + first-appearance + pools 965/53 + 3 ownership + 7 cờ +
+      shingle 0 thật/1 refrain + drift 10/10 + snapshot cross-check; tỷ lệ cuối 24.139 = 99,1%
+      core / 76,6% toàn bộ · sàn +2.139 · đích thiết kế ĐẠT · trần không vượt · đích/đạt 12/12
+      ĐẠT 0 hụt 0 vượt; đọc dump cục bộ + drift probe ~1KB — egress gần 0; KHÔNG xuất bản thử
+      PDF/EPUB; tư liệu c7-r12-final-verify.mjs + verify-output + report)
 
-*Tiếp theo: TB duyệt kế hoạch → ra lệnh "Tiến hành đợt 1". Khuôn 12 đợt + cổng sàn
-là mặc định cho 3 chương còn lại (ch7 Routers 12 bài — bản kế hoạch này · ch8 Measuring
-6 bài · ch9 Security 3 bài — ch8/ch9 vẫn đo trước đặt băng khoán riêng theo cùng phương
-pháp `c7-plan-measure.mjs`).*
+*Tiếp theo: TB duyệt — ch8 Measuring (6 bài) đo trước đặt băng khoán riêng (`c8-plan-measure.mjs`
+khuôn `c7-plan-measure.mjs`); ch9 Security (3 bài) sau đó. Khuôn 12 đợt + cổng sàn là mặc định.*
