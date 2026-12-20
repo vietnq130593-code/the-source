@@ -388,5 +388,11 @@ bảng 2.3 (heading cụ thể chốt khi viết skeleton đợt 2 theo giọng 
       ĐẠT 0 hụt 0 vượt; đọc dump cục bộ + drift probe ~1KB — egress gần 0; KHÔNG xuất bản thử
       PDF/EPUB; tư liệu c7-r12-final-verify.mjs + verify-output + report)
 
-*Tiếp theo: TB duyệt — ch8 Measuring (6 bài) đo trước đặt băng khoán riêng (`c8-plan-measure.mjs`
-khuôn `c7-plan-measure.mjs`); ch9 Security (3 bài) sau đó. Khuôn 12 đợt + cổng sàn là mặc định.*
+*Tiếp theo: ~~TB duyệt — ch8 Measuring (6 bài) đo trước đặt băng khoán riêng~~ →
+**ĐÃ THỰC HIỆN 20/12** theo chỉ thị TB: *"Mỗi chương có cấu trúc số lượng bài khác
+nhau, số từ khác nhau nên số đợt cần triển khai chương có thể sẽ nên khác nhau.
+Chương 8 chỉ cần không dưới 11.000 từ là được"* — đo 0-egress xong (core 13.267 /
+toàn bộ 17.365 / 61 trích chưa gộp) + kế hoạch `c8-rounds-plan.md` **9 ĐỢT CO GIÃN**
+(4 nền + 3 mở rộng + cổng sàn 11.000 + chốt) chờ TB duyệt; ch9 Security (3 bài) đo
+trước khoán riêng sau khi ch8 chốt. ~~Khuôn 12 đợt + cổng sàn là mặc định~~ — BỎ
+theo chỉ thị TB 20/12: số đợt co giãn theo cấu trúc từng chương, cổng sàn giữ.*

@@ -1,0 +1,8 @@
+6 bài ch8: core 13267 / toàn bộ 17365 / trích chưa gộp 61 / heading con ### 2
+body hiện 0 từ
+Beyond the Golden Set: Systematic Biases in LLM-as-Judge Evaluation and the Gap with Human Perception [core 4202/toàn 5035]
+The Evaluation Chasm: Why RAG Systems Score Differently on LLM Judges vs. Human Evaluation in Context-Intensive Tasks [core 2801/toàn 3531]
+Beyond Holistic Judgments: How Specialized RAG Metrics Reveal What General LLM-as-Judge Approaches Miss [core 1659/toàn 2171]
+DSPy's Compilation Mechanism: Holistic Pipeline Optimization vs. Discrete Component Tuning [core 1368/toàn 2269]
+Regression Testing for Retrieval Pipelines: Detecting Silent Quality Degradation Before Users Do [core 2113/toàn 2647]
+The Golden Set Dilemma: Balancing Coverage, Representativeness, and Cost in RAG Evaluation [core 1124/toàn 1712]
