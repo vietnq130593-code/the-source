@@ -1,0 +1,124 @@
+══ b1 — Beyond the Golden Set: Systematic Biases in LLM-as-Judge Evaluation and the Gap with Human Perception
+[1] Who Grades the Agent? Privilege Separation for Coding-Agent Benchmarks — arXiv (2026)
+[2] The Dual-Tier Sentiment Framework: Scalable Multimodal UX Attribution in Web Search — arXiv (2026)
+[3] Beyond the Leaderboard: A Synthesis of Tool-Use, Planning, and Reasoning Failures in Large Language Model Agents — arXiv.org (2026) — DOI: 10.48550/arXiv.2607.05775
+[4] Beyond the Leaderboard: A Synthesis of Tool-Use, Planning, and Reasoning Failures in Large Language Model Agents — arXiv (Cornell University) (2026) — DOI: 10.48550/arxiv.2607.05775
+[5] CARTBench: Rubric-Based Evaluation of Shopping Advice for Complex and Ambiguous Requests with Timelines — Hugging Face Papers (2026)
+[6] OmniEEG-Bench: A Standardized Evaluation Benchmark for EEG Foundation Models — arXiv (Cornell University) (2026) — DOI: 10.48550/arxiv.2606.00815
+[7] EEG-FM-Bench: A Comprehensive Benchmark for the Systematic Evaluation and Diagnostic Analyses of EEG Foundation Models — ? (2025)
+[8] Large Language Model Agents in Dynamic Mine Planning: Challenges, Opportunities, and Future Directions — IEEE Access (2026) — DOI: 10.1109/access.2026.3714775
+[9] Large Language Model Powered Intelligent Urban Agents: Concepts, Capabilities, and Applications — arXiv.org (2025) — DOI: 10.48550/arXiv.2507.00914
+[10] From chat to act: large language model agents and agentic AI as the next frontier of AI in rheumatology — EULAR rheumatology open (2025) — DOI: 10.1016/j.ero.2025.06.012
+[11] Think-on-Graph 2.0: Deep and Faithful Large Language Model Reasoning with Knowledge-guided Retrieval Augmented Generation — arXiv (Cornell University) (2024) — DOI: 10.48550/arxiv.2407.10805
+[12] Integrating graphs, large language models, and agents: Reasoning and retrieval — Information Fusion (2027) — DOI: 10.1016/j.inffus.2026.104586
+[13] GVGAI-LLM: Evaluating Large Language Model Agents with Infinite Games — arXiv.org (2025) — DOI: 10.48550/arXiv.2508.08501
+[14] LuthorSQL: A One-Pass Text-to-SQL Model as System 1 for a Slower LLM Agent — Hugging Face Papers (2026)
+
+══ b2 — The Evaluation Chasm: Why RAG Systems Score Differently on LLM Judges vs. Human Evaluation in Context-Intensive Tasks
+[1] Think-on-Graph 2.0: Deep and Faithful Large Language Model Reasoning with Knowledge-guided Retrieval Augmented Generation — arXiv (Cornell University) (2024) — DOI: 10.48550/arxiv.2407.10805
+
+[2] Simple Is Effective: The Roles of Graphs and Large Language Models in Knowledge-Graph-Based Retrieval-Augmented Generation — arXiv (Cornell University) (2024) — DOI: 10.48550/arxiv.2410.20724
+
+[3] Simple is Effective: The Roles of Graphs and Large Language Models in Knowledge-Graph-Based Retrieval-Augmented Generation — International Conference on Learning Representations (2024) — DOI: 10.48550/arXiv.2410.20724
+
+[4] mmRAG: A Modular Benchmark for Retrieval-Augmented Generation over Text, Tables, and Knowledge Graphs — International Workshop on the Semantic Web (2025) — DOI: 10.48550/arXiv.2505.11180
+
+[5] Domain-Specific Retrieval-Augmented Generation Using Vector Stores, Knowledge Graphs, and Tensor Factorization — International Conference on Machine Learning and Applications (2024) — DOI: 10.1109/ICMLA61862.2024.00258
+
+[6] TruthfulRAG: Resolving Factual-level Conflicts in Retrieval-Augmented Generation with Knowledge Graphs — AAAI Conference on Artificial Intelligence (2025) — DOI: 10.48550/arXiv.2511.10375
+
+[7] mKG-RAG: Leveraging Multimodal Knowledge Graphs in Retrieval-Augmented Generation for Knowledge-intensive VQA — Annual International ACM SIGIR Conference on Research and Development in Information Retrieval (2025) — DOI: 10.1145/3805712.3809680
+
+[8] CommunityKG-RAG: Leveraging Community Structures in Knowledge Graphs for Advanced Retrieval-Augmented Generation in Fact-Checking — arXiv.org (2024) — DOI: 10.48550/arXiv.2408.08535
+
+══ b3 — Beyond Holistic Judgments: How Specialized RAG Metrics Reveal What General LLM-as-Judge Approaches Miss
+[1] mmRAG: A Modular Benchmark for Retrieval-Augmented Generation over Text, Tables, and Knowledge Graphs — International Workshop on the Semantic Web (2025) — DOI: 10.48550/arXiv.2505.11180
+
+[2] TruthfulRAG: Resolving Factual-level Conflicts in Retrieval-Augmented Generation with Knowledge Graphs — AAAI Conference on Artificial Intelligence (2025) — DOI: 10.48550/arXiv.2511.10375
+
+[3] Knowledge graph-based retrieval-augmented generation on enterprise knowledge graphs — ? (2026) — DOI: 10.18419/opus-18226
+
+[4] Think-on-Graph 2.0: Deep and Faithful Large Language Model Reasoning with Knowledge-guided Retrieval Augmented Generation — arXiv (Cornell University) (2024) — DOI: 10.48550/arxiv.2407.10805
+
+[5] Talk2Doc: A Patient Q A system using Retrieval-Augmented Generation with Weighted Knowledge Graphs and LLMs — Poster Volume Ⅳ The 2025 Twenty-First International Conference on Intelligent Computing July 26-29, 2025 Ningbo, China (2025) — DOI: 10.65286/icic.v21i4.47743
+
+[6] Integrating knowledge graphs and retrieval-augmented generation to identify clinical pharmacology gaps in infectious disease trial protocols — Frontiers in Pharmacology (2026) — DOI: 10.3389/fphar.2026.1955011
+
+[7] Knowledge Graph-based Retrieval-Augmented Generation for Schema Matching — ACM Transactions on Knowledge Discovery from Data (2026) — DOI: 10.1145/3862591
+
+[8] Knowledge Graph-based Retrieval-Augmented Generation for Schema Matching — Hugging Face Papers (2026)
+
+[9] Integrating Knowledge Graphs with Retrieval-Augmented Generation to Automate IoT Device Security Compliance — Intelligence and Security Informatics (2025) — DOI: 10.1109/ISI65680.2025.11201135
+
+[10] Controllable abstractive summarization with arbitrary textual context — Natural Language Processing (2025) — DOI: 10.1017/nlp.2025.10009
+
+══ b4 — DSPy's Compilation Mechanism: Holistic Pipeline Optimization vs. Discrete Component Tuning
+[1] Knowledge graph-based retrieval-augmented generation on enterprise knowledge graphs — ? (2026) — DOI: 10.18419/opus-18226
+    Retrieval-Augmented Generation (RAG) enhances Large Language Models (LLMs) by incorporating external knowledge sources at inference time to improve factual accuracy and reduce hallucination. Recent work has explored Knowledge Graph-based RAG (KG-RAG) to enable structured retrieva
+
+[2] Simple is Effective: The Roles of Graphs and Large Language Models in Knowledge-Graph-Based Retrieval-Augmented Generation — International Conference on Learning Representations (2024) — DOI: 10.48550/arXiv.2410.20724
+    Large Language Models (LLMs) demonstrate strong reasoning abilities but face limitations such as hallucinations and outdated knowledge. Knowledge Graph (KG)-based Retrieval-Augmented Generation (RAG) addresses these issues by grounding LLM outputs in structured external knowledge
+
+[3] Simple Is Effective: The Roles of Graphs and Large Language Models in Knowledge-Graph-Based Retrieval-Augmented Generation — arXiv (Cornell University) (2024) — DOI: 10.48550/arxiv.2410.20724
+    Large Language Models (LLMs) demonstrate strong reasoning abilities but face limitations such as hallucinations and outdated knowledge. Knowledge Graph (KG)-based Retrieval-Augmented Generation (RAG) addresses these issues by grounding LLM outputs in structured external knowledge
+
+[4] Cost-Aware Agentic Feature Optimization System for Fleet-Scale Ranking Models — arXiv (2026)
+    Large Web platforms operate large fleets of ranking models, each selecting features from a shared pool of tens of thousands. We present an end-to-end agentic system that optimizes features across the fleet under resource constraints shared across models and those set per model, s
+
+[5] Ensemble Routing for Prompt-Adaptive Cost-Aware LLM Inference — Hugging Face Papers (2026)
+    Large language models (LLMs) increasingly support Web-based services that must balance response quality and inference cost across heterogeneous requests. Conventional routing selects one model per prompt, while fixed ensembles cannot adapt their composition and cost to individual
+
+[6] Integrating knowledge graphs and retrieval-augmented generation to identify clinical pharmacology gaps in infectious disease trial protocols — Frontiers in Pharmacology (2026) — DOI: 10.3389/fphar.2026.1955011
+    Purpose Clinical trial protocols contain critical clinical pharmacology information that is often scattered across different sections of these lengthy documents. The purpose was to evaluate whether a retrieval-augmented generation (RAG) protocol review integrated with knowledge g
+
+[7] Integrating Knowledge Graphs with Retrieval-Augmented Generation to Automate IoT Device Security Compliance — Intelligence and Security Informatics (2025) — DOI: 10.1109/ISI65680.2025.11201135
+    As IoT device adoption grows, ensuring cybersecurity compliance with IoT standards, like National Institute of Standards and Technology Interagency (NISTIR) 8259A, has become increasingly complex. These standards are typically presented in lengthy, text-based formats that are dif
+
+[8] Abstractive Text Summarization Berita Bahasa Indonesia Menggunakan Retrieval-Augmented Generation — Jurnal Ilmu Komputer dan Sistem Informasi (2025) — DOI: 10.24912/jiksi.v13i1.32861
+    This research discusses the application of Abstractive Text Summarization (ATS) to Indonesian language news using the Retrieval-Augmented Generation (RAG) method. Increased access to news through various digital platforms often causes users to have difficulty identifying relevant
+
+[9] Talk2Doc: A Patient Q A system using Retrieval-Augmented Generation with Weighted Knowledge Graphs and LLMs — Poster Volume Ⅳ  The 2025 Twenty-First International  Conference on Intelligent Computing July 26-29, 2025  Ningbo, China (2025) — DOI: 10.65286/icic.v21i4.47743
+    Effective retrieval in patient question-answering Q A systems is essential for addressing complex medical and healthcare inquiries. Traditional retrieval-augmented generation RAG methods leveraging large language models LLMs treat historical dialogues and issue-tracking tickets a
+
+[10] On the Self-Verification Limitations of Large Language Models on Reasoning and Planning Tasks — arXiv (Cornell University) (2024) — DOI: 10.48550/arxiv.2402.08115
+    There has been considerable divergence of opinion on the reasoning abilities of Large Language Models (LLMs). While the initial optimism that reasoning might emerge automatically with scale has been tempered thanks to a slew of counterexamples--ranging from multiplication to simp
+
+══ b5 — Regression Testing for Retrieval Pipelines: Detecting Silent Quality Degradation Before Users Do
+[1] FRAG: A Flexible Modular Framework for Retrieval-Augmented Generation based on Knowledge Graphs — Annual Meeting of the Association for Computational Linguistics (2025) — DOI: 10.48550/arXiv.2501.09957
+
+[2] Talk2Doc: A Patient Q A system using Retrieval-Augmented Generation with Weighted Knowledge Graphs and LLMs — Poster Volume Ⅳ The 2025 Twenty-First International Conference on Intelligent Computing July 26-29, 2025 Ningbo, China (2025) — DOI: 10.65286/icic.v21i4.47743
+
+[3] Decision Columns as an Index: Interpretable Embeddings for Explainable Entity Matching and Search — arXiv (2026)
+
+[4] Auditable Financial Knowledge Graphs: Schema-Driven Construction and Intrinsic Quality Evaluation — arXiv (2026) — DOI: 10.1145/3858063.3858826
+
+[5] The Dual-Tier Sentiment Framework: Scalable Multimodal UX Attribution in Web Search — arXiv (2026)
+
+[6] SWE-CoWork: Benchmarking Coding Agents as Digital Employees in Organizations — Hugging Face Papers (2026)
+
+[7] Who Grades the Agent? Privilege Separation for Coding-Agent Benchmarks — arXiv (2026)
+
+[8] Evidence-Governed Adoption of Self-Generated Updates in Autonomous AI Agents — Hugging Face Papers (2026)
+
+[9] CARTBench: Rubric-Based Evaluation of Shopping Advice for Complex and Ambiguous Requests with Timelines — Hugging Face Papers (2026)
+
+[10] GVGAI-LLM: Evaluating Large Language Model Agents with Infinite Games — arXiv.org (2025) — DOI: 10.48550/arXiv.2508.08501
+
+══ b6 — The Golden Set Dilemma: Balancing Coverage, Representativeness, and Cost in RAG Evaluation
+[1] Respecting Temporal-Causal Consistency: Entity-Event Knowledge Graphs for Retrieval-Augmented Generation — Conference of the European Chapter of the Association for Computational Linguistics (2025) — DOI: 10.48550/arXiv.2506.05939
+
+[2] mKG-RAG: Leveraging Multimodal Knowledge Graphs in Retrieval-Augmented Generation for Knowledge-intensive VQA — Annual International ACM SIGIR Conference on Research and Development in Information Retrieval (2025) — DOI: 10.1145/3805712.3809680
+
+[3] Knowledge graph-based retrieval-augmented generation on enterprise knowledge graphs — ? (2026) — DOI: 10.18419/opus-18226
+
+[4] SkinMind: Equipping Agentic RAG with Human-Inspired Graph Probing for Reliable Dermatology AI — Hugging Face Papers (2026)
+
+[5] CommunityKG-RAG: Leveraging Community Structures in Knowledge Graphs for Advanced Retrieval-Augmented Generation in Fact-Checking — arXiv.org (2024) — DOI: 10.48550/arXiv.2408.08535
+
+[6] Interpreting Coding Agents Through Their Behavioral Trajectories — Hugging Face Papers (2026)
+
+[8] ViRA: Toward Ultra-High-Resolution Visual Agents via Cross-Input Relative Policy Optimization — Hugging Face Papers (2026)
+
+[9] OmniEEG-Bench: A Standardized Evaluation Benchmark for EEG Foundation Models — arXiv (Cornell University) (2026) — DOI: 10.48550/arxiv.2606.00815
+
+[10] The Application of Machine Learning in Causal Inference for Economic Policy Evaluation: Opportunities, Challenges, and Limitations — CREATIVE ECONOMY (2026) — DOI: 10.47297/wspcewsp2516-251919.20261002

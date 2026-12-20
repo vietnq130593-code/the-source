@@ -353,8 +353,11 @@ bảng 2.3 (heading cụ thể chốt khi viết skeleton đợt 2 theo giọng 
 
 ## 8. CHECKLIST THEO DÕI
 
-- [ ] Đợt 1 — rà nguyên liệu + card 6 hệ + worklist gắn đích từ + ownership cặp
-      judges + golden set 3 ngã + quét cross-chapter (chưa ghi DB)
+- [x] Đợt 1 — rà nguyên liệu + card 6 hệ + worklist gắn đích từ + ownership cặp
+      judges + golden set 3 ngã + quét cross-chapter (chưa ghi DB) — XONG 20/12:
+      69 F/21 N · 16 tái dùng + 12 MỚI · 40 đơn vị worklist · 7 cờ shingle · 3 số
+      numcheck (143,209/125 · 0.1-0.2 · 80) · N-cấm position/verbosity bias + số
+      agreement (0 bằng chứng) — chi tiết c8-key-map.md mục ĐỢT 1
 - [ ] Đợt 2 — body 7 mục theo card, 2.900–3.500, intro đón 3 nhạc hứa §7.12
 - [ ] Đợt 3 — dồn [144]+ một lần, verify đánh số
 - [ ] Đợt 4 — rà biên tập viên + numcheck + card-check vòng 1 + audit ownership

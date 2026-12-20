@@ -1,0 +1,25 @@
+QUÉT CROSS-CHAPTER ĐỢT 1 CH8 — preface + ch0–ch7 (nguồn: snapshot cục bộ · 0 egress)
+
+preface                   : benchmark(2)
+ch0 The RAG Evolution Map : benchmark(6)
+ch1 Query Transformation —: answer relevancy(1) · benchmark(8)
+ch2 Fusion & Rerank — Merg: golden set(1) · faithfulness(2) · context precision(1) · human evaluation(1) · benchmark(9)
+ch3 Retrieval Units & Cont: golden set(2) · faithfulness(1) · benchmark(4)
+ch4 Summary Trees & Knowle: benchmark(6)
+ch5 Self-Reflection & Retr: benchmark(8)
+ch7 Routers               : golden set(1) · judge model/bias(1) · benchmark(17)
+
+── Vị trí § của hit hệ chính (để chốt "chỗ cũ tham chiếu ngắn") ──
+  golden set: ch2 Fusion & Rerank — Merg @3.3 Weighted and Dynamic Fusion: W ×1 · ch3 Retrieval Units & Cont @4.2 The Unit Spectrum: From Whole  | 4.8 Multimodal Units: The Page as  ×2 · ch7 Routers @7.12 The Ledger: From Deciding to  ×1
+  RAGAS: 0 hit toàn ch0–ch7+preface
+  DSPy: 0 hit toàn ch0–ch7+preface
+  LLM-as-judge: 0 hit toàn ch0–ch7+preface
+  faithfulness: ch2 Fusion & Rerank — Merg @3.2 Reciprocal Rank Fusion: The Ma ×2 · ch3 Retrieval Units & Cont @4.2 The Unit Spectrum: From Whole  ×1
+  context precision: ch2 Fusion & Rerank — Merg @3.2 Reciprocal Rank Fusion: The Ma ×1
+  specialized metric: 0 hit toàn ch0–ch7+preface
+  regression test: 0 hit toàn ch0–ch7+preface
+  human evaluation: ch2 Fusion & Rerank — Merg @3.4 Fusion Across Modalities ×1
+  benchmark: preface ×2 · ch0 The RAG Evolution Map @1.2 The Pre-Modern Era (2020–2022) | 1.5 From Structures to Interventio | 1.6 Choosing a Position on the Ret | 1.8 What the Rest of the Map Holds ×6 · ch1 Query Transformation — @2.2 Hypothetical Documents: Closin | 2.3 Where the Bridge Breaks: Tempo | 2.4 Rewriting with Knowledge Graph | 2.6 Decomposition: Many Targeted Q ×8 · ch2 Fusion & Rerank — Merg @3.3 Weighted and Dynamic Fusion: W | 3.4 Fusion Across Modalities | 3.5 The Determinants: When Hybrid  | 3.6 The Reranking Paradox: When th | 3.7 Fine-Grained Matching: ColBERT ×9 · ch3 Retrieval Units & Cont @4.2 The Unit Spectrum: From Whole  | 4.5 Contextual Embeddings: Teachin | 4.6 Context-Augmented Embeddings:  | 4.9 The Rest of the Intervention M ×4 · ch4 Summary Trees & Knowle @5.2 Summary Trees: RAPTOR and Recu | 5.3 HippoRAG: Memory Indexing for  | 5.7 SiReRAG: Multi-Resolution Retr | 5.11 The Silent Cascade: Error Pro ×6 · ch5 Self-Reflection & Retr @6.1 Reflection Tokens: Thinking in | 6.4 The Optimal Sequence: Ordering | 6.9 TruthfulRAG: When Modalities D ×8 · ch7 Routers @7.1 Question Complexity Routing: T | 7.3 StructRAG: Routing by Data Str | 7.4 FLARE: Retrieval After Reasoni | 7.5 DRAGIN: Self-Reflection Agains | 7.6 Search-o1: Interrupting the Ch | 7.8 Self-Ask and ReAct: Two Philos | 7.10 Deep Research and the Cost of | 7.12 The Ledger: From Deciding to  ×17
+
+§7.12 lời hứa ch8 (intro ch8 PHẢI đón đúng thứ tự golden sets → judges → regression):
+  What waits there is the discipline of evidence: golden sets and their costs, judges and their biases, regression run as a habit rather than an event — the instruments that turn each claim in this chapter from assertion into reading.

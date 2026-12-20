@@ -1,0 +1,238 @@
+{
+  "dumpedAt": "2026-12-20T02:00:45.225Z",
+  "source": "db/book-snapshot.json (pull 19/12 09:43, byte-verify đợt 11/12)",
+  "chapter": {
+    "id": "8ebe17e3-843d-40f1-8103-d0a15a8a2774",
+    "order": 8,
+    "title": "Measuring RAG — RAGAS, Golden Sets & LLM-as-Judge"
+  },
+  "articles": [
+    {
+      "b": "b1",
+      "id": "e26d5bab-eae3-42a1-940e-cc364f87e0e1",
+      "title": "Beyond the Golden Set: Systematic Biases in LLM-as-Judge Evaluation and the Gap with Human Perception",
+      "core": 4202,
+      "total": 5035,
+      "headings": [
+        "The Rise of Automated Evaluation in LLM Assessment",
+        "Where LLM-as-Judge Aligns with Human Perception",
+        "Systematic Biases in Factual and Coding Tasks",
+        "Critical Failures in Complex Reasoning Domains",
+        "Subjective and Contextual Evaluation Challenges",
+        "Methodological Limitations in Current Benchmarks",
+        "Emerging Solutions and Hybrid Approaches",
+        "Future Directions and Implications for AI Development",
+        "References",
+        "Research Appendix"
+      ],
+      "subHeads": 1,
+      "refsUsed": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "refsTotal": 14,
+      "updatedAt": "2026-11-29T06:08:27.837Z"
+    },
+    {
+      "b": "b2",
+      "id": "c9b24723-2858-4666-9e7e-f39d2628abb7",
+      "title": "The Evaluation Chasm: Why RAG Systems Score Differently on LLM Judges vs. Human Evaluation in Context-Intensive Tasks",
+      "core": 2801,
+      "total": 3531,
+      "headings": [
+        "Contextual Evaluation Discrepancy in RAG Systems",
+        "Mechanisms Behind Evaluation Discrepancies",
+        "Knowledge Graph Integration and Evaluation Challenges",
+        "Evaluation Methodologies and Their Biases",
+        "Implications and Future Directions",
+        "References",
+        "Research Appendix"
+      ],
+      "subHeads": 0,
+      "refsUsed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "refsTotal": 8,
+      "updatedAt": "2026-11-30T10:15:37.815Z"
+    },
+    {
+      "b": "b3",
+      "id": "4dc02935-da61-4371-b13d-ef827dd30926",
+      "title": "Beyond Holistic Judgments: How Specialized RAG Metrics Reveal What General LLM-as-Judge Approaches Miss",
+      "core": 1659,
+      "total": 2171,
+      "headings": [
+        "Introduction",
+        "Limitations of General LLM-as-Judge in RAG Evaluation",
+        "Faithfulness: Measuring Groundedness in Retrieved Context",
+        "Answer Relevancy: Beyond Surface-Level Appropriateness",
+        "Context Precision: Assessing Retrieval Quality",
+        "Deviations from Human Judgment in Specialized Metrics",
+        "Implications and Future Directions",
+        "References",
+        "Research Appendix"
+      ],
+      "subHeads": 0,
+      "refsUsed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "refsTotal": 10,
+      "updatedAt": "2026-12-02T07:47:47.044Z"
+    },
+    {
+      "b": "b4",
+      "id": "79fe6f4a-4277-44dc-916b-d473ff453334",
+      "title": "DSPy's Compilation Mechanism: Holistic Pipeline Optimization vs. Discrete Component Tuning",
+      "core": 1368,
+      "total": 2269,
+      "headings": [
+        "The Fundamental Difference in Optimization Approaches",
+        "Mechanisms of Golden Set-Based Compilation",
+        "Limitations of Small Golden Sets",
+        "Trade-offs and Practical Considerations",
+        "Future Directions and Conclusion",
+        "References",
+        "Research Appendix"
+      ],
+      "subHeads": 0,
+      "refsUsed": [
+        1,
+        2
+      ],
+      "refsTotal": 10,
+      "updatedAt": "2026-12-05T11:11:28.368Z"
+    },
+    {
+      "b": "b5",
+      "id": "34862933-5425-47e4-a231-34703c784f0d",
+      "title": "Regression Testing for Retrieval Pipelines: Detecting Silent Quality Degradation Before Users Do",
+      "core": 2113,
+      "total": 2647,
+      "headings": [
+        "The Challenge of Silent Quality Degradation in Retrieval Pipelines",
+        "Query Distribution Drift as a Primary Signal for Testing",
+        "Component Metric Scores as Diagnostic Indicators",
+        "Knowledge Base Embedding Analysis for Detecting Retrieval Degradation",
+        "Integration Challenges and Controversial Approaches",
+        "Future Directions and Practical Implementation",
+        "Conclusion",
+        "References",
+        "Research Appendix"
+      ],
+      "subHeads": 1,
+      "refsUsed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "refsTotal": 10,
+      "updatedAt": "2026-12-08T06:41:39.499Z"
+    },
+    {
+      "b": "b6",
+      "id": "0e52acd8-8c9c-43de-92dd-d972a97db8da",
+      "title": "The Golden Set Dilemma: Balancing Coverage, Representativeness, and Cost in RAG Evaluation",
+      "core": 1124,
+      "total": 1712,
+      "headings": [
+        "The Challenge of Golden Set Construction in RAG",
+        "Balancing Coverage and Representativeness",
+        "Annotation Cost Optimization Strategies",
+        "Determining Minimum Sample Sizes for Statistical Sensitivity",
+        "Controversies and Unresolved Debates",
+        "Future Directions and Practical Applications",
+        "References",
+        "Research Appendix"
+      ],
+      "subHeads": 0,
+      "refsUsed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10
+      ],
+      "refsTotal": 9,
+      "updatedAt": "2026-12-08T09:37:01.37Z"
+    }
+  ],
+  "bodyCh8Words": 0,
+  "driftProbe": [
+    {
+      "b": "b1",
+      "dbLen": 37551,
+      "snapLen": 37551,
+      "ok": true,
+      "updatedAt": "2026-11-29 06:08:27.837"
+    },
+    {
+      "b": "b2",
+      "dbLen": 27354,
+      "snapLen": 27354,
+      "ok": true,
+      "updatedAt": "2026-11-30 10:15:37.815"
+    },
+    {
+      "b": "b3",
+      "dbLen": 16333,
+      "snapLen": 16333,
+      "ok": true,
+      "updatedAt": "2026-12-02 07:47:47.044"
+    },
+    {
+      "b": "b4",
+      "dbLen": 17530,
+      "snapLen": 17530,
+      "ok": true,
+      "updatedAt": "2026-12-05 11:11:28.368"
+    },
+    {
+      "b": "b5",
+      "dbLen": 20002,
+      "snapLen": 20002,
+      "ok": true,
+      "updatedAt": "2026-12-08 06:41:39.499"
+    },
+    {
+      "b": "b6",
+      "dbLen": 13601,
+      "snapLen": 13601,
+      "ok": true,
+      "updatedAt": "2026-12-08 09:37:01.37"
+    }
+  ],
+  "driftProbeNote": "6/6 PASS — snapshot KHỚP DB (length)"
+}

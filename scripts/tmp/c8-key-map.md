@@ -46,3 +46,77 @@ viên) + 3 mở rộng (đ5 instrument stack b6+b3+b4 +2.200–2.900 · đ6 b1 t
 đ9 chốt. Ownership: cặp judges b1/b2 + golden set 3 ngã b6/b4/b1. Egress: mỗi đợt
 dump 1 lần explicit columns → scan cục bộ; SQL-mgmt API ghi DB. Tư liệu:
 c8-plan-measure.mjs + c8-plan-measure.txt + c8-rounds-plan.md.
+
+## ĐỢT 1 — RÀ NGUYÊN LIỆU + CARD 15 Ô × 6 HỆ + WORKLIST + OWNERSHIP + CROSS-CHAPTER (20/12/2026)
+
+TB lệnh "Tiến hành đợt 1" (sau khi duyệt 9 đợt — plan commit 7aa8c43). KHÔNG ghi DB.
+Kỷ luật egress giữ nguyên restriction 402: dump đọc SNAPSHOT CỤC BỘ db/book-snapshot.json
+(pull 19/12 09:43 byte-verify đợt 11/12 — đợt 11/12 không ghi DB nên còn hiện hành) +
+drift probe MGMT-API duy nhất length(contentMd) 6 bài **6/6 PASS** (37551/27354/16333/
+17530/20002/13601 chars == snapshot; updatedAt 29/11–08/12) — egress cả đợt ~0,3KB.
+
+Tư liệu đợt 1: c8-r0-dump.mjs (khuôn c7-r10-dump.mjs đổi nguồn snapshot; **vá regex
+trích** bắt cả "[2,3]" không space — regex cũ `, ` bỏ sót) → c8-r0-dumps/b1–b6.md +
+references.md + meta.json · c8-r0-refs.txt (References section từng bài) ·
+c8-r0-crosschapter.txt · cards-internal.md phần ch8 (bảng tóm tắt + 6 card chi tiết +
+18 phụ hệ tầng đoạn + X + N + ô nặng + quyết định) · c8-r0-worklist.md (40 đơn vị: 38
+khối heading + §8.7 2 khối + intro; đích 11.080–12.379 + intro ~280).
+
+Kết quả đối chiếu số đo: 6/6 bài core/toàn khớp c8-plan-measure ±0 (4202/5035 · 2801/3531
+· 1659/2171 · 1368/2269 · 2113/2647 · 1124/1712 = 13.267/17.365) · 38 heading nội dung ✓ ·
+body-cited unique: b1 5 (+4 appendix) · b2 7 · b3 9 (+1) · b4 2 · b5 9 (+1) · b6 9.
+
+CARD 6 HỆ (cards-internal.md): **69 F (7 F\* văn xuôi) + 21 N** — Golden-Set-Construction
+(§8.1, b6, 12 F/3 N) · Specialized-RAG-Metrics (§8.2, b3, 10 F/5 N — RAGAS/ARES/TruLens
+đề danh đúng 1 lượt intro) · DSPy-Compilation (§8.3, b4, 12 F/3 N — body chỉ trích [1,2]→
+[8],[3], framework knowledge từ appendix, KHÔNG bịa trích paper DSPy) · LLM-as-Judge (§8.4,
+b1 trục, 13 F/2 N) · Evaluation-Chasm (§8.5, b2, 10 F/5 N — thuần tái dùng) ·
+Regression-Testing (§8.6, b5, 12 F/3 N — PSI 0.1-0.2 artifact số). Band skeleton suy ra
+2.900–3.500 ✓ khớp kế hoạch.
+
+N 0 BẰNG CHỨNG quan trọng (sửa giả định kế hoạch): **position/verbosity/self-preference/
+length bias 0 lượt — CẤM bịa** (bias taxonomy b1 = privilege separation · syntactic ·
+edge-case · recency/popularity 1 lượt · process-blindness · tone-blindness ·
+surface-similarity) · **pairwise/pointwise 0** (chỉ rubric 6 lượt) · **Cohen/Krippendorff/
+inter-rater 0 — 0 số liệu agreement** (narrative mức "markedly different results" b2, không
+định lượng) · 8 nguồn chỉ-refs/appendix-treo không dùng (b1[7,9,13] · b3[10] · b4[4,5,8,10] ·
+b5[7,10] refs/appendix — kể cả [31],[34],[68],[127] đã có số sách nhưng 0 body-trích).
+
+TÁI DÙNG 16 nguồn xác nhận: [3] KAPING · [5] CommunityKG · [8] enterprise-KG · [12] ToG-2.0 ·
+[13] TruthfulRAG · [15] mKG-RAG · [17] ICMLA-Tensor · [18] mmRAG · [28] Temporal-Causal ·
+[37] FRAG · [44] IoT-Compliance · [61] Talk2Doc · [65] SkinMind · [79] Schema-Matching ·
+[86] Decision-Columns · [125] Auditable-Financial. **MỚI 12 ứng viên body-cited** (đúng băng
+kế hoạch 10–20): WhoGrades · DualTier · Leaderboard · CARTBench · LuthorSQL · ClinPharm ·
+SWE-CoWork · EvidenceGoverned · Behavioral-Trajectories · ViRA · OmniEEG · ATE-Causal —
+đợt 3 đánh [144]+ theo first-appearance. §8.5 THUẦN tái dùng (0 nguồn mới).
+
+CROSS-CHAPTER (c8-r0-crosschapter.txt): RAGAS/DSPy/MIPRO/LLM-as-judge/regression-test/
+specialized-metric/evaluation-chasm **0 hit ch0–ch7+preface** — card chính ch8 hoàn toàn
+mới. Chỗ cũ GIỮ tham chiếu ngắn: golden set 4 (ch2 §3.3 · ch3 §4.2+§4.8 · ch7 §7.12 = lời
+hứa transition) · faithfulness 3 (ch2 §3.2 ×2 · ch3 §4.2) · context precision 1 (ch2
+§3.2) · human evaluation 1 (ch2 §3.4). Benchmark 60 lượt rải (ch7 17) = từ nền — numcheck
++ shingle đợt 8.
+
+OWNERSHIP chốt (cards-internal ch8 mục QUYẾT ĐỊNH): cặp judges b1/b2 (bias taxonomy @§8.4
+vs cơ chế lệch @§8.5; 4 điểm methodology b1 ≠ 4 điểm b2; hybrid b1 sở hữu — b2/b3 tham
+chiếu ngắn; training-data bias 2 góc tách câu từ) + golden set 3 ngã (b6 xây dựng @§8.1 ·
+b4 chất liệu compile @§8.3 · b1 chuyển tiếp 1–2 câu) + 7 cờ shingle đợt 8 (§8.4↔§8.5 ·
+golden 3 ngã · benchmark-ch7 · hybrid 3 chỗ · training-bias 2 góc · §8.6 vs ch5 §5.11 ·
+surface-level b1×b2). Transition: intro đón §7.12 đúng 3 nhạc thứ tự golden→judges→
+regression; §8.7 hứa ch9 Security.
+
+Numcheck khoán 3 số đặc thù: **143,209/125 @§8.1 A1.3** · **0.1-0.2 @§8.6 F1.2** · **80
+@§8.3 C1.3** — mỗi con đúng 1 khối nhà; "hundreds-or-thousands" 1 lần @C1.3 (b4+b6 chung
+2 nguồn [8],[3]).
+
+TỰ ĐỐI CHIẾU TRÍCH (c8-r0-quotecheck.mjs — khuôn "tự đối chiếu ±0" đợt 1 ch7): 161
+chuỗi kép trong card ch8 → sau lọc văn Việt/bảng: **131 mảnh trích PASS / 0 FAIL** —
+mọi trích nguyên văn VERBATIM với dump đúng bài nhà (chuẩn hoá nháy '"/“” + marker trích
+[n] gắn cuối; 7 chỗ card sửa lại cho đúng verbatim trước khi PASS: b6 ô12 dermatology
+full-sentence · b3 ô6 Context hoa · b1 ô8 thêm "..." giữa 2 câu (source chen câu
+"increasingly important") · b2 ô14 CAS/SRI/MRS full form · b5 ô12 "precision at 10 (P@10)"
+· b5 ô14 tách 4 dòng danh sách appendix · b5 ô15 "For retrieval pipelines, this might").
+
+Tiếp theo: đợt 2 — biên tập hợp nhất 6 bài → body 7 mục §8.1–§8.7 THEO card + intro ~280
+đón 3 nhạc, đích 2.900–3.500, nguồn mới đánh tạm {{ch8-n}}, ghi DB c8-r1-finalize.mjs
+(guard idempotent + backup + rollback, SQL-mgmt API).
