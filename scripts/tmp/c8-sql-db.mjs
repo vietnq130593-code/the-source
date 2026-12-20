@@ -4,6 +4,10 @@
 // Nâng cấp so với khuôn c7: hashRows() (probe md5+length — egress ~100B/lần) và
 // insertSection() (body:ch8 CHƯA TỒN TẠI — cần INSERT; ON CONFLICT DO UPDATE để an toàn),
 // deleteSection() (đường rollback cho đợt ghi-create: xoá section vừa tạo).
+// Nâng cấp đợt 3 (map [144]+ MỘT lần): appendSection() — nối suffix NGUYÊN PHIÊN BÊN SERVER
+// ("contentMd" || suffix — chỉ tốn egress của suffix, không tái ghi 24KB refs / 83KB appendix),
+// replaceMapSection() — chuỗi replace() lồng nhau ánh xạ placeholder → số NGUYÊN PHIÊN BÊN
+// SERVER (body ~24,5KB không qua mạng; an toàn vì đã chứng minh local-map == sql-map bằng md5).
 // Kỷ luật egress: KHÔNG SELECT contentMd trọn vẹn khi chỉ cần đối chiếu — dùng md5().
 
 const DEFAULT_REF = "vshwqexftsftwxavgavo";
@@ -52,6 +56,28 @@ class SqlPrismaClient {
   async deleteSection(bookId, key) {
     const rows = await this.query(`DELETE FROM "BookSection" WHERE "bookId"=${q(bookId)} AND "key"=${q(key)} RETURNING "key"`);
     return rows.length;
+  }
+  // đợt 3: nối suffix vào cuối contentMd NGUYÊN PHIÊN BÊN SERVER — egress = |suffix|
+  async appendSection(bookId, key, suffix) {
+    if (suffix.includes(TAG)) throw new Error("suffix chứa dollar-quote tag — từ chối ghi (an toàn)");
+    const rows = await this.query(
+      `UPDATE "BookSection" SET "contentMd" = "contentMd" || ${q(suffix)}, "updatedAt"=now() WHERE "bookId"=${q(bookId)} AND "key"=${q(key)} RETURNING "key", md5("contentMd") AS md5, length("contentMd") AS len`,
+    );
+    if (rows.length !== 1) throw new Error(`appendSection khớp ${rows.length} dòng (kỳ vọng 1): ${key}`);
+    return rows[0];
+  }
+  // đợt 3: chuỗi replace() lồng nhau ánh xạ placeholder → số bên server (egress ~1KB thay vì 24,5KB)
+  async replaceMapSection(bookId, key, pairs) {
+    let expr = '"contentMd"';
+    for (const [from, to] of pairs) {
+      if (from.includes(TAG) || to.includes(TAG)) throw new Error("cặp replace chứa dollar-quote tag — từ chối");
+      expr = `replace(${expr}, ${q(from)}, ${q(to)})`;
+    }
+    const rows = await this.query(
+      `UPDATE "BookSection" SET "contentMd" = ${expr}, "updatedAt"=now() WHERE "bookId"=${q(bookId)} AND "key"=${q(key)} RETURNING "key", md5("contentMd") AS md5, length("contentMd") AS len`,
+    );
+    if (rows.length !== 1) throw new Error(`replaceMapSection khớp ${rows.length} dòng (kỳ vọng 1): ${key}`);
+    return rows[0];
   }
   async $disconnect() {
     /* no-op */

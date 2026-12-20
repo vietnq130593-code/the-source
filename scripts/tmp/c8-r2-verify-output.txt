@@ -1,0 +1,102 @@
+PASS — probe đủ 11 section (11 rows / 11 keys)
+PASS — body ch00 nguyên vẹn (md5 == snapshot — đợt 3 không đụng)
+PASS — body ch01 nguyên vẹn (md5 == snapshot — đợt 3 không đụng)
+PASS — body ch02 nguyên vẹn (md5 == snapshot — đợt 3 không đụng)
+PASS — body ch03 nguyên vẹn (md5 == snapshot — đợt 3 không đụng)
+PASS — body ch04 nguyên vẹn (md5 == snapshot — đợt 3 không đụng)
+PASS — body ch05 nguyên vẹn (md5 == snapshot — đợt 3 không đụng)
+PASS — body ch06 nguyên vẹn (md5 == snapshot — đợt 3 không đụng)
+PASS — preface nguyên vẹn 929 từ (md5 == snapshot)
+PASS — body:ch8 md5 byte-khớp bản map cục bộ
+PASS — references md5 byte-khớp bản ghép cục bộ (154 mục)
+PASS — appendix md5 byte-khớp bản ghép cục bộ (8 khối)
+PASS — refs 154 mục (154)
+PASS — refs liên tục 1-154 mỗi số 1 lần
+PASS — refs không số trùng
+PASS — refs 8 khối chương đúng thứ tự (Ch1 Ch2 Ch3 Ch4 Ch5 Ch6 Ch7 Ch8)
+PASS — khối ch8 đúng title (Measuring RAG — RAGAS, Golden Sets & LLM-as-Judge)
+PASS — '## Chapter 8 — Measuring RAG' xuất hiện đúng 1 lần trong references
+PASS — khối ch8 = đúng 11 mục [144]-[154] (144,145,146,147,148,149,150,151,152,153,154)
+PASS — refs 0 ký tự Việt/CJK
+PASS — refs phần cũ [1]-[143] nguyên vẹn (prefix sau trimEnd)
+PASS — 11 entry ch8 đủ 'Title — Venue (Year).' (11/11)
+PASS — 3 entry có DOI đúng danh sách ([146,147,148]) (DOI: [146,147,148] · không DOI: [144,145,149-154])
+PASS — DOI toàn sách không trùng (101 cũ + 3 mới = 104 distinct) (104 lượt / 104 distinct)
+PASS — 6 entry 'Hugging Face Papers (2026)' ([144,145,150,151,153,154])
+PASS — 2 entry 'arXiv (2026)' không DOI ([149,152])
+PASS — [29] Beyond-the-Leaderboard nguyên vẹn ở khối Chapter 1 (tái dùng — không đánh số mới)
+PASS — appendix 8 khối chương (1,2,3,4,5,6,7,8)
+PASS — '## Chapter 8' xuất hiện đúng 1 lần trong appendix
+PASS — appendix phần cũ 7 chương nguyên vẹn (prefix sau trimEnd)
+PASS — khối ch8 có '### Annotated sources' + '### Datasets and evaluation metrics'
+PASS — 11 chú giải [144]-[154] đúng thứ tự
+PASS — 11/11 chú giải title khớp ĐÚNG chuỗi refs (11/11)
+PASS — datasets 6 đoạn bold (Golden-set · Specialized-metric · Compilation · Judge-benchmark · Chasm · Regression) (6 đoạn: Golden-set construction instruments · Specialized-metric instruments · Compilation instruments · Judge-benchmark instruments · Chasm instruments · Regression instruments)
+PASS — appendix khối ch8 0 ký tự Việt/CJK
+PASS — appendix khối ch8 0 trích treo (sau chèn [144]-[154])
+PASS — appendix khối ch8 KHÔNG annotate lại [29] (tái dùng — annotated ở Chapter 1)
+PASS — spot-check chú giải cũ [1] còn đúng vị trí (khối Chapter 1)
+PASS — spot-check chú giải cũ [109] còn đúng vị trí (khối Chapter 6)
+PASS — spot-check chú giải cũ [126] còn đúng vị trí (khối Chapter 7)
+PASS — số trong khối ch8 appendix đúng dải mới [144]-[154] (144,145,146,147,148,149,150,151,152,153,154)
+PASS — body 3.408 từ (giữ nguyên ±0 qua map) (3408 từ)
+PASS — 0 placeholder {{ch8-}}
+PASS — 0 ký tự Việt/CJK
+PASS — 0 TODO/XXX/undefined/NaN
+PASS — 7 heading 8.1→8.7 đúng thứ tự (map không đụng heading)
+PASS — 0 heading ### (chuẩn body sách)
+PASS — trích 185 lượt / 28 nguồn (141 tái dùng + 44 mới) (185 lượt / 28 nguồn)
+PASS — 0 trích treo (đối chiếu refs 154)
+PASS — 0 trích ngoài [1]-[154]
+PASS — 17 nguồn tái dùng đúng danh sách (gồm [29] Beyond-the-Leaderboard) (3,5,8,12,13,15,17,18,28,29,37,44,61,65,79,86,125)
+PASS — 44 lượt trích mới [144]-[154] (51 placeholder − 7 lượt [29] tái dùng) (44 lượt)
+PASS — [29] tái dùng đúng 7 lượt trong ch8 (thêm 10 lượt ch0/2/3/6 cũ)
+PASS — lượt từng nguồn mới khớp precheck
+PASS — [150] CARTBench nhiều lượt nhất (12) · [149] WhoGrades nhì (8)
+PASS — tổng lượt 11 nguồn mới = 44 (bảo toàn 100% placeholder trừ 7 lượt về [29])
+PASS — thứ tự xuất hiện đầu [144]→[154] tăng dần (monotonic — [29] tái dùng ngoài hàng) (144,145,146,147,148,149,150,151,152,153,154)
+PASS — [144] lần đầu nằm trong §8.1 (đúng vị trí nhà) (@3034)
+PASS — [145] lần đầu nằm trong §8.1 (đúng vị trí nhà) (@3436)
+PASS — [146] lần đầu nằm trong §8.1 (đúng vị trí nhà) (@3789)
+PASS — [147] lần đầu nằm trong §8.1 (đúng vị trí nhà) (@4183)
+PASS — [148] lần đầu nằm trong §8.2 (đúng vị trí nhà) (@5300)
+PASS — [149] lần đầu nằm trong §8.4 (đúng vị trí nhà) (@10177)
+PASS — [150] lần đầu nằm trong §8.4 (đúng vị trí nhà) (@10385)
+PASS — [151] lần đầu nằm trong §8.4 (đúng vị trí nhà) (@11195)
+PASS — [29] lần đầu nằm trong §8.4 (đúng vị trí nhà) (@12295)
+PASS — [152] lần đầu nằm trong §8.4 (đúng vị trí nhà) (@14016)
+PASS — [153] lần đầu nằm trong §8.6 (đúng vị trí nhà) (@19952)
+PASS — [154] lần đầu nằm trong §8.6 (đúng vị trí nhà) (@23096)
+PASS — RAGAS 1 lượt: 1/1
+PASS — ARES 1 lượt: 1/1
+PASS — TruLens 1 lượt: 1/1
+PASS — 143,209 đúng 1 (§8.1): 1/1
+PASS — 125 configurations (§8.1): 1/1
+PASS — PSI 0.1-0.2 (§8.6): 1/1
+PASS — 80 examples (§8.3): 1/1
+PASS — hundreds or thousands (§8.3): 1/1
+PASS — markedly different (§8.5): 1/1
+PASS — mmRAG 1 lượt tên dataset (§8.5): 1/1
+PASS — chuyển tiếp golden §8.4: 1/1
+PASS — tham chiếu ngắn §8.3→§8.1: 1/1
+PASS — hybrid §8.2→§8.4: 1/1
+PASS — hybrid §8.5→§8.4: 1/1
+PASS — CẤM giữ nguyên: 0 position/verbosity/self-preference
+PASS — CẤM: 0 pairwise/pointwise
+PASS — CẤM: 0 số liệu agreement
+PASS — intro 3 nhạc hứa §7.12 đúng thứ tự golden→judges→regression (giữ nguyên qua map)
+PASS — §8.7: 0 trích số + hứa ch9 Security
+PASS — intro: 0 trích số
+PASS — 0 trích treo toàn sách (7 body cũ + preface + body:ch8 vs refs 154)
+PASS — 0 chương cũ cite số mới [144]+ (số mới chỉ trong ch8 + appendix ch8)
+PASS — số từ 7 chương cũ không đổi 7.184/6.357/11.321/12.346/21.020/20.443/24.139 (7184/6357/11321/12346/21020/20443/24139)
+PASS — số từ ch8 3.408 (đợt 3 map ±0)
+PASS — preface nguyên vẹn 929 từ
+PASS — 11 section đúng bộ (preface + 8 body + references + appendix; ch9 chưa có body)
+PASS — diff: đúng 51 chỗ đổi — mỗi chỗ 1 placeholder (51 chỗ)
+PASS — diff: chỉ placeholder thành đúng số theo MAP (kể cả {{ch8-9}}→29), 0 chỗ lạ (51/51 khớp MAP)
+PASS — finalize lần 2 thoát 'ĐÃ GHI' (không ghi lại) (ĐÃ GHI đợt 3 rồi (cả 3 section md5 khớp trạng thái sau map) — thoát idempotent, không ghi lại)
+PASS — 3 section md5 không đổi sau lần 2
+PASS — egress verify: 3 probe md5 (11+3 keys) + 1 lần finalize idempotent (0 ghi) — 0 đọc lớn
+
+══ KẾT QUẢ: 100 PASS / 0 FAIL ══

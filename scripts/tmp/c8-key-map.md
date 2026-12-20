@@ -179,3 +179,68 @@ verbosity/self-preference bias · 0 pairwise/pointwise · 0 số liệu agreemen
 
 Tiếp theo: đợt 3 — chốt đánh số [144]+ map MỘT lần theo first-appearance (References +
 Appendix + body syncing trong MỘT lần ghi, khuôn c3-r5-finalize/c7-r2; ước [144]–[155]).
+
+## ĐỢT 3 — CHỐT ĐÁNH SỐ [144]+ MAP MỘT LẦN + REFERENCES + APPENDIX (21/12/2026)
+
+TB lệnh "Ok, tiến hành đợt 3. Sau đó push code để nhỡ sandbox reset thì khỏi mất dữ liệu".
+GHI MỘT LẦN 3 section: body:ch8 (map placeholder) + references (143→154 mục) + appendix (7→8 khối).
+
+**PHÁT HIỆN DUPE-GATE (sửa khoán đợt 1 "12 ứng viên MỚI" → 11 MỚI + 1 TÁI DÙNG):**
+{{ch8-9}} Beyond-the-Leaderboard (b1[3]/b1[4] — DOI 10.48550/arXiv.2607.05775) ĐÃ CÓ SỐ
+SÁCH **[29]** — khối Chapter 1 của References, đã body-cited 10 lượt (ch0 ×1 · ch2 ×1 ·
+ch3 ×1 · ch6 ×7) và annotate tại appendix khối Chapter 1. Đợt 1 chỉ đối chiếu title/DOI
+ứng viên với [126]-[143] (khoảng trống scan — ứng viên ch7 0 dùng ≠ chưa có số sách). Đợt 3
+khởi động bằng DUPE-GATE MÁY: mọi ứng viên check title+DOI case-insensitive TOÀN refs
+[1]-[143] → {{ch8-9}} → [29] theo quy tắc plan §6.6 "[1]-[143] tái dùng 100%"; nguồn MỚI
+chỉ còn 11 mục [144]-[154] (vẫn trong băng kế hoạch 10-20), first-appearance monotonic
+giữ nguyên vì [29] tái dùng đứng ngoài hàng [144]+. Map: [144] ViRA · [145] Behavioral-
+Trajectories · [146] OmniEEG-Bench · [147] ATE-Causal (§8.1 — b6) · [148] ClinPharm
+(§8.2 — b3) · [149] WhoGrades · [150] CARTBench · [151] LuthorSQL · [152] Dual-Tier
+(§8.4 — b1; 152 thêm góc §8.6) · [153] Evidence-Governed · [154] SWE-CoWork (§8.6 — b5).
+
+GHI MỘT LẦN (kỷ luật egress restriction 402 — SQL-qua-MGMT-API toàn trình, 0 Prisma/TCP,
+0 đọc lớn; c8-sql-db.mjs nâng cấp 2 method):
+- **body:ch8**: chuỗi 15 replace() lồng NGUYÊN PHIÊN BÊN SERVER (replaceMapSection): 51
+  placeholder (43 solo + [125,{11}]×2 + [37,{10}]×2 + pair[{10},{11}]×2, bare 0) → số;
+  an toàn 2 LỚP: map-B (15 cặp replace chính tác) == map-A general — chứng minh md5
+  byte-identical TRƯỚC khi ghi; RETURNING md5/len đối chiếu SAU ghi. Body 24.187 chars
+  không qua mạng (egress ~0,7KB thay vì tái ghi 24,5KB — rẻ hơn khuôn c7-r2 full-write).
+- **references**: append server-side "contentMd" || suffix (24.103 → 25.663 chars; egress
+  chỉ 1.560B — không tái ghi 25KB) — 143 → 154 mục.
+- **appendix**: append server-side (83.177 → 94.175 chars; egress chỉ 10.998B) — 7 → 8 khối.
+- Guard: idempotent TRƯỚC drift-check (lần 2 chạy thoát 'ĐÃ GHI'); drift-check tiền trạng
+  thái body == draft đợt 2 · refs/appendix == snapshot 19/12 (byte-verify md5 probe).
+- Egress cả đợt: 2 probe md5 (~300B) + 3 lệnh ghi ~13,2KB ≈ **13,5KB** — 0 đọc lớn (đợt 2
+  tốn 24,2KB chỉ ghi 1 section; đợt 3 chạm 3 section mà rẻ hơn).
+
+KẾT QUẢ (c8-r2-verify.mjs → c8-r2-verify-output.txt — **100 PASS / 0 FAIL**):
+- refs 154 mục liên tục [1]-[154] mỗi số 1 lần · 8 khối chương đúng thứ tự · phần cũ
+  [1]-[143] prefix nguyên vẹn · DOI toàn sách 104 distinct không trùng (101 cũ + 3 mới
+  [146,147,148]) · 6 entry "Hugging Face Papers (2026)" + 2 entry "arXiv (2026)" trần ·
+  [29] nguyên vẹn ở khối Chapter 1.
+- appendix 8 khối; khối ch8: 11 chú giải [144]-[154] title khớp ĐÚNG chuỗi refs 11/11 +
+  6 đoạn datasets (Golden-set · Specialized-metric · Compilation · Judge-benchmark ·
+  Chasm · Regression instruments) + KHÔNG annotate lại [29] (tái dùng — annotated ở
+  Chapter 1) + 0 trích treo + 0 Việt/CJK.
+- body:ch8 ±0 từ (3.408) · 0 placeholder · trích 185 lượt/28 nguồn = 17 tái dùng 141 lượt
+  (16 nguồn 134 lượt đợt 2 + [29] 7 lượt) + 11 mới 44 lượt · lượt/nguồn mới khớp precheck
+  {144:1, 145:2, 146:1, 147:1, 148:3, 149:8, 150:12, 151:1, 152:7, 153:7, 154:1} ·
+  first-appearance [144]→[154] monotonic · 12/12 spot-check vị trí nhà (144-147 @§8.1 ·
+  148 @§8.2 · 149/150/151/29/152 @§8.4 · 153/154 @§8.6).
+- diff body 51/51 chỗ đổi = đúng 51 placeholder → đúng số MAP (kể cả {{ch8-9}}→29), 0 chỗ lạ.
+- toàn sách: 0 trích treo (7 body cũ + preface + body:ch8 vs refs 154) · 0 chương cũ cite
+  số mới [144]+ · số từ 7 chương cũ (7.184/6.357/11.321/12.346/21.020/20.443/24.139) +
+  preface 929 không đổi · claims-một-lần giữ nguyên qua map (RAGAS/ARES/TruLens 1 lượt ·
+  143,209/125 configs · PSI 0.1-0.2 · 80 examples · hundreds-or-thousands · markedly
+  different · mmRAG 1 · 0 position/verbosity/self-preference/pairwise/agreement-stat).
+- idempotent: finalize lần 2 thoát 'ĐÃ GHI', 3 md5 không đổi.
+
+Tư liệu đợt 3: c8-r2-refs-block.md (11 mục) · c8-r2-appendix-block.md (11 chú giải +
+6 datasets) · c8-sql-db.mjs (+appendSection/replaceMapSection) · c8-r2-finalize.mjs
+(dupe-gate + map-A==map-B + guard idempotent-before-drift) · c8-r2-verify.mjs →
+c8-r2-verify-output.txt · c8-r2-backups/ (body-before-map.md + references-143.md +
+appendix-7chuong.md) · c8-r2-rollback.md (insertSection-upsert khôi phục 3 section).
+
+Tiếp theo: đợt 4 — rà biên tập viên toàn văn body vs 6 bài (~35-50 mục, chuẩn đối chiếu
+bảng 2.3) + numcheck + card-check vòng 1 + audit ownership cặp judges + golden-set 3 ngã
++ soát transition §7.12→intro ch8 + §8.7→ch9 Security.

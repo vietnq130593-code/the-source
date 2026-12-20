@@ -363,7 +363,13 @@ bảng 2.3 (heading cụ thể chốt khi viết skeleton đợt 2 theo giọng 
       · §8.7 160) · 68/68 ô F baseline + 18 phụ hệ tầng đoạn · 0 shingle §8.4↔§8.5 + 3 ngã
       golden + §8.5↔§8.6 · 16 tái dùng + 12 MỚI {{ch8-1..12}} first-appearance liên tục —
       chi tiết c8-key-map.md mục ĐỢT 2
-- [ ] Đợt 3 — dồn [144]+ một lần, verify đánh số
+- [x] Đợt 3 — dồn [144]+ một lần, verify đánh số — XONG 21/12: DUPE-GATE phát hiện
+      {{ch8-9}} Beyond-the-Leaderboard = **[29] có sẵn số sách** (khối refs Ch1 · cited
+      10 lượt ch0/ch2/ch3/ch6 · annotated appendix Ch1 — đợt 1 chỉ scan [126]-[143]) →
+      nguồn MỚI 11 mục [144]-[154] + 1 tái dùng [29] (quy tắc §6.6 "[1]-[143] tái dùng
+      100%") · GHI MỘT LẦN 3 section (replace-chain + append server-side, egress 13,5KB,
+      0 đọc lớn) · refs 143→154 · appendix 7→8 khối · body ±0 3.408 · trích 185 lượt/28
+      nguồn · verify 100 PASS/0 FAIL — chi tiết c8-key-map.md mục ĐỢT 3
 - [ ] Đợt 4 — rà biên tập viên + numcheck + card-check vòng 1 + audit ownership
 - [ ] Đợt 5 — mở rộng 1: cụm instrument stack +2.200–2.900 (§8.1 + §8.2 + §8.3)
 - [ ] Đợt 6 — mở rộng 2: cụm judge biases (bài lớn nhất) +2.400–2.900 (§8.4)
