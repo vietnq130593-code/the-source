@@ -1,0 +1,67 @@
+PASS — body:ch8 tồn tại sau đợt 2 (md5 có dòng)
+PASS — body:ch8 md5 byte-khớp draft
+PASS — body:ch8 24515 chars (3408 từ)
+PASS — references md5 nguyên vẹn == snapshot (đợt 2 không đụng)
+PASS — refs 143 mục (143)
+PASS — tổng 3408 từ trong band đợt 2 (2.900-3.500)
+PASS — §8.1 332 từ trong dung sai
+PASS — §8.2 423 từ trong dung sai
+PASS — §8.3 372 từ trong dung sai
+PASS — §8.4 732 từ trong dung sai
+PASS — §8.5 589 từ trong dung sai
+PASS — §8.6 537 từ trong dung sai
+PASS — §8.7 160 từ trong dung sai
+PASS — intro 263 từ (thiết kế 260-290)
+PASS — 7 heading ## 8.1→8.7 đúng thứ tự
+PASS — intro KHÔNG heading (mở chương văn xuôi)
+PASS — 0 heading ### (chuẩn body sách)
+PASS — 0 ký tự Việt/CJK
+PASS — intro đón 3 nhạc §7.12 đúng THỨ TỰ golden→judges→regression
+PASS — §8.1 Golden-Set-Construction (b6 · 12F): 11/11 ô F có baseline
+PASS — §8.2 Specialized-RAG-Metrics (b3 · 10F): 10/10 ô F có baseline
+PASS — §8.3 DSPy-Compilation (b4 · 12F): 12/12 ô F có baseline
+PASS — §8.4 LLM-as-Judge (b1 trục · 13F): 13/13 ô F có baseline
+PASS — §8.5 Evaluation-Chasm (b2 · 10F): 10/10 ô F có baseline
+PASS — §8.6 Regression-Testing (b5 · 12F): 12/12 ô F có baseline
+PASS — RAGAS 1 lượt @§8.2
+PASS — ARES 1 lượt @§8.2
+PASS — TruLens 1 lượt @§8.2
+PASS — MIPRO tầng đoạn @§8.3 (2-3 câu, có trích)
+PASS — OmniEEG-Bench @§8.1 (2 câu)
+PASS — ViRA → vai trò visual agents @§8.1
+PASS — ATE causal inference @§8.1
+PASS — Behavioral trajectories @§8.1 (143,209)
+PASS — Dual-Tier card đầy đủ @§8.4 + góc monitoring @§8.6
+PASS — CARTBench rubric @§8.4 + góc nuance 1 câu @§8.6
+PASS — Beyond-the-Leaderboard synthesis @§8.4 (trích, KHÔNG name-drop)
+PASS — LuthorSQL 1 câu attribution @§8.4 (KHÔNG name-drop)
+PASS — SWE-CoWork @§8.6 (2 câu)
+PASS — Evidence-Governed adaptive thresholds @§8.6
+PASS — Decision Columns @§8.6 (tái dùng [86])
+PASS — Auditable-Financial schema metrics @§8.6 (tái dùng [125])
+PASS — Clinical Pharmacology domain @§8.2
+PASS — WhoGrades = card chính b1 (privilege separation trục @§8.4)
+PASS — OWNERSHIP 1a: cặp judges — 0 shingle 10-từ §8.4↔§8.5
+PASS — OWNERSHIP 1b: training-bias 2 góc KHÁC câu từ (§8.4 style-loop ≠ §8.5 insufficient-context)
+PASS — OWNERSHIP 1c: hybrid — §8.4 SỞ HỮU taxonomy; §8.5 chỉ 1-2 câu (screening+validation); §8.2 chỉ 1 câu
+PASS — OWNERSHIP 2: golden set 3 ngã — §8.1 xây dựng; §8.3 tham chiếu ngắn 1 câu; §8.4 chuyển tiếp 1-2 câu
+PASS — OWNERSHIP 3: 3 số đặc thù đúng MỤC NHÀ — 143,209/125 @§8.1 · 0.1-0.2 @§8.6 · 80 @§8.3
+PASS — hundreds or thousands ĐÚNG 1 lần @§8.3 (b4+b6 chung nguồn [8,3])
+PASS — CẤM bịa: position/verbosity/self-preference bias 0 lượt
+PASS — CẤM: pairwise/pointwise 0 lượt
+PASS — CẤM: 0 số liệu agreement (Krippendorff/Cohen/inter-rater/%-agreement)
+PASS — golden set 3 ngã: 0 shingle §8.1+§8.3 ↔ §8.4
+PASS — §8.5↔§8.6 (cặp kề nhau cụm 3): 0 shingle
+PASS — trích tái dùng 16 nguồn đúng danh sách [3,5,8,12,13,15,17,18,28,37,44,61,65,79,86,125]
+PASS — 0 trích vượt [143]
+PASS — 0 trích treo (mọi số có trong refs)
+PASS — {{ch8-1..12}} đủ 12 nguồn, first-appearance 1→12 liên tục
+PASS — 0/19 name-drop cấm (hệ chương cũ + 8 nguồn chỉ-refs-treo)
+PASS — mmRAG chỉ 1 lượt TÊN benchmark dataset @§8.5
+PASS — §8.7: 0 trích + hứa ch9 Security đúng mức
+PASS — intro: 0 trích
+PASS — intro khớp đích ~280 (260-290)
+PASS — đối chiếu band skeleton kế hoạch: tổng 2.900-3.500 + công suất 7 mục
+PASS — §7.12 lời hứa được đón NGUYÊN VĂN 1 lần (intro), không lặp §8.x khác
+
+══ KẾT QUẢ: 65 PASS / 0 FAIL ══

@@ -120,3 +120,62 @@ full-sentence · b3 ô6 Context hoa · b1 ô8 thêm "..." giữa 2 câu (source 
 Tiếp theo: đợt 2 — biên tập hợp nhất 6 bài → body 7 mục §8.1–§8.7 THEO card + intro ~280
 đón 3 nhạc, đích 2.900–3.500, nguồn mới đánh tạm {{ch8-n}}, ghi DB c8-r1-finalize.mjs
 (guard idempotent + backup + rollback, SQL-mgmt API).
+
+## ĐỢT 2 — BIÊN TẬP HỢP NHẤT 6 BÀI → BODY 7 MỤC §8.1–§8.7 THEO CARD (21/12/2026)
+
+TB lệnh "Tiến hành đợt 2". Ghi DB section `body:8ebe17e3-843d-40f1-8103-d0a15a8a2774` MỚI
+(đo đợt 1: 0 từ — chưa từng có body; INSERT id `439cf59b…`, rollback = xoá — c8-r1-rollback.md).
+Kỷ luật egress restriction 402: KHÔNG Prisma/TCP — SQL-qua-MGMT-API (c8-sql-db.mjs khuôn
+c7-r8-sql-db.mjs + nâng cấp hashRows probe md5/length + insertSection ON CONFLICT +
+deleteSection); đọc lớn 0 lần — đối chiếu references bằng **md5 DB == md5 snapshot byte-identical**
+(24.103 chars — snapshot pull 19/12 còn hiện hành), body:ch8 xác nhận chưa tồn tại trước ghi.
+Egress đợt: 3 probe md5 (~100B mỗi) + 1 INSERT draft 24.515 chars (~23,9KB — chi phí ghi
+bắt buộc) ≈ 24,2KB.
+
+Tư liệu đợt 2: c8-r1-draft.md (body hoàn chỉnh) · c8-sql-db.mjs · c8-r1-finalize.mjs
+(guard idempotent + backup + verify md5 sau ghi) · c8-r1-verify.mjs → c8-r1-verify-output.txt
+(**65 PASS / 0 FAIL**) · c8-r1-body-backup.md (rỗng — trạng thái gốc) · c8-r1-rollback.md.
+
+KẾT QUẢ SỐ TỪ (md5 sau ghi byte-khớp draft): **3.408 từ** trong băng đợt 2.900–3.500 ✓ —
+intro 263 (thiết kế ~280) · §8.1 332 (250–290) · §8.2 423 (350–395) · §8.3 372 (290–330)
+· §8.4 732 (730–815 ✓) · §8.5 589 (520–580) · §8.6 537 (450–505) · §8.7 160 (110–125).
+5 mục viết giàu hơn ước worklist +10–30% (skeleton giàu — mọi ô F đều đủ baseline sớm);
+tổng vẫn trong băng cứng, đích cuối bảng 2.3 không bị đe (đợt 5–7 giãn từ nền cao hơn →
+delta cụm nhỏ hơn băng ước nhưng đích CHIỀU SÂU từng mục là chuẩn đối chiếu — khuôn đợt 10
+ch7 "đích CỨNG ưu tiên").
+
+NỘI DUNG ĐÃ GHI: intro đón đúng 3 nhạc hứa §7.12 NGUYÊN VĂN đúng thứ tự
+golden-sets→judges→regression (1 lần duy nhất toàn body, không lặp §8.x) + map 7 mục;
+§8.1–§8.7 liền mạch trục dựng→đo→compile→judge→chasm→canh→chốt; §8.7 hứa ch9 Security đúng
+mức (Adversarial prompts, poisoned knowledge, unauthorized access — 2 câu, 0 triển khai).
+
+CARD CHECK: **68/68 ô F theo bảng tóm tắt card có baseline** (b6 11/11 · b3 10/10 · b4 12/12
+· b1 13/13 · b2 10/10 · b5 12/12 — note: đợt 1 tally "69 F" do ô b6.8 đếm lệch, bảng tóm tắt
+b6.8 = N nên thực 68 F/22 N) + 18/18 phụ hệ tầng đoạn đúng mức nguồn (RAGAS/ARES/TruLens
+đề danh đúng 1 lượt @§8.2 intro · MIPRO @§8.3 có trích [8,3] · Dual-Tier card @§8.4 + góc
+monitoring @§8.6 · CARTBench rubric @§8.4 + nuance 1 câu @§8.6 · LuthorSQL attribution 1 câu
+KHÔNG name-drop · Leaderboard trích KHÔNG name-drop · SWE-CoWork 2 câu @§8.6 · OmniEEG/ViRA/
+ATE/Behavioral @§8.1 · ClinPharm @§8.2 · Evidence-Governed @§8.6 · Decision-Columns [86] +
+Auditable-Financial [125] tái dùng góc monitoring).
+
+OWNERSHIP verify PASS: (1) cặp judges — 0 shingle 10-từ §8.4↔§8.5; training-bias 2 góc tách
+câu từ (§8.4 style-loop "overrepresented styles rated higher" ≠ §8.5 insufficient-context
+"thin on nuanced contextual assessment"); hybrid — §8.4 SỞ HỮU taxonomy, §8.5 chỉ "automated
+screening with human final validation" tham chiếu, §8.2 chỉ "Section 8.4 owns that taxonomy"
+1 câu. (2) Golden set 3 ngã — §8.1 nhà xây dựng; §8.3 tham chiếu ngắn "The golden set built in
+Section 8.1" đúng 1 câu; §8.4 chuyển tiếp "Beyond the golden set" 1-2 câu; 0 shingle
+§8.1+§8.3↔§8.4. (3) 3 số đặc thù đúng mục nhà: 143,209/125 @§8.1 · 0.1-0.2 @§8.6 · 80 examples
+@§8.3; "hundreds or thousands" 1 lần @§8.3. Thêm: 0 shingle §8.5↔§8.6 (cặp kề cụm 3).
+
+TRÍCH DẪN: tái dùng **16 nguồn** đúng 134 lượt ([3,5,8,12,13,15,17,18,28,37,44,61,65,79,86,125]
+— 0 treo, 0 vượt [143], refs DB nguyên vẹn 143 mục md5 không đổi); nguồn mới **12 ứng viên**
+đánh tạm {{ch8-1..12}} 51 lượt, first-appearance 1→12 liên tục: ViRA · Behavioral-Trajectories
+· OmniEEG-Bench · ATE-Causal · ClinPharm · WhoGrades · CARTBench · LuthorSQL ·
+Beyond-the-Leaderboard · Dual-Tier · Evidence-Governed · SWE-CoWork (đợt 3 map [144]+ theo
+đúng thứ tự này). §8.5 THUẦN tái dùng (0 nguồn mới) như kế hoạch. CẤM giữ nguyên: 0 position/
+verbosity/self-preference bias · 0 pairwise/pointwise · 0 số liệu agreement (narrative
+"markedly different" đúng 1 lần) · 0/19 name-drop hệ cũ + 8 nguồn chỉ-refs-treo · mmRAG chỉ
+1 lượt tên benchmark dataset @§8.5.
+
+Tiếp theo: đợt 3 — chốt đánh số [144]+ map MỘT lần theo first-appearance (References +
+Appendix + body syncing trong MỘT lần ghi, khuôn c3-r5-finalize/c7-r2; ước [144]–[155]).
